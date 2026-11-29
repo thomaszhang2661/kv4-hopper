@@ -56,7 +56,7 @@ rates added after the first results, and include no gain on Llama-3.1-8B (Sectio
 From the same measurements (vLLM 0.33, H200):
 
 - vLLM's NVFP4 KV cache (`--kv-cache-dtype nvfp4`) saves memory but decodes 1.4–2.3× slower than FP8 at batch 8 and
-  above. Its UltraQuant format falls back to Triton decode kernels on NVIDIA and is 1.8–3.9× slower per step.
+  above. Its UltraQuant format falls back to Triton decode kernels on NVIDIA and is 1.8–4.4× slower per step.
 - With FlashInfer and FP8 KV, vLLM uses the faster XQA decode kernel only if a network check to NVIDIA's artifact
   server succeeds; behind a proxy it falls back to FlashInfer's own kernel without an error. Look for
   `decode_backend=xqa` in the log.
