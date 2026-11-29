@@ -1,5 +1,8 @@
 """CPU checks for `~b` (per-position bias centering) in decode mode (11-28): FakeQuantCache.update with cache.cur."""
+import pytest
 import torch
+
+pytest.importorskip("transformers")  # 11-29: FakeQuantCache subclasses transformers.DynamicCache; the CPU CI job has no transformers
 
 from bench.accuracy_kl import make_cache_cls
 from kv4.formats import dequantize, quantize
