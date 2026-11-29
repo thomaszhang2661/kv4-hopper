@@ -40,8 +40,8 @@ with XQA decode, the faster of vLLM's FP8 paths in our runs.
 | Serving, 600-s bursts from an empty cache | 1.23–2.20× FP8's request rate (three models, one seed at most rates) |
 
 Best when decoding dominates and KV memory is the limit: batch 8 and above, long outputs, many requests in flight.
-At batch 1 it is level with FP8; streams with long inputs and short outputs are slower, because prefill, not the
-cache, limits them. Very long contexts on models not trained for them lose accuracy (row above); on
+At batch 1 it is level with FP8; streams with long inputs and short outputs are level or slightly worse, because
+prefill, not the cache, limits them. Very long contexts on models not trained for them lose accuracy (row above); on
 Llama-3-8B-ProLong-512k, trained for long context, the recipe stayed within 1.5 points of BF16 at 120K.
 
 **Serving capacity.** Version 1 of the report gave 1.23–1.32× (Llama-3.1-8B), 1.45–1.80× (Qwen3-32B) and 1.67–2.20×
