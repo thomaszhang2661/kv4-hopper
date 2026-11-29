@@ -35,13 +35,18 @@ def ext():
     return _EXT
 
 
-def _word_bits(entries):
-    """entries: list of (slot, half, flat index) -> (index list, bit list) for the 4 bits of each of the 8 values."""
+def _word_bits(entries, generic=False):
+    """entries: list of (slot, half, flat index) -> (index list, bit list) for the 4 bits of each of the 8 values.
+    generic (P2 ablation): standard fp4x2 bytes instead of the bit slots, slot k = byte k, low nibble = low half."""
     idx, bits = [], []
     for slot, half, f in entries:
+        idx.append(f)
+        if generic:
+            base = 8 * "ABCD".index(slot) + 4 * half
+            bits.append([base, base + 1, base + 2, base + 3])
+            continue
         (p0, p1, p2), ps = SLOTS[slot]
         off = 16 * half
-        idx.append(f)
         bits.append([p0 + off, p1 + off, p2 + off, ps + off])
     return idx, bits
 
@@ -55,7 +60,7 @@ def _pack(codes: torch.Tensor, idx: torch.Tensor, bits: torch.Tensor) -> torch.T
     return torch.where(w >= 2**31, w - 2**32, w).to(torch.int32)
 
 
-def _k_layout():
+def _k_layout(generic=False):
     """Per token row: 16 words (lane t = word // 4, word i = word % 4) of dims (see the .cu header)."""
     idx, bits = [], []
     for t in range(4):
@@ -64,7 +69,7 @@ def _k_layout():
                  ("B", 0, 32 * i + 2 * t + 8), ("B", 1, 32 * i + 2 * t + 9),
                  ("C", 0, 32 * i + 16 + 2 * t), ("C", 1, 32 * i + 17 + 2 * t),
                  ("D", 0, 32 * i + 24 + 2 * t), ("D", 1, 32 * i + 25 + 2 * t)]
-            a, b = _word_bits(e)
+            a, b = _word_bits(e, generic)
             idx.append(a)
             bits.append(b)
     idx, bits = torch.tensor(idx), torch.tensor(bits)
@@ -72,7 +77,7 @@ def _k_layout():
     return idx, bits
 
 
-def _v_layout():
+def _v_layout(generic=False):
     """Per 256-token block: 4096 words, flat index token * 128 + dim (see the .cu header)."""
     idx, bits = [], []
     for wg in range(2):
@@ -88,7 +93,7 @@ def _v_layout():
                                  ("B", 0, f(T + 2 * t, Dm + g + 8)), ("B", 1, f(T + 2 * t + 1, Dm + g + 8)),
                                  ("C", 0, f(T + 2 * t + 8, Dm + g)), ("C", 1, f(T + 2 * t + 9, Dm + g)),
                                  ("D", 0, f(T + 2 * t + 8, Dm + g + 8)), ("D", 1, f(T + 2 * t + 9, Dm + g + 8))]
-                            a, b = _word_bits(e)
+                            a, b = _word_bits(e, generic)
                             idx.append(a)
                             bits.append(b)
     idx, bits = torch.tensor(idx), torch.tensor(bits)
@@ -184,8 +189,8 @@ def args_for(kq: QTensor, vq: QTensor, sm: float):
     return cache, sm * 1.4426950408889634 * kq.tensor_scale * 16384.0, vq.tensor_scale * 16384.0, 0, 0, False
 
 
-def pack_k(data: torch.Tensor, chunk: int = 1) -> torch.Tensor:
-    idx, bits = _k_layout()
+def pack_k(data: torch.Tensor, chunk: int = 1, generic: bool = False) -> torch.Tensor:
+    idx, bits = _k_layout(generic)
     idx, bits = idx.to(data.device), bits.to(data.device)
     out = torch.empty(*data.shape[:-1], 16, dtype=torch.int32, device=data.device)
     for i in range(0, data.shape[0], chunk):
@@ -193,10 +198,10 @@ def pack_k(data: torch.Tensor, chunk: int = 1) -> torch.Tensor:
     return out
 
 
-def pack_v(data: torch.Tensor, chunk: int = 1) -> torch.Tensor:
+def pack_v(data: torch.Tensor, chunk: int = 1, generic: bool = False) -> torch.Tensor:
     b, h, s, _ = data.shape
     assert s % STAGE == 0
-    idx, bits = _v_layout()
+    idx, bits = _v_layout(generic)
     idx, bits = idx.to(data.device), bits.to(data.device)
     out = torch.empty(b, h, s, 16, dtype=torch.int32, device=data.device)
     for i in range(0, b, chunk):
@@ -218,6 +223,21 @@ def prepare(kq: QTensor, vq: QTensor):
     assert kq.fmt.name.startswith("nvfp4") and vq.fmt.name.startswith("nvfp4")
     return (pack_k(kq.data), pack_scales(kq.scales, _k_scale_perm()),
             pack_v(vq.data), pack_scales(vq.scales, _v_scale_perm()))
+
+
+def prepare_abl(kq: QTensor, vq: QTensor, abl: int):
+    """P2 cumulative ablation (decode_fp4_abl, see tile_off in the .cu): the NVFP4 cache in the layout variant `abl`
+    expects. bit 2 (bit decode): the shipped layout; bit 0 only (fragment layout, generic decode): the same word and
+    scale order with standard fp4x2 bytes; bit 0 clear: the quantizer's natural layout (row-major nibbles, per-row
+    scales). Scores / output multipliers are those of args_for (all variants decode to value * 2^-14)."""
+    assert kq.fmt.name.startswith("nvfp4") and vq.fmt.name.startswith("nvfp4")
+    if abl & 4:
+        return prepare(kq, vq)
+    if abl & 1:
+        return (pack_k(kq.data, generic=True), pack_scales(kq.scales, _k_scale_perm()),
+                pack_v(vq.data, generic=True), pack_scales(vq.scales, _v_scale_perm()))
+    nat = lambda t: t.contiguous().view(torch.int32)  # noqa: E731  (B, HKV, S, 64) uint8 -> (B, HKV, S, 16) int32
+    return nat(kq.data), kq.scales.contiguous(), nat(vq.data), vq.scales.contiguous()
 
 
 def prep_q(q: torch.Tensor, hkv: int) -> torch.Tensor:

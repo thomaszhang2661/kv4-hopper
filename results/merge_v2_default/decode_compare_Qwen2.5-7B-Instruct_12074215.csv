@@ -1,0 +1,9 @@
+model,part,a,b,identical_seqs,first_divergence,mean_abs_dlogprob,max_abs_dlogprob
+Qwen2.5-7B-Instruct,b1,oldsplit,old16,0/8,9 1 29 29 6 15 69 27,0.02663,0.17770
+Qwen2.5-7B-Instruct,b1,v2_16,old16,0/8,57 1 29 98 55 15 24 27,0.02824,0.22816
+Qwen2.5-7B-Instruct,b1,v2_33,old16,1/8,9 1 104 29 128 14 69 27,0.02856,0.46478
+Qwen2.5-7B-Instruct,b1,v2_33,oldsplit,1/8,39 57 29 128 6 14 91 38,0.02922,0.84412
+Qwen2.5-7B-Instruct,b8,oldsplit,old16,1/16,4 20 86 11 44 2 6 128 22 1 82 30 1 4 7 49,0.02739,0.28976
+Qwen2.5-7B-Instruct,b8,v2_16,old16,9/16,61 43 96 128 128 128 128 128 128 43 6 128 128 4 13 128,0.01620,0.37869
+Qwen2.5-7B-Instruct,b8,v2_33,old16,9/16,61 43 96 128 128 128 128 128 128 43 6 128 128 4 13 128,0.01620,0.37869
+Qwen2.5-7B-Instruct,b8,v2_33,oldsplit,1/16,4 20 86 11 44 2 6 128 22 1 6 30 1 12 7 49,0.03004,0.28749

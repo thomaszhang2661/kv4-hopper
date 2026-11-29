@@ -1,0 +1,71 @@
+model,label,theta,heads,kv_heads,head_dim,k_bias,kv_head,mean_share_k,mean_share_v,k_absmax,fp8_amax_scale,snr_db_amax,snr_db_s1
+Qwen/Qwen2.5-1.5B,collapse,1000000.0,12,2,128,1,0,0.9995,0.3923,322.33,0.71948,-0.14,3.82
+Qwen/Qwen2.5-1.5B,collapse,1000000.0,12,2,128,1,1,0.9993,0.0536,261.39,0.71948,7.38,5.98
+Qwen/Qwen2.5-7B,collapse,1000000.0,28,4,128,1,0,0.9991,0.0231,172.63,0.38534,11.62,12.29
+Qwen/Qwen2.5-7B,collapse,1000000.0,28,4,128,1,1,0.9965,0.0134,131.92,0.38534,14.8,15.68
+Qwen/Qwen2.5-7B,collapse,1000000.0,28,4,128,1,2,0.9969,0.3325,108.89,0.38534,-3.03,3.2
+Qwen/Qwen2.5-7B,collapse,1000000.0,28,4,128,1,3,0.9881,0.06,89.78,0.38534,8.62,7.09
+Qwen/Qwen2.5-7B-Instruct,collapse,1000000.0,28,4,128,1,0,0.9991,0.0237,172.66,0.3854,11.42,12.24
+Qwen/Qwen2.5-7B-Instruct,collapse,1000000.0,28,4,128,1,1,0.9965,0.0132,131.9,0.3854,14.7,15.6
+Qwen/Qwen2.5-7B-Instruct,collapse,1000000.0,28,4,128,1,2,0.9969,0.3305,108.85,0.3854,-3.15,2.88
+Qwen/Qwen2.5-7B-Instruct,collapse,1000000.0,28,4,128,1,3,0.9881,0.0581,89.8,0.3854,8.56,7.05
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,collapse,10000,12,2,128,1,0,0.9604,0.4071,509.73,1.1378,19.14,14.97
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,collapse,10000,12,2,128,1,1,0.9441,0.0359,488.92,1.1378,27.37,27.15
+deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,collapse,10000,28,4,128,1,0,0.9442,0.0291,215.87,0.48186,24.54,24.59
+deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,collapse,10000,28,4,128,1,1,0.9574,0.0304,178.32,0.48186,25.25,24.97
+deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,collapse,10000,28,4,128,1,2,0.9639,0.3925,125.33,0.48186,17.39,16.94
+deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,collapse,10000,28,4,128,1,3,0.7137,0.1149,108.05,0.48186,30.59,30.38
+Qwen/Qwen2.5-14B,no collapse,1000000.0,40,8,128,1,0,0.8973,0.0329,24.22,0.05529,21.3,19.91
+Qwen/Qwen2.5-14B,no collapse,1000000.0,40,8,128,1,1,0.9201,0.0156,22.52,0.05529,18.76,18.76
+Qwen/Qwen2.5-14B,no collapse,1000000.0,40,8,128,1,2,0.7913,0.0137,14.64,0.05529,23.6,23.14
+Qwen/Qwen2.5-14B,no collapse,1000000.0,40,8,128,1,3,0.8354,0.007,19.71,0.05529,24.14,24.58
+Qwen/Qwen2.5-14B,no collapse,1000000.0,40,8,128,1,4,0.9347,0.0764,24.77,0.05529,15.58,15.92
+Qwen/Qwen2.5-14B,no collapse,1000000.0,40,8,128,1,5,0.9186,0.5353,18.41,0.05529,19.21,18.43
+Qwen/Qwen2.5-14B,no collapse,1000000.0,40,8,128,1,6,0.7755,0.0802,13.06,0.05529,23.33,24.3
+Qwen/Qwen2.5-14B,no collapse,1000000.0,40,8,128,1,7,0.8251,0.0069,20.92,0.05529,21.67,20.91
+deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,no collapse,1000000.0,40,8,128,1,0,0.897,0.0363,24.13,0.05542,21.37,20.16
+deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,no collapse,1000000.0,40,8,128,1,1,0.9205,0.0151,22.45,0.05542,19.19,19.03
+deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,no collapse,1000000.0,40,8,128,1,2,0.7897,0.0145,14.55,0.05542,23.74,23.35
+deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,no collapse,1000000.0,40,8,128,1,3,0.8348,0.0096,19.64,0.05542,24.45,24.68
+deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,no collapse,1000000.0,40,8,128,1,4,0.9352,0.0716,24.83,0.05542,15.35,16.22
+deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,no collapse,1000000.0,40,8,128,1,5,0.9195,0.5107,18.56,0.05542,18.87,18.31
+deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,no collapse,1000000.0,40,8,128,1,6,0.7813,0.0644,13.04,0.05542,23.26,24.53
+deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,no collapse,1000000.0,40,8,128,1,7,0.8278,0.0072,20.84,0.05542,21.74,21.09
+meta-llama/Llama-3.1-8B,no collapse,500000.0,32,8,128,0,0,0.4165,0.0244,10.09,0.02357,28.79,29.01
+meta-llama/Llama-3.1-8B,no collapse,500000.0,32,8,128,0,1,0.5188,0.0251,6.76,0.02357,31.4,31.38
+meta-llama/Llama-3.1-8B,no collapse,500000.0,32,8,128,0,2,0.4472,0.0181,8.69,0.02357,31.62,31.71
+meta-llama/Llama-3.1-8B,no collapse,500000.0,32,8,128,0,3,0.4422,0.029,5.76,0.02357,33.22,33.11
+meta-llama/Llama-3.1-8B,no collapse,500000.0,32,8,128,0,4,0.4885,0.0188,9.07,0.02357,34.27,34.38
+meta-llama/Llama-3.1-8B,no collapse,500000.0,32,8,128,0,5,0.4877,0.0942,5.61,0.02357,32.94,32.66
+meta-llama/Llama-3.1-8B,no collapse,500000.0,32,8,128,0,6,0.4752,0.0534,10.56,0.02357,30.67,30.45
+meta-llama/Llama-3.1-8B,no collapse,500000.0,32,8,128,0,7,0.2766,0.4083,6.13,0.02357,36.39,36.32
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B,no collapse,500000.0,32,8,128,0,0,0.4302,0.0293,11.35,0.02968,28.17,28.26
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B,no collapse,500000.0,32,8,128,0,1,0.5461,0.0213,7.94,0.02968,30.68,30.53
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B,no collapse,500000.0,32,8,128,0,2,0.4549,0.023,8.15,0.02968,31.8,31.74
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B,no collapse,500000.0,32,8,128,0,3,0.4586,0.0269,5.92,0.02968,32.45,32.27
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B,no collapse,500000.0,32,8,128,0,4,0.5036,0.0212,8.67,0.02968,33.74,33.62
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B,no collapse,500000.0,32,8,128,0,5,0.5226,0.0762,6.69,0.02968,32.64,32.6
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B,no collapse,500000.0,32,8,128,0,6,0.5068,0.0423,13.3,0.02968,30.16,30.05
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B,no collapse,500000.0,32,8,128,0,7,0.2884,0.399,6.94,0.02968,36.37,36.52
+Qwen/Qwen2.5-14B-Instruct,no collapse (external),1000000.0,40,8,128,1,0,0.8967,0.0307,24.25,0.05534,21.26,20.05
+Qwen/Qwen2.5-14B-Instruct,no collapse (external),1000000.0,40,8,128,1,1,0.9198,0.0156,22.52,0.05534,18.76,18.67
+Qwen/Qwen2.5-14B-Instruct,no collapse (external),1000000.0,40,8,128,1,2,0.7908,0.0138,14.64,0.05534,23.57,22.96
+Qwen/Qwen2.5-14B-Instruct,no collapse (external),1000000.0,40,8,128,1,3,0.8344,0.0074,19.75,0.05534,24.16,24.56
+Qwen/Qwen2.5-14B-Instruct,no collapse (external),1000000.0,40,8,128,1,4,0.9343,0.0719,24.79,0.05534,15.66,15.87
+Qwen/Qwen2.5-14B-Instruct,no collapse (external),1000000.0,40,8,128,1,5,0.9181,0.5296,18.42,0.05534,19.1,18.5
+Qwen/Qwen2.5-14B-Instruct,no collapse (external),1000000.0,40,8,128,1,6,0.774,0.0769,13.08,0.05534,23.35,24.33
+Qwen/Qwen2.5-14B-Instruct,no collapse (external),1000000.0,40,8,128,1,7,0.824,0.0069,20.93,0.05534,21.74,21.08
+Qwen/Qwen2.5-32B-Instruct,no collapse (external),1000000.0,40,8,128,1,0,0.9068,0.0303,23.68,0.0551,20.81,20.36
+Qwen/Qwen2.5-32B-Instruct,no collapse (external),1000000.0,40,8,128,1,1,0.9232,0.0122,23.05,0.0551,18.69,18.12
+Qwen/Qwen2.5-32B-Instruct,no collapse (external),1000000.0,40,8,128,1,2,0.7872,0.0129,14.28,0.0551,24.13,24.69
+Qwen/Qwen2.5-32B-Instruct,no collapse (external),1000000.0,40,8,128,1,3,0.8466,0.0086,18.98,0.0551,23.77,23.99
+Qwen/Qwen2.5-32B-Instruct,no collapse (external),1000000.0,40,8,128,1,4,0.9374,0.0674,24.69,0.0551,16.47,16.47
+Qwen/Qwen2.5-32B-Instruct,no collapse (external),1000000.0,40,8,128,1,5,0.925,0.4521,19.96,0.0551,22.42,22.55
+Qwen/Qwen2.5-32B-Instruct,no collapse (external),1000000.0,40,8,128,1,6,0.773,0.1164,12.57,0.0551,23.74,24.8
+Qwen/Qwen2.5-32B-Instruct,no collapse (external),1000000.0,40,8,128,1,7,0.8356,0.0053,20.89,0.0551,20.78,20.58
+Qwen/Qwen2.5-1.5B-Instruct,unlabelled,1000000.0,12,2,128,1,0,0.9995,0.3933,322.36,0.71956,-0.61,3.14
+Qwen/Qwen2.5-1.5B-Instruct,unlabelled,1000000.0,12,2,128,1,1,0.9993,0.0532,261.38,0.71956,7.37,6.17
+Qwen/Qwen2-7B-Instruct,unlabelled,1000000.0,28,4,128,1,0,0.9989,0.021,167.32,0.37349,4.54,10.9
+Qwen/Qwen2-7B-Instruct,unlabelled,1000000.0,28,4,128,1,1,0.9955,0.0098,125.13,0.37349,16.64,17.45
+Qwen/Qwen2-7B-Instruct,unlabelled,1000000.0,28,4,128,1,2,0.9965,0.2473,105.19,0.37349,-1.66,12.24
+Qwen/Qwen2-7B-Instruct,unlabelled,1000000.0,28,4,128,1,3,0.987,0.0496,84.49,0.37349,10.39,10.32

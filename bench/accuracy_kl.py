@@ -62,6 +62,10 @@ CONFIGS.update({
     "mxc0.200_khp": ("mxfp4_c0.200_h~p", "mxfp4_c0.200"),
     # 11-12 night: FP8 K with mean removal (R1-Distill-Qwen-7B collapses with plain FP8 K; its K has large channel means)
     "fp8_ks": ("fp8~s", "fp8"),
+    # 11-29: which side loses at 120K (FP8 on one side only; the other stays BF16)
+    "fp8_k": ("fp8", None), "fp8_v": (None, "fp8"),
+    # 11-29 E1r: the recipe split into its K and V halves (use with ":4" for the 4 BF16 sink tokens, as nvfp4_khs:4)
+    "rec_k": ("nvfp4_h~s", None), "rec_v": (None, "nvfp4"),
     # 11-14: per-position bias centering (`~b`, see fake()); models with a k_proj bias only
     "nvfp4_khb": ("nvfp4_h~b", "nvfp4"), "fp8_kb": ("fp8~b", "fp8"),
     # 11-14 (afternoon): the rotating version's cost / precision. `nvfp4_khbN`: correct only the top N rotary pairs per
@@ -201,6 +205,16 @@ def make_cache_cls():
             if layer_idx in self.skip:
                 return super().update(key_states, value_states, layer_idx, *args, **kwargs)
             kf = self.kfmt
+            cur = getattr(self, "cur", None)
+            if kf and kf.endswith("~b") and cur is not None and key_states.shape[2] == 1 and self.bonly is None:
+                # 11-28: `~b` in decode mode (bench/reasoning_eval.run_config): the new key of row r sits at position
+                # cur[r]; subtract RoPE(b, cur[r]) and the row's stored mean, quantize, add both back
+                pbs = self.pb[layer_idx][0][:, cur[:, 0].cpu(), :].permute(1, 0, 2).unsqueeze(2)    # (B, Hk, 1, D)
+                pbs = pbs.to(key_states.device, torch.float32)
+                mu = self.kmu[layer_idx]
+                kq = (dequantize(quantize(key_states.float() - pbs - mu, kf[:-2])) + mu + pbs).to(key_states.dtype)
+                vq = fake(value_states, self.vfmt, self.sink)
+                return super().update(kq, vq, layer_idx, *args, **kwargs)
             if kf and kf[-2:] in ("~b", "~B") and self.bonly is not None and layer_idx not in self.bonly:
                 kq = fake(key_states, kf[:-2] + "~s", self.sink, self.kmu.get(layer_idx))
             else:

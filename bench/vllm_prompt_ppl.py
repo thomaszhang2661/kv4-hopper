@@ -32,6 +32,23 @@ CONFIGS = {"auto": ("auto", {}), "fp8": ("fp8", {}),
            # 11-12 night: the full recipe (NVFP4 + K rotation + static K mean + 4 BF16 sinks + layer 0 BF16)
            "plugin_recipe": ("ultraquant_4bit", {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0",
                                                  "KV4_KMEAN": "1", "KV4_SINKS": "1"}),
+           # 11-21: C1, the recipe with K on FP8 tensor cores (KV4_K8)
+           "plugin_recipe_k8": ("ultraquant_4bit", {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0",
+                                                    "KV4_KMEAN": "1", "KV4_SINKS": "1", "KV4_K8": "1"}),
+           # 11-22: C1 with the G = 8 register fix applied to G = 4 too
+           "plugin_recipe_k8v7": ("ultraquant_4bit", {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0",
+                                                      "KV4_KMEAN": "1", "KV4_SINKS": "1", "KV4_K8": "1", "KV4_K8V": "7"}),
+           # 11-22: C2, the recipe with K and P V on FP8 tensor cores (KV4_K8=2)
+           "plugin_recipe_c2": ("ultraquant_4bit", {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0",
+                                                    "KV4_KMEAN": "1", "KV4_SINKS": "1", "KV4_K8": "2"}),
+           # 11-22: the recipe with the old / the v2 sink merge named explicitly. Prompt
+           # logprobs come from prefill, where the merge does not run: these two must agree exactly.
+           "plugin_recipe_mv1": ("ultraquant_4bit", {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0",
+                                                     "KV4_KMEAN": "1", "KV4_SINKS": "1", "KV4_MERGE": "v1",
+                                                     "KV4_MAX_SPLITS_B1": "16"}),
+           "plugin_recipe_mv2": ("ultraquant_4bit", {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0",
+                                                     "KV4_KMEAN": "1", "KV4_SINKS": "1", "KV4_MERGE": "v2",
+                                                     "KV4_MAX_SPLITS_B1": "33"}),
            # 11-15: vLLM's stock UltraQuant at the scale constant proposed in #67176 (KV4_UQ_C patches vLLM's own
            # format.DEFAULT_CONSTANT_C; "stock" above is the default 0.156)
            "stock_c20": ("ultraquant_4bit", {"KV4_VLLM": "0", "KV4_FORMAT": "mxfp4", "KV4_UQ_C": "0.20"}),
@@ -85,10 +102,14 @@ def child(a):
     assert len(wins[-1]) == a.len, "not enough text"
     outs = llm.generate([{"prompt_token_ids": w} for w in wins], SamplingParams(max_tokens=1, prompt_logprobs=0))
     nll, n = 0.0, 0
-    for w, o in zip(wins, outs):
+    for wi, (w, o) in enumerate(zip(wins, outs)):
+        wn, wk = 0.0, 0
         for t, lp in zip(w[1:], o.prompt_logprobs[1:]):
-            nll -= lp[t].logprob
-            n += 1
+            wn -= lp[t].logprob
+            wk += 1
+        nll, n = nll + wn, n + wk
+        # 11-24: per-window NLL (rule: keep fine-grained raw data; windows 0-1 overlap the calibration text)
+        print(f"WINDOW {a.child} {wi} nll_sum {wn:.6f} tokens {wk}", flush=True)
     print(f"RESULT {a.child} [{os.environ.get('KV4_FORMAT', '-')}, boundary {os.environ.get('KV4_BOUNDARY', 'vllm')}, "
           f"mean {os.environ.get('KV4_KMEAN', '0')}, sinks {os.environ.get('KV4_SINKS', '0')}]: ppl {math.exp(nll / n):.4f} nll {nll / n:.6f} over {n} tokens "
           f"({a.windows} x {a.len}, chunk {a.chunk})", flush=True)

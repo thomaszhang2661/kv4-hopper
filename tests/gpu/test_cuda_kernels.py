@@ -22,7 +22,7 @@ hopper = pytest.mark.skipif(not torch.cuda.is_available() or torch.cuda.get_devi
 
 
 @hopper
-@pytest.mark.parametrize("script", ["paged_check", "sink_check", "gqa8_check", "store_check"])
+@pytest.mark.parametrize("script", ["paged_check", "sink_check", "gqa8_check", "store_check", "merge_v2_check"])
 def test_check_script(script):
     env = dict(os.environ, KV4_CHECK_ONLY="1", PYTHONPATH=f"{ROOT}{os.pathsep}{os.environ.get('PYTHONPATH', '')}")
     p = subprocess.run([sys.executable, f"bench/{script}.py"], cwd=ROOT, env=env, capture_output=True, text=True)

@@ -73,6 +73,10 @@ def run(mode):
     env = dict(os.environ, MODEL=MODEL, **RECIPE)
     p = subprocess.run([sys.executable, "-c", CHILD, mode, MODEL], env=env, capture_output=True, text=True)
     line = [x for x in p.stdout.splitlines() if x.startswith("RESULT ")]
+    for x in (p.stdout + p.stderr).splitlines():  # 11-22: the plugin's config line (which K8 / C2 / merge path ran)
+        if "kv4-hopper: ultraquant_4bit slots" in x:
+            print(f"  {mode} child: {x[x.index('kv4-hopper:'):]}", flush=True)
+            break
     if p.returncode or not line:
         return False, f"{mode}: exit {p.returncode}; stderr tail:\n" + "\n".join(p.stderr.splitlines()[-30:])
     return "control 4/4, trigger 4/4" in line[0], line[0]

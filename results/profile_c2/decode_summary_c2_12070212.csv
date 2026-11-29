@@ -1,0 +1,2 @@
+config,shape,step_ms_median,step_ms_min,gpu_span_ms,gpu_busy_ms,gpu_idle_ms,prefill_steps,splits_seen
+c2,1x16384,6.858,6.727,7.106,5.988,1.068,2,

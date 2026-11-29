@@ -1,0 +1,3 @@
+model,config,rate,tag,n_req_window,mean_kv_pct,share_kv_ge99,mean_running,mean_waiting,preemptions_window,tok_s,mean_itl_ms,median_itl_ms,check_running_over_itl_tok_s,tok_s_per_req
+Llama-3.1-8B,fp8_xqa,1.25,ss0a4,2232,99.9,1.0,330.8,385.7,8337,6833.5,51.94,40.3,6369.2,20.66
+Llama-3.1-8B,fp8_xqa,1.3,ss0a4,2319,99.9,0.996,329.0,433.5,8773,6912.0,51.11,39.79,6436.7,21.01

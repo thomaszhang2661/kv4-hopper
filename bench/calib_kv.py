@@ -33,7 +33,7 @@ def main():
     p.add_argument("--out", required=True)
     # 11-12 night: calibration text. "math": MATH-500 problems 200..499 (disjoint from the first 200 used in the
     # reasoning checks) in the chat template, for an in-domain vs cross-domain (wikitext) comparison
-    p.add_argument("--text", default="wikitext", choices=["wikitext", "math"])
+    p.add_argument("--text", default="wikitext", choices=["wikitext", "math", "wikitext_train"])  # 11-24: train split, disjoint from the perplexity evaluation (test)
     # 11-13: --device cpu runs the calibration on a CPU node (short partition; BF16 weights, fp32 statistics), e.g.
     # for 14B-72B models that would otherwise hold one or two H200s
     p.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
@@ -55,7 +55,8 @@ def main():
         assert len(ids) >= a.prompts * a.tokens, f"math text has {len(ids)} tokens"
     else:
         from datasets import load_dataset
-        text = "\n\n".join(load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")["text"])
+        split = "train" if a.text == "wikitext_train" else "test"
+        text = "\n\n".join(load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split=split)["text"])
         ids = tok(text, return_tensors="pt").input_ids[0]
     n_layers = model.config.num_hidden_layers
     s_k = [None] * n_layers

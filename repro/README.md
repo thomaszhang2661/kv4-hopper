@@ -1,4 +1,4 @@
-# Reproduction map for `paper/main.tex` and `paper/v2/main.tex` (11-19; additions 11-21, 11-22)
+# Reproduction map for `paper/main.tex` and `paper/v2/main.tex` (11-19; additions 11-21, 11-22, 11-23)
 
 For every table and figure of the paper: what it shows, which result files and analysis script it uses, and the
 Slurm jobs that produced its numbers, with the exact `sbatch` line as Slurm recorded it (`sacct -o SubmitLine`,
@@ -332,6 +332,11 @@ Section 9 (limitations) speed numbers that belong here:
 - **11990702** (kv4srv) - seed 1 at 1.35 and 1.5 (FP8 0.94 / 0.75, ours 0.86 / 1.00; API-server CPU diagnostics). Node d4053, COMPLETED, KV4_COMMIT `752b45e`.
   ```
   sbatch -J kv4srv -p gpu-short --gres=gpu:h200:1 --exclude=d4077 -t 01:50:00 --export=ALL,KV4_COMMIT=752b45e,W=_reason,IN=1024,OUT=8192,RANGE=0.5,NP=150,NPT=600,RATES=1.35 1.5,SEED=1,RTAG=_s1 slurm/vllm_serve.sbatch
+  ```
+  **Correction 11-24:** the 1.5 seed-1 cells of `tab:serve` (FP8 0.75 with 1375 preemptions, ours 1.00) are NOT from this job. Job 12008483 (below) wrote the same file names (`*_r1.5_s1.json`, `metrics_*_r1.5_s1.csv`) on 11-20 and overwrote this job's files on the cluster; `results/serve_goodput_x_11-21.csv` and the paper use 12008483's run. This job's 1.5 run (FP8 0.7456, 1466 preemptions; ours 1.00) survives only in the local copy of `results/vllm_serve_x` and in `results/serve_goodput_xqa_11-19.csv`. Its 1.35 seed-1 cells are from this job (only writer).
+- **12008483** (kv4srv) - seed 1 at 1.25 and 1.5 (the 1.25 seed-1 cells; overwrote 11990702's 1.5 seed-1 files, see above). Node d4053 (with 12009230 and 11987623 on other GPUs of the same node, all three started 11-20 13:33:25), COMPLETED, KV4_COMMIT `a0de09b`.
+  ```
+  sbatch -J kv4srv -p gpu --gres=gpu:h200:1 --exclude=d4077 -t 02:00:00 --export=ALL,KV4_COMMIT=a0de09b,W=_reason,IN=1024,OUT=8192,RANGE=0.5,NP=150,NPT=600,RATES=1.25 1.5,SEED=1,RTAG=_s1 slurm/vllm_serve.sbatch
   ```
 - **11991941** (kv4srv) - "4 API servers" rows: seed 0, `APISRV=4`. Node d4053, COMPLETED, KV4_COMMIT `b01164e`.
   ```
@@ -897,7 +902,7 @@ NVBit opcode histograms: `results/nvbit_xqa/` (12042910: XQA pages 16 / 64, our 
 
 ### Section 7, "Two runs of ours that did not reproduce"
 
-Original runs: 12009230 (seed 2 at 1.25 / 1.5, 4 API servers; TIMEOUT after both rates) and 11981960 (seed 0 at 0.25 / 0.5, one API server); both rows stay in the result CSVs. Miss timeline: `bench/serve_miss_timeline.py` (12044811). Reruns: 12044817 (seed 2 at 1.25, 4 API servers, both configs), 12044818 (seed 0 at 0.25 / 0.5, 4 API servers, both configs), 12044819 (seed 0 at 0.25 / 0.5, one API server, ours, `RTAG=_rep`).
+Original runs: 12009230 (seed 2 at 1.25 / 1.5, ONE API-server process: its SubmitLine has no APISRV, corrected 11-24; d4053, with 12008483 and 11987623 on other GPUs of the node; TIMEOUT during its FP8 server, which wrote no result) and 11981960 (seed 0 at 0.25 / 0.5, one API server); both rows stay in the result CSVs. Miss timeline: `bench/serve_miss_timeline.py` (12044811). Reruns: 12044817 (seed 2 at 1.25, 4 API servers, both configs), 12044818 (seed 0 at 0.25 / 0.5, 4 API servers, both configs), 12044819 (seed 0 at 0.25 / 0.5, one API server, ours, `RTAG=_rep`).
 
 ```
 12044811 (c0633): sbatch -J kv4ana -p short -t 00:30:00 --mem=24G -o logs/kv4miss-%j.out --wrap python3 bench/serve_miss_timeline.py results/vllm_serve_x/Llama-3.1-8B_recipe_reason_i1024_o8192_x0.5_r0.25.json results/vllm_serve_x/Llama-3.1-8B_recipe_reason_i1024_o8192_x0.5_r0.5.json results/vllm_serve_x/Llama-3.1-8B_fp8_xqa_reason_i1024_o8192_x0.5_r0.5.json results/vllm_serve_x/Llama-3.1-8B_recipe_reason_i1024_o8192_x0.5_r1.25_s2.json results/vllm_serve_x/Llama-3.1-8B_recipe_reason_i1024_o8192_x0.5_r1.25_s1.json
@@ -1011,6 +1016,26 @@ Log: our internal experiment log. Code listed there (`kv4/cuda/decode_fp4_k8.cu`
 - SubmitLines: none of the 11-22 items has one in this map; everything above gives job, node and commit only, not the `sacct` SubmitLine; query `sacct -j <id> -o SubmitLine%400` on the login node if an exact line is needed.
 - Older, still open: 11850980 and 11873291 logs (prefill / small-batch profile numbers quoted in v2), listed under UNKNOWN items.
 
+## 11-22 evening additions (numbers added to `paper/v2/main.tex` after the section above; 11-23 index)
+
+Logs name job, node, commit label and settings; account flags are dropped as above. Every path in the table was
+checked to exist in `results/` on 11-23 (raw `*.out` / `*.log` copies under `results/nvbit_uq/` and `results/nvbit_p2/`
+are kept in the dev repo; `tools/sync_public.py` and the supplement do not publish raw Slurm output).
+
+| v2 item | job(s) (node, commit) | result files | log |
+|---|---|---|---|
+| P2 cumulative ablation (L0 pipeline -> shipped kernel, `tab:ablation` appendix; every variant bit-identical to the shipped kernel; NVBit counts per step) | **12070236** (H200 SXM d4054, 14304a8); SASS check 12070254 | `results/ablation_cumul_H200_v1.csv`, `results/nvbit_p2/job12070236.log`, `results/nvbit_p2/sass_same_12070254.txt` | our internal experiment log 11-22 "P2 results"; `docs/review_response_11-22.md` item 15; script `slurm/ablation_cumul.sbatch` |
+| UltraQuant NVBit row (vLLM 0.33 stock kernel, 22.5 instr/value = 42.3 per byte; 1.444 ms, 395 GB/s, 8.2% of bandwidth; B = 32, S = 16K) | **12073570** (H200 SXM d4054, 52d12f3); debug 12073487 (H200 NVL d4077, same counts) | `results/nvbit_uq/` (`uq_time_H200.csv`, `uq_stock_12073570.log`, `uq_stock_dbg12073487.log`, `kv4uqnvbit-12073570.out`, `kv4uqdbg-12073487.out`) | `docs/review_response_11-22.md` (UltraQuant source line); our internal experiment log "(uq) result" |
+| FA4 capacity refinement (FP8-FA4 at 1.2 and 1.275 req/s: 1.000 and 0.858; bracket [1.25, 1.275), C1 / FA4 = 1.32-1.33x) | **12069461** (H200 SXM d4054, 40d6200; first pair of runs in 12063653); shares by `bench/analyze_serve.py` jobs 12069409 and 12070303 | `results/serve_goodput_fa4_11-22.csv`, `results/vllm_forward_fa4d/serve-12069461.log` (per-run serving JSONs on cluster only) | our internal experiment log "Refinement result"; same job also listed under "Missing locally" below |
+| Merge v2 as default (`KV4_MERGE=v2`, 33 splits at B = 1; `KV4_MERGE=v1` restores the old path): timing + pytest | **12073147** (H200 SXM d4054); accuracy check 12073148 (sharing d4077) | `results/merge_v2_default/` (`decode_*_12073148.{json,csv}`, `*_plugin_recipe_mv{1,1_rep,2_16,2_b1}.json`) | our internal experiment log "Results, check jobs 12073147 and 12073148"; `slurm/merge_v2_default.sbatch` |
+| Merge v2 default, decode check rerun with a valid control (old merge, other split counts) | **12074215** (sharing d4077, f9e5511) | `results/merge_v2_default/decode_*_12074215.{json,csv}`, `decode_compare_{Llama-3.1-8B,Qwen2.5-7B-Instruct}_12074215.csv` | our internal experiment log "decode-check rerun" |
+| C2 per step with store v2 (FP8 XQA / k8 / c2; k8 / c2 = 0.997 at 1 x 16K, 1.002 at 1 x 32K, ...; K8 ran the old merge because 024ed10 predates the default) | **12072859** (H200 SXM d4054, gpu-short, 024ed10) | `results/vllm_forward_c2_v2/Llama-3.1-8B_{fp8_fi_xqa,plugin_recipe_k8,plugin_recipe_c2}.json`, `results/c2_logs/kv4fwdc2v2-12072859.out.txt` | our internal experiment log "Result, per step with store v2" |
+| phi-4 per step (FP8 XQA / ours, 7 shapes: 0.99-1.00x at B = 1, 1.01-1.28x at B >= 8; BF16 cannot hold 64 x 8K) | **12069919** | `results/vllm_forward_more/phi-4_{fp8_fi,fp8_fi_xqa,plugin_recipe}.json` | our internal experiment log "phi-4 per step"; `docs/review_response_11-22.md` row 2 |
+| G = 7 kernel check (G = 4 / 7 / 8, eager timer, XQA at G = 7 / 8; G = 7 within 0.7% of G = 8) | **12069917** (H200, commit label 2dd24c7 in the CSV) | `results/g7_check_H200_v1.csv` | our internal experiment log "G = 7 check"; `slurm/g7_check.sbatch` |
+
+Node and commit fields not shown in the logs for 12069919 and 12069917 are not recorded here (not re-queried from
+`sacct`). The Qwen2.5-7B-Instruct G = 7 per-step job 12053279 is older and already in `results/vllm_forward_more/`.
+
 ## UNKNOWN items
 
 1. Exact command (and host) that produced `results/serve_goodput_xqa_11-19.csv` (`analyze_serve.py --boot 1000`
@@ -1043,3 +1068,29 @@ Log: our internal experiment log. Code listed there (`kv4/cuda/decode_fp4_k8.cu`
 7. (Fixed 11-19.) The inputs that were on cluster only (`baseB2_*`, `sinkS_*`, `stepD_*`, `ctxC_*`,
    `vllm_forward_xqa_bf16/`, the R1-Distill-Qwen-7B and Qwen2.5 FP8 MATH CSVs, ProLong RULER CSVs,
    `final_table_recipe_H200_pr53060.csv`) are now in `results/`, so every table can be regenerated from the repo.
+
+## 11-23 additions (numbers in `paper/v2/main.tex` from the 11-23 jobs)
+
+Node, account and state from `sacct` (queried 11-24 from the login node); commit labels from the job logs (`KV4_COMMIT`,
+a label, see the top of this file). The steady-state serving reruns for `tab:capacity` are listed last; their numbers
+are not in the paper yet.
+
+| v2 item | job(s) (node, commit) | result files | log |
+|---|---|---|---|
+| Final kernel table: best FP8 (min of XQA, FA4) over paged NVFP4 / C1 / C2, 11 shapes (1.10-1.48x, 1.15-1.70x, 1.22-1.76x) | **12076295** (H200 SXM d4054, 18dc0ae) | `results/final_v2/fa4_fp8_H200_v2final{,_fa4,_paged}.csv` | our internal experiment log "Kernel level: 12076295"; our internal experiment log 11-23 "Kernel table done" |
+| Final per-step table inside vLLM (FP8 XQA / recipe / recipe + C1, 9 shapes) | **12076297** (H200 SXM d4053, 18dc0ae) | `results/vllm_forward_v2final/v033/` | our internal experiment log 11-23 "v2 final per step" |
+| C2 per step with the parallel merge (FP8 XQA / K8 / C2 old merge / C2 merge v2), plus CHECK of splits 16 / 33 | **12077705** (H200 SXM d4053, f80845b) | `results/vllm_forward_c2_mergev2/Llama-3.1-8B_{fp8_fi_xqa,plugin_recipe_k8,plugin_recipe_c2,plugin_recipe_c2m2}.json` | our internal experiment log 11-23 "(B) per step M5" |
+| Per-pipe rates and bandwidth ceilings (App. E "Bandwidth ceiling and per-pipe rates": LOP3 / PRMT / SHF / IMAD ~64, F2FP ~57-64, FFMA 126, MUFU 16 per SM per clock; read-only 93.1-94.5%, D2D copy 89.5%) | **12090189** (H200 SXM d4054, 10a9241) | `results/pipe_microbench/{microbench,clocks,sass}_12090189.txt` | our internal experiment log 11-23 "kv4pipe 12090189"; source `bench/pipe_microbench.cu`, `slurm/pipe_microbench.sbatch` |
+| Current-default decode profile (D.3: decode 12.4, merge 4.0, q rotation 1.1, write 5.1 us/layer) | **12090528** (H200 SXM d4052, dd37ee3) | `results/profile_11-22/decode_kernels_{recipe,fp8_fi_xqa}_12090528.csv`, `*_12090528_trace.json.gz` | our internal experiment log 11-23 (MODE=decodeonly, `slurm/prof_11-22.sbatch`) |
+| Fusion upper bound (D.3 "Fusion upper bound", Sec. 11: skipping merge + q prep saves 0.7 / 1.1 / 5.3 / 2.1% at 1x16K / 1x32K / 8x16K / 16x64K) | **12090546** (H200 SXM d4052, 38515c9) | `results/vllm_forward_abl/v033/` | our internal experiment log 11-23 "Fusion upper bound kv4ablF 12090546"; switch `KV4_ABL_SKIP` in `integrations/vllm_plugin/kv4_vllm/backend.py` (timing only, outputs wrong by design) |
+| L2 flush type check (read vs write flush moves ours / XQA by -0.03..+0.06; cited in Sec. 5 and D.3 for isolated-call costs) | **12038010** (H200 SXM d4055, 11-21) | `results/xqa_compare_H200_l2_{read,write}.csv` | our internal experiment log 11-21 "(ch) L2 flush check" |
+| Validation of `bench/analyze_steady.py` (W = 0 reproduces `bench/analyze_serve.py` on 77 / 77 old Llama runs) | **12093686** (CPU c0669) | `results/serve_steady_validate.csv`, `results/serve_goodput_validate_ref.csv` | our internal experiment log 11-23 "validation result" |
+
+**Steady-state serving reruns for `tab:capacity` (submitted 11-23, pending at 11-24; plan our internal experiment log):**
+12093677 (L0, Llama-3.1-8B), 12093678 (Q0, Qwen3-32B), 12093679 (Q1, Qwen3-32B FP8 seed 1), 12093681 (X0, Qwen2.5-72B
+FP8 weights), 12093682 (X1, 72B FP8 seed 1); results to `results/vllm_serve_ss/`, analysis `bench/analyze_steady.py`
+(W = 600 / M = 1800 s; 72B W = 900 / M = 2700 s). 11-24: cancelled while pending and resubmitted split into rate-pair jobs (our log, 11-24): 12098045-12098054. Fill in node, commit and files when they finish.
+
+## Jobs cancelled before running (11-23)
+
+- **12069931, 12069932** (kv4srv, long-context serving, seeds 1 / 2, rates 0.75 / 1 / 1.25, 16K in / 1K out, NP=150, NPT=300 s windows) and **12069934, 12070165** (kv4srv, shared-prefix serving, rates 1 / 2 / 4 and 6 / 8 / 12, NP=150, NPT=300 s), all on one account at KV4_COMMIT 2dd24c7, pending since 11-22, cancelled 11-23 by the user's decision. Reason: they use the same short arrival windows (300-600 s) as the runs behind the capacity table, in which KV-cache use is still rising when arrivals stop (FP8 Llama-3.1-8B at 1.25 req/s: 74% at 480 s, 91% at 600 s, peak 95% at 660 s), so they would measure a burst, not a steady state; and they ran the pre-11-22 merge. No paper number depends on them. The steady-state reruns (longer windows, >= 600 requests at boundary rates, cache-use logging) replace them.

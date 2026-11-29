@@ -54,6 +54,11 @@ def measured(impl, b, s):
                     if (r["impl"] == name and int(r["batch"]) == b and int(r["ctx"]) == s
                             and r["config"] == "splits=1,nst=2"):
                         return float(r["peak_frac"])
+        if kind == "uq":  # vLLM stock UltraQuant, timed in the NVBit job itself (ncu_target.py --time, SXM rows)
+            rows = [r for r in csv.DictReader(open(ROOT / "nvbit_uq" / "uq_time_H200.csv"))
+                    if r["impl"] == impl and int(r["batch"]) == b and int(r["ctx"]) == s and "NVL" not in r["gpu"]]
+            if rows:
+                return float(rows[-1]["peak_frac"])
         if kind == "bd":
             for r in csv.DictReader(open(ROOT / "bench_bitdecoding_H200_b32.csv")):
                 if r["impl"] == "bitdecoding" and int(r["batch"]) == b and int(r["ctx"]) == s:

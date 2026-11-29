@@ -22,7 +22,8 @@ import time
 
 import torch
 
-from bench.accuracy_kl import CONFIGS, fake, make_cache_cls
+from bench.accuracy_kl import CONFIGS, fake, make_cache_cls, rope_bias
+from kv4.formats import dequantize, quantize
 
 PROMPT = "{problem}\nPlease reason step by step, and put your final answer within \\boxed{{}}."
 
@@ -80,6 +81,10 @@ def run_config(model, tok, problems, kf, vf, sink, bs, new, Cache, skip=()):
                         logits_to_keep=1)
             if kf is not None:
                 smooth = kf.endswith("~s")
+                bmode = kf.endswith("~b")  # 11-28: per-position bias centering in decode mode (khb task accuracy)
+                if bmode:
+                    PB = rope_bias(model, ids.shape[1] + new + 1)
+                    assert PB, "~b needs a model with a k_proj bias"
                 for li, layer in enumerate(cache.layers):
                     if li in skip:  # kept unquantized, as vLLM's --kv-cache-dtype-skip-layers
                         continue
@@ -87,14 +92,25 @@ def run_config(model, tok, problems, kf, vf, sink, bs, new, Cache, skip=()):
                     for r, p in enumerate(pads):
                         s0 = p + sink  # the first `sink` real tokens of row r stay BF16; padding is masked anyway
                         k = layer.keys[r:r + 1, :, s0:]
+                        if bmode:  # real positions sink .. n_r - 1 (position ids start at 0 at the first real token)
+                            n_r = ids.shape[1] - p
+                            pbs = PB[li][:, :, sink:n_r].to(k.device, torch.float32)
+                            kc = k.float() - pbs
+                            mu = kc.mean(2, keepdim=True)
+                            mus.append(mu)
+                            layer.keys[r:r + 1, :, s0:] = (dequantize(quantize(kc - mu, kf[:-2])) + mu + pbs).to(k.dtype)
+                            layer.values[r:r + 1, :, s0:] = fake(layer.values[r:r + 1, :, s0:], vf, 0)
+                            continue
                         # `~s`: K mean over this row's prompt (after the sink), kept for every generated token. The
                         # BF16 sink keys stay raw here: in fake quant the mean is added back, so nothing differs.
                         mu = k.float().mean(2, keepdim=True) if smooth else None
                         mus.append(mu)
                         layer.keys[r:r + 1, :, s0:] = fake(k, kf, 0, mu)
                         layer.values[r:r + 1, :, s0:] = fake(layer.values[r:r + 1, :, s0:], vf, 0)
-                    if smooth:
+                    if smooth or bmode:
                         cache.kmu[li] = torch.cat(mus, 0)
+                    if bmode:
+                        cache.pb[li] = PB[li]
                 cache.kfmt, cache.vfmt = kf, vf
                 cache.skip = set(skip)
             nxt = out.logits[:, -1].argmax(-1, keepdim=True)
@@ -103,6 +119,7 @@ def run_config(model, tok, problems, kf, vf, sink, bs, new, Cache, skip=()):
             cur = pos[:, -1:] + 1
             for _ in range(new - 1):
                 am = torch.cat([am, torch.ones_like(nxt)], -1)
+                cache.cur = cur  # 11-28: per-row position of the new token (used by `~b` in decode mode only)
                 out = model(nxt, attention_mask=am, position_ids=cur, use_cache=True, past_key_values=cache)
                 nxt = out.logits[:, -1].argmax(-1, keepdim=True)
                 nxt = torch.where(done[:, None], torch.full_like(nxt, tok.eos_token_id), nxt)

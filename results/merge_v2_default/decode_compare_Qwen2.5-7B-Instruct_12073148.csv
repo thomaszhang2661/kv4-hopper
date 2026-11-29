@@ -1,0 +1,7 @@
+model,part,a,b,first_divergence,mean_abs_dlogprob,max_abs_dlogprob
+Qwen2.5-7B-Instruct,b1,old33,old16,128 128 128 128,0.00000,0.00000
+Qwen2.5-7B-Instruct,b1,v2_33,old16,9 1 104 29,0.03311,0.46478
+Qwen2.5-7B-Instruct,b1,v2_33,old33,9 1 104 29,0.03311,0.46478
+Qwen2.5-7B-Instruct,b8,old33,old16,128 128 128 128 128 128 128 128,0.00000,0.00000
+Qwen2.5-7B-Instruct,b8,v2_33,old16,51 69 79 128 128 128 128 128,0.01638,0.28492
+Qwen2.5-7B-Instruct,b8,v2_33,old33,51 69 79 128 128 128 128 128,0.01638,0.28492

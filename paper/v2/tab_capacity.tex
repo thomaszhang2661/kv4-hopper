@@ -1,0 +1,42 @@
+\begin{table}[!tb]
+\centering
+\caption{Sustained request rate of one GPU under steady-state load (reasoning-like workload: 1K input, 8K output, lengths uniform within $\pm$50\%; Poisson arrivals; H200 SXM; four API-server processes; FP8 with XQA decode). Arrivals cover a warm-up $W$ and a measured window $M$ ($W = 600$ s and $M = 1800$ s on Llama-3.1-8B and Qwen3-32B, 900 and 2700 s on Qwen2.5-72B); only requests arriving in $M$ count. Unmarked rates are the design rates of the test fixed in advance (the boundary rates of the earlier 600-s brackets); $^{\dagger}$rates added after the design results, each with its prediction fixed before it ran, mostly with one seed (post-hoc; Appendix~\ref{sec:serving}). Runs: share of measured requests that meet the SLO (time to first token $\leq$ 2 s, time per output token $\leq$ 100 ms), the number of measured requests and the steadiness verdict (st: steady, hf: fails the headroom rule, ns: not steady), one entry per seed in seed order; seed 2 is an extra seed added by the rule of Appendix~\ref{sec:serving}. A run holds if its share is at least 0.99. Steadiness does not enter the verdicts; a run that is not steady or fails the headroom rule calls for an extra seed (Appendix~\ref{sec:serving}). The three ns runs on Llama-3.1-8B (share 1.000, mean cache use 23--35\%, falling) got none: FP8's uncertain endpoints count as held, so no second seed could move its bracket, and for ours at 1.0 only a failed second seed could have lowered our bracket end. Endpoint: held if every run holds, failed if every run fails, uncertain otherwise; $^{1}$single run. Bracket: [highest held rate, lowest rate not held) over all rates run, with our uncertain endpoints counted as failed and FP8's as held. Ratio: [our held rate / FP8's first rate not held, our first rate not held / FP8's held rate]; a dagger on a bracket end or a ratio marks one that rests on a post-hoc rate. The test fixed in advance, which uses the design rates only, gives no valid verdict on any model (Section~\ref{sec:e2e}). FP8 and ours of a design rate pair ran in one job on one GPU, except that ours on Llama-3.1-8B ran in jobs of its own after the paired jobs reached their time limit, as fixed in advance; post-hoc runs ran one configuration per job. KV tokens: vLLM's reported cache size (FP8 / ours) in the earlier serving runs with the same engine settings. Per step: pure decode speed-up over FP8 at $B \geq 8$ (\texttt{vllm bench forward}). Qwen2.5-72B-Instruct uses FP8 weights (RedHatAI FP8-dynamic) to fit on one GPU.}
+\label{tab:capacity}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lllllll@{}}
+\toprule
+Model & Config. & Rate & Runs: share (measured requests) steadiness, by seed & Endpoint & Bracket & Ratio \\
+\midrule
+Llama-3.1-8B                & FP8  & 0.75$^{\dagger}$  & 1.000 (1330) ns                                & held$^{1}$   & [1.0$^{\dagger}$, 1.1$^{\dagger}$)   & 1.00--1.25$\times$$^{\dagger}$ \\
+KV 1.78M / 2.90M            &      & 0.85$^{\dagger}$  & 1.000 (1513) ns                                & held$^{1}$   &                                      & \\
+per step 1.12--1.64$\times$ &      & 1.0$^{\dagger}$   & 1.000 (1787) st                                & held$^{1}$   &                                      & \\
+                            &      & 1.1$^{\dagger}$   & 0.201 (1972) sa                                & failed$^{1}$ &                                      & \\
+                            &      & 1.25              & 0.000 (2232) sa                                & failed$^{1}$ &                                      & \\
+                            &      & 1.3               & 0.000 (2319) st                                & failed$^{1}$ &                                      & \\
+                            & Ours & 1.0$^{\dagger}$   & 1.000 (1787) ns                                & held$^{1}$   & [1.1$^{\dagger}$, 1.25$^{\dagger}$)  & \\
+                            &      & 1.1$^{\dagger}$   & 0.999 (1972) st                                & held$^{1}$   &                                      & \\
+                            &      & 1.25$^{\dagger}$  & 1.000 (2232) hf; 0.887 (2236) hf               & uncertain    &                                      & \\
+                            &      & 1.4$^{\dagger}$   & 0.311 (2496) hf                                & failed$^{1}$ &                                      & \\
+                            &      & 1.6               & 0.012 (2860) st                                & failed$^{1}$ &                                      & \\
+                            &      & 1.65              & 0.000 (2960) st                                & failed$^{1}$ &                                      & \\
+\midrule
+Qwen3-32B                   & FP8  & 0.25              & 0.996 (449) st; 1.000 (443) st                 & held         & [0.25, 0.275)                        & 1.31--1.60$\times$$^{\dagger}$ \\
+KV 0.50M / 0.82M            &      & 0.275             & 0.246 (495) hf; 0.793 (489) hf; 0.272 (475) hf & failed       &                                      & \\
+per step 1.05--1.18$\times$ & Ours & 0.3$^{\dagger}$   & 1.000 (542) st                                 & held$^{1}$   & [0.36$^{\dagger}$, 0.4)              & \\
+                            &      & 0.33$^{\dagger}$  & 1.000 (586) st                                 & held$^{1}$   &                                      & \\
+                            &      & 0.36$^{\dagger}$  & 1.000 (643) hf; 1.000 (633) st                 & held         &                                      & \\
+                            &      & 0.4               & 0.200 (711) hf; 0.226 (708) hf                 & failed       &                                      & \\
+                            &      & 0.45              & 0.004 (807) st                                 & failed$^{1}$ &                                      & \\
+\midrule
+Qwen2.5-72B (FP8 w.)        & FP8  & 0.125             & 1.000 (333) st; 1.000 (338) st                 & held         & [0.15, 0.175$^{\dagger}$)            & 1.14--1.50$\times$$^{\dagger}$ \\
+KV 0.337M / 0.543M          &      & 0.15              & 0.985 (400) st; 0.995 (402) st                 & uncertain    &                                      & \\
+per step 1.04--1.18$\times$ &      & 0.175$^{\dagger}$ & 0.081 (470) hf                                 & failed$^{1}$ &                                      & \\
+                            & Ours & 0.175$^{\dagger}$ & 1.000 (470) st                                 & held$^{1}$   & [0.2$^{\dagger}$, 0.225$^{\dagger}$) & \\
+                            &      & 0.2$^{\dagger}$   & 1.000 (542) ns; 1.000 (521) st                 & held         &                                      & \\
+                            &      & 0.225$^{\dagger}$ & 0.957 (600) st                                 & failed$^{1}$ &                                      & \\
+                            &      & 0.25              & 0.283 (672) hf                                 & failed$^{1}$ &                                      & \\
+                            &      & 0.275             & 0.008 (733) st                                 & failed$^{1}$ &                                      & \\
+\bottomrule
+\end{tabular}}
+\par\smallskip{\footnotesize\raggedright sa: saturated.\par}
+\end{table}

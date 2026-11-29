@@ -11,6 +11,9 @@
 set -euo pipefail
 module load cuda/12.8.0 cmake/3.30.2
 T=/scratch/$USER/src/nvbit_release_x86_64/tools
-cmake -S $T/opcode_hist -B $T/opcode_hist/build -DNVBIT_TOOL_CUDA_ARCHITECTURES=90a
-cmake --build $T/opcode_hist/build -j 8
-find $T/opcode_hist/build -name "*.so"
+# 11-28: NVBIT_ARCHS / NVBIT_BUILD for other GPUs (the sm_90a-only build cannot instrument sm_89 / sm_80 kernels);
+# defaults keep the H200 build in build/ unchanged.
+A=${NVBIT_ARCHS:-90a}; BD=$T/opcode_hist/${NVBIT_BUILD:-build}
+cmake -S $T/opcode_hist -B $BD -DNVBIT_TOOL_CUDA_ARCHITECTURES="$A"
+cmake --build $BD -j 8
+find $BD -name "*.so"

@@ -1,0 +1,3 @@
+impl,batch,ctx,ms,gbs,peak_frac,gpu,host,job,commit
+uq_stock,32,16384,1.6049,355,0.074,NVIDIA H200 NVL,d4077,12073487,52d12f3
+uq_stock,32,16384,1.444,395,0.082,NVIDIA H200,d4054,12073570,52d12f3

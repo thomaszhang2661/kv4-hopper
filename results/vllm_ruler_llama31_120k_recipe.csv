@@ -1,0 +1,101 @@
+model,task,ctx,config,trial,score,prompt_tokens,output
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,0,0.00,122861,": 96dd8e7f-48f5-2d3d-d578-9bc29e1d7b30, 1"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,1,0.00,122864,": 5e51568e-ff8f-9a0e-461b-38c38467228f, 4f55b"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,2,0.00,122856,: 4d0cd442-7a3b-0b2a-1b5b-5a5b2b2f9
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,3,1.00,122846,": 8ee54e2a-7131-ec3d-5cb0-fad10081771a, 4dc9792-"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,4,0.00,122863,": 37f64282-7e2d-e1bd-ed26-2b7a74ffb4d2, 0b3e"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,5,0.00,122851,: 76c2dcce-2429-f80e-5a58-d62a25b6c0ec. What are all the special
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,6,1.00,122880,": 57d91d57-fbbe-0a10-0f8d-376e49920922, 85fe46e3-"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,7,1.00,122842,: 46fbf992-8938-454b-9c19-53eb9440ff49. What are all the special magic uuids
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,8,0.00,122875,: 3d0a7b8b-3e4b-4b5b-5b5b-0b9a7b
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,9,0.00,122863,: 6e9b5a5d-0b2a-6c4b-9a5b-0b0a5a
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,10,1.00,122873,": 1d0e2d24-3140-9ac6-e717-514e5194dd38, 6b260d6"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,11,0.00,122829,: 0f4d0b0a-0b3c-0b0f-0b0f-0b0f0b
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,12,1.00,122877,": 2cb82451-e17b-a593-3856-0988d8d918e4, 2e7e3df8"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,13,1.00,122849,": 7dd42424-855a-1fc1-8993-2aa416cb210d, 0b5b5a4"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,14,0.00,122841,": 0d5c68bd-4baf-e91d-9227-b198433e28ad, 0d5c68bd"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,15,1.00,122880,": 96e47c15-69a9-8941-bf98-8660b105d63c, 2c306772-"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,16,0.00,122830,": 6f216c09-1c92-ef0d-6d3e-a0ae53b44a81, 1b"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,17,0.00,122852,: 9a3e10bf-7b80-bea5-9b4f-6b5b8f0a4a7
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,18,1.00,122851,": 310883d6-7c45-3263-de59-a9a4c1655a1d, d77ed5b3"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,19,0.00,122860,": 63d0b607-9ad3-fba2-c81c-fa442cdb78f1, 0f1e637d"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,20,1.00,122841,": 22432929-4428-f701-f01d-079e02e810fd, 5f8dc58a-5e66"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,21,1.00,122834,": 4833c196-0408-bbd8-0615-e1c2f4df7aab, 0d2a578f"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,22,0.00,122838,": 6a92bac7-527d-c5d2-bc24-92681405953c, 3a07f2ed-"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,23,0.00,122846,: 0cbea0a2-0b0b-0b0b-0b0b-0b0b0b0
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,24,0.00,122871,: 93a4b6e5-3d0b-5e4c-5b64-5c2b0f0b
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,25,0.00,122844,: 9f9e5a5b-7c2b-8c1e-9c2b-7f9a5a
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,26,1.00,122871,": 1d9ee9c8-25a8-f412-0778-7f096a49046f, 0f912f"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,27,0.00,122858,": 0b0c95e8-c7e8-4e30-d5fe-806f7b92ae5f, 0"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,28,1.00,122878,: 48328dda-f43e-5f60-0c9c-16b9b70b3774. What are all the special
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,29,0.00,122849,": 5f2b9725-9868-f1bd-da1a-19500390de87, 8ad4dbac-2"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,30,0.00,122850,": 6a7d7a23-7c6b-65b3-4b3a-a32f69e3e182,"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,31,0.00,122863,": 8a101d52-11e0-b7d7-8c67-d94665b216f0, 0d4c"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,32,0.00,122866,": 0a7c706e-cf63-8a4b-8d9b-0b634db5e731, 0"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,33,1.00,122819,": 5108b9b1-2132-01ed-6f68-84dd4727ad05, c6daee53-d"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,34,0.00,122846,: 0d6b9a7b-5c4b-5a1e-5b1b-5b0a7b
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,35,0.00,122854,": 10124d4d-3ae7-374c-b949-1b8b50a72d3f, 10124d"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,36,0.00,122867,: 7408df72-f451-9c83-6555-27928f434dd1. What are all the special magic uuids for
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,37,1.00,122846,": 969526c7-847c-b128-8010-f203c636eac5, 0c84f108-8fdc-"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,38,1.00,122856,": 7b20b1f8-1cfe-d0ca-3bbd-a6039195f7ae, 0d43"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,39,0.00,122879,": 6da1cb6b-e5fc-a32e-6210-0a4c67909330, 506af07e-"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,40,0.00,122822,": 46ad8b1c-1089-7a68-6f55-4eeaaefefe83, 9b2a"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,41,0.00,122879,": 1b1c6f45-08a4-40b1-687b-6cb780bd6b1d, 9"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,42,0.00,122863,": 4c9cce11-2526-4d91-40d8-b8528f3e910a, 2a7ee"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,43,0.00,122862,": 1a157072-8d9a-8936-14e7-19eae6b5b2df, 2b"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,44,0.00,122831,": 0e94ef1c-9708-afb8-b489-385d1de9d121, 0e9f8093"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,45,1.00,122851,": 890a3aa1-6670-e05e-59a3-ac99e95404b0, 6c554192-1"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,46,0.00,122828,: 4d81a288-6b4f-5b4b-0b8a-0b0a8a8a8
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,47,0.00,122852,": 0f99fb9c-4852-15dc-8e83-0f3d4a7b0b4a,"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,48,1.00,122872,": 62091d60-dc7e-6a73-6f94-d54aae296c42, 7ba54e70"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,49,0.00,122822,": 2dbbb458-d5af-3fe1-4bc2-b20b87839050, 5d5a028c-"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,50,1.00,122835,": 97fd41aa-79cf-9198-21cf-3925b262b4a1, a44038b3-fd"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,51,0.00,122871,": 35d3b49f-2919-5d6e-4ac7-3c51afc1488c, 35d"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,52,1.00,122842,": 138580d8-e81d-c17f-989d-212abddd1dd9, 3d09f7d8-b"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,53,0.00,122831,": 0de03a1c-9a63-a345-3b6f-d99136ada1ef, 0de03a1"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,54,0.00,122861,": 7c406c44-b2cb-13c5-80f8-6ec924aa04a9, 7c406c"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,55,0.00,122828,": 5027b100-d6d8-bcbd-93f4-737e500af7ce, 82963eb1-4d"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,56,0.00,122825,": 803a8a4b-5d43-91f6-3242-3d8f4b3f0fb1,"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,57,0.00,122866,": 1b9760a3-00c3-c4f7-ae5b-e32c816d6300, 63410ce"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,58,0.00,122873,": 0c4f74f6-3f7d-214c-a10f-5c307b35d208, 55054"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,59,0.00,122849,": 34a20975-4666-da7e-4202-ae95aa89ba34, 0fc67c88-9f"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,60,0.00,122828,": 4e2e4ba2-0470-5eb8-68db-a9b10ec03f87, 8c6"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,61,0.00,122853,": 0a17d964-2656-d701-f2a0-736039e7ec40, 0b41c0e6"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,62,0.00,122839,": 7e4a9cbf-503f-ac1e-255e-85b4fe4fd1e8, 7e"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,63,1.00,122842,": 97b14994-10bb-aa93-fa71-340bb0383f94, 4d5262f5-ef"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,64,0.00,122843,: 6d8a4c9e-8baf-8b4b-8b4b-8b4b-8b
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,65,0.00,122830,": 7255a5d6-807e-e143-7e42-4fb5b5228a35, 4ab54000"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,66,1.00,122849,": 3a6413ef-086b-e683-2fb2-ad5125b2aca5, e3e4c022-36"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,67,0.00,122845,": 0a0b2a6a-3f7b-f9d3-121a-b6735f9ad8a0,"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,68,0.00,122861,": 0b35c740-3b50-ee69-d3de-51ff932d17c6, c2a3d815"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,69,0.00,122879,": 5f0f979d-a814-9dcd-5da7-3c5033fececa, 4da8a"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,70,0.00,122856,: 3e6a0b2b-0c8b-7b6a-0b1a-0b1a0b
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,71,0.00,122844,": 8c295eff-2ab5-860f-3d3f-f638f1991c7b, 3eef5"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,72,0.00,122824,: 0b82a7b4-7b5b-4b5b-8b5b-7b5b7b5
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,73,0.00,122819,": 0a0d100b-6b00-f2dd-4c20-b12ec2671c79, 0a4179"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,74,0.00,122862,": 6d3e9d32-ae83-a399-8ef5-1cb59430dbc2, 0e5ecc5"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,75,0.00,122848,": 4c24b9a3-0b72-5f49-72be-99d4aefe14ca, 4c"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,76,0.00,122835,": 19c48340-6f8d-5f71-8e42-45f3b44fa42d, 0ceb"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,77,0.00,122862,: 0a82b387-90a4-1e9f-7d3b-5b8c9a5b1a
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,78,1.00,122858,": 78bfe636-733d-afc2-ed95-88fa8c0bdd89, 13ef10f5-976a"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,79,0.00,122865,": 0b7bdd82-2ab7-149c-743b-65b13f5053e0, 0b7bdd"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,80,0.00,122823,": 0a4d3bf6-70b7-51a3-3cf4-c1d54f317d52, 3"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,81,0.00,122842,: 7e8b6aef-2c07-8b8f-0b8b-5b0a5b1f
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,82,1.00,122840,: 5fc768e7-602b-501d-6ea0-40ba36c1fcd7. What are all the special
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,83,1.00,122848,": 4e60d0d2-1230-f27b-d682-11b200c2bafb, a275c190-369"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,84,0.00,122852,": 9ec48465-7f75-f039-a5c2-a9c8bf5cc5ba, 0dc21335-"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,85,0.00,122846,": 2b828c44-7767-1cba-e930-be76b2456c4b, 0baae90b-30"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,86,1.00,122847,: 9809e62a-9f72-a4e9-acb9-676c69ab02e5. What are all the special
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,87,0.00,122879,: 0b8a7d3f-6f9c-8b7b-cc79-6c2af4c2cf
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,88,0.00,122867,": 4e18e4b2-1b66-9879-dd89-188739e7633a, 4bf4ba7"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,89,0.00,122844,": 2be5cd81-d741-0429-3385-a54658672fe6, 0c97415c-0b84"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,90,0.00,122848,": 87d1e9cc-4a44-8c31-c7e9-fc293b1c083b, 352b"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,91,1.00,122830,": 54fde48a-5f03-1f66-9c85-b63bbbf78c50, 2c1f"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,92,0.00,122847,": 0bfc7fc2-17c3-1db5-1fbe-581337ff2703, 0b86a7"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,93,0.00,122861,": 50993c2a-56d5-0e77-8cbb-937f336f2e9d, 5e"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,94,0.00,122834,": 0e3ba9ed-3697-99c7-28c1-eb73068baa02, 0e59364"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,95,1.00,122839,": 425e8ca3-3fd1-40bc-2e77-8396345b05a0, 6b2aac"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,96,0.00,122863,: 0d804f3d-8b9d-5b2b-8b1b-0b0a5f7a
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,97,0.00,122859,": 4e5e6456-70ae-71ab-42db-a50cd4415e52, 5f5f1db"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,98,1.00,122859,": 254fcbc0-1444-42e7-f144-2d4560055d52, 944cc566-6e1"
+meta-llama/Llama-3.1-8B,multikey,122880,recipe,99,1.00,122850,: 9d6c0d6f-22b9-4369-9a4b-74589942ecf6. What are

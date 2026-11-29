@@ -1,0 +1,22 @@
+\begin{table}[!tb]
+\centering
+\caption{Each step of the recipe, added one at a time: mean KL against BF16 (offline, FP32, wikitext-2,
+$8\times2048$ tokens, the K mean taken over each window; (a)--(c) without sinks, (d)--(f) with four BF16 sinks; FP8 as vLLM ships it, in every layer and without sinks; Qwen2.5-7B-I is Qwen2.5-7B-Instruct). The table measures what each step
+contributes on one setup.}
+\label{tab:ladder}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+& Step & Llama-3.1-8B & Qwen2.5-7B-I & Qwen3-8B-Base \\
+\midrule
+(a) & 4-bit FP4, one scale per tensor           & 0.297  & 10.1  & 3.00 \\
+(b) & NVFP4: an E4M3 scale per 16 values        & 0.0269 & 5.90  & 0.0291 \\
+(c) & + Hadamard rotation of K~\citep{ashkboos2024quarot} & 0.0187 & 6.95 & 0.281 \\
+(d) & + 4 BF16 sink tokens~\citep{xiao2023streamingllm,liu2024intactkv} & 0.0168 & 7.05 & 0.249 \\
+(e) & + K mean removal~\citep{zhang2025sageattention,shao2026flagrot}  & 0.0111 & 0.0167 & 0.0125 \\
+(f) & + layer 0 in BF16                         & 0.0103 & 0.0147 & 0.0097 \\
+\midrule
+    & FP8, one scale per tensor (reference)     & 0.0037 & 3.86  & 0.0040 \\
+\bottomrule
+\end{tabular}
+\end{table}

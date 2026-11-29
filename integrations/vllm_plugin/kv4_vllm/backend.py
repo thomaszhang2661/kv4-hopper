@@ -6,7 +6,8 @@ file KV4_CALIB (bench/calib_kv.py). KV4_KMEAN=1 also removes the calibrated stat
 KV4_FORMAT=mxfp4 keeps UltraQuant's own bytes (136, MXFP4 + Hadamard K): not the recipe.
 KV4_SINKS=1 (11-12 night): the first 4 tokens of each sequence also kept in BF16 (per-layer pools of KV4_SINK_SLOTS
 slots, found through the sequence's first block id) and swapped in for their 4-bit copies in the merge
-(merge.cu merge_sink_pool); a sequence whose slot was reused falls back to plain 4-bit. The recipe is
+(merge.cu merge_sink_pool_v2_kernel since 11-22, KV4_MERGE=v1 for the old merge_sink_pool_kernel; B = 1 then uses 33
+splits); a sequence whose slot was reused falls back to plain 4-bit. The recipe is
 KV4_CALIB=... KV4_KMEAN=1 KV4_SINKS=1 KV4_BOUNDARY=0.
 KV4_K8=1 (11-21, C1, default off; with KV4_FORMAT=nvfp4): K is stored with one E4M3 scale per 32 dims in the layout of
 kv4/cuda/decode_fp4_k8.cu and QK^T runs on FP8 tensor cores (q in E4M3 with one scale per sequence and kv head); V,
@@ -33,15 +34,34 @@ MAP_SIZE = 1 << 18  # block ids covered by the sink map (16.7M tokens at 64 per 
 
 
 _MAX_SPLITS = int(os.environ.get("KV4_MAX_SPLITS", "16"))
-# 11-22 (docs/smallbatch_merge_log.md): KV4_MERGE=v2 runs the sink merge with its splits spread over warps
-# (merge.cu merge_sink_pool_v2_kernel, KV4_MERGE_WARPS warps at most, default 8); default v1 = the old kernel.
-# KV4_SPLIT_CTAS: the CTA target of the split rule splits = min(KV4_MAX_SPLITS, KV4_SPLIT_CTAS // (B * H_kv)), default
-# 2 * 132 as before (B = 1 can then reach 33 splits, B = 4 at most 8).
-_MERGE_V2 = os.environ.get("KV4_MERGE", "v1") == "v2"
+# 11-22 (docs/smallbatch_merge_log.md): the sink merge runs with its splits spread over warps (merge.cu
+# merge_sink_pool_v2_kernel, KV4_MERGE_WARPS warps at most, default 8). Default since 11-22 (KV4_MERGE=v2, check jobs
+# 12073147 / 12073148 / 12074215); KV4_MERGE=v1 = the old serial kernel (merge_sink_pool_kernel).
+# KV4_SPLIT_CTAS: the CTA target of the split rule splits = min(cap, KV4_SPLIT_CTAS // (B * H_kv)), default 2 * 132.
+_MERGE_V2 = os.environ.get("KV4_MERGE", "v2") != "v1"
 _MERGE_WARPS = int(os.environ.get("KV4_MERGE_WARPS", "8"))
 _SPLIT_CTAS = int(os.environ.get("KV4_SPLIT_CTAS", str(2 * NUM_SMS)))
+# 11-22: split cap at B = 1 when the v2 sink merge runs (sinks on, not C2: C2's cap is _MAX_SPLITS_B1_C2 below):
+# KV4_MAX_SPLITS_B1, default 33 under v2 (264 CTAs with 8 kv heads = 2 per SM; 132 with 4), else KV4_MAX_SPLITS.
+# With v2 the merge no longer grows with splits; per step at B = 1 -2.0 to -4.5% vs the old merge at 16 (12073147).
+# A context-dependent rule is not possible: decode runs as full CUDA graphs captured per batch size, so the split
+# count cannot follow seq_lens. An explicit KV4_MAX_SPLITS also sets the B = 1 cap (as before this switch).
+_MAX_SPLITS_B1 = int(os.environ.get("KV4_MAX_SPLITS_B1") or os.environ.get("KV4_MAX_SPLITS")
+                     or ("33" if _MERGE_V2 else "16"))
+# 11-22 (later, C2 only; docs/c2_log.md): KV4_C2_MERGE=v2 runs C2's sink merge with its splits spread over warps
+# (decode_fp4_k8.cu merge_sink_pool_c2_v2_kernel, KV4_MERGE_WARPS warps) and gives C2 the same B = 1 split cap as the
+# v2 merge above (KV4_MAX_SPLITS_B1, default 33); KV4_C2_MERGE=v1 = merge_sink_pool_c2 at KV4_MAX_SPLITS (default 16).
+# Default v2 since 11-23 (checks 12076355: fp32 <= 7.8e-7 vs v1, e2e 0.72 / 0.92 bf16 ulp at 16 / 33 splits; cached-KV
+# check 12077681 4/4 + 4/4).
+_C2_MERGE_V2 = os.environ.get("KV4_C2_MERGE", "v2") != "v1"
+_MAX_SPLITS_B1_C2 = int(os.environ.get("KV4_MAX_SPLITS_B1") or os.environ.get("KV4_MAX_SPLITS")
+                        or ("33" if _C2_MERGE_V2 else "16"))
 # 11-21 (KV4_K8 only): KV4_K8_PREP=two keeps the old q prep in two launches (prep_q_rot + prep_q8); default one launch
 _K8_PREP_TWO = os.environ.get("KV4_K8_PREP", "one") == "two"
+# 11-23 (timing only, upper-bound ablation for the in-kernel fusion; outputs are WRONG): KV4_ABL_SKIP=prep skips
+# prep_q_rot (decode reads an uninitialized q buffer), =merge skips the sink merge (returns an uninitialized output),
+# =prep,merge both. NVFP4 path only. Unset (default) = unchanged behavior.
+_ABL_SKIP = set(x for x in os.environ.get("KV4_ABL_SKIP", "").split(",") if x)
 
 
 def _rank_heads(mu, n_local):
@@ -134,8 +154,8 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
                 self._kv4_store = store_cls(device, ts_k, cal["ts_v" + sfx], rot_k=True)
                 self._kv4_args = self._kv4_store.decode_args(self.scale)
                 logger.info_once("kv4-hopper: ultraquant_4bit slots as NVFP4 + Hadamard K (recipe format), K mean %s, "
-                                 "K8 (K on FP8 tensor cores) %s, C2 (PV on FP8 tensor cores) %s", mean, self._kv4_k8,
-                                 self._kv4_c2)
+                                 "K8 (K on FP8 tensor cores) %s, C2 (PV on FP8 tensor cores) %s, C2 sink merge %s",
+                                 mean, self._kv4_k8, self._kv4_c2, "v2" if _C2_MERGE_V2 else "v1")
             else:
                 c = float(os.environ.get("KV4_SCALE_C", "0.156"))
                 self._kv4_store = StoreMXFP4(device, rot_k=True, c=c)
@@ -229,7 +249,14 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
         self._kv4(query.device, layer)
         b = query.shape[0]
         # 11-13: KV4_MAX_SPLITS (default 16); with few KV heads (Qwen3-30B-A3B: 4) B=1 gave only 64 CTAs on 132 SMs
-        splits = max(1, min(_MAX_SPLITS, _SPLIT_CTAS // max(1, b * self.num_kv_heads)))
+        c2 = getattr(self, "_kv4_c2", False)
+        if b == 1 and self._kv4_sinks and c2:  # 11-22 (later): C2's own merge, KV4_C2_MERGE
+            cap = _MAX_SPLITS_B1_C2
+        elif b == 1 and self._kv4_sinks and _MERGE_V2:
+            cap = _MAX_SPLITS_B1
+        else:
+            cap = _MAX_SPLITS
+        splits = max(1, min(cap, _SPLIT_CTAS // max(1, b * self.num_kv_heads)))
         hk, g = self.num_kv_heads, self.num_heads // self.num_kv_heads
         gk = 4 if g <= 4 else 8  # 11-12: the kernel runs 4 or 8 heads per kv head; q is zero-padded to that
         if getattr(self, "_kv4_c2", False):  # 11-22 C2: q prep as C1; the kernel masks valid sinks, the merge adds them
@@ -239,9 +266,12 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
             if self._kv4_sinks:
                 o, ml = k8.decode_paged_c2(pages, attn_metadata.block_table, attn_metadata.seq_lens, q8, qs,
                                            *self._kv4_args, splits, gk, self._smap, self._owner_arg, NSK)
-                out = k8.ext().merge_sink_pool_c2(o, ml, query.to(torch.bfloat16).contiguous(),
-                                                  attn_metadata.block_table, self._smap, self._owner_arg, self._sk,
-                                                  self._sv, g, self.scale * 1.4426950408889634, k8.P_SHIFT_C2)
+                margs = (o, ml, query.to(torch.bfloat16).contiguous(), attn_metadata.block_table, self._smap,
+                         self._owner_arg, self._sk, self._sv, g, self.scale * 1.4426950408889634, k8.P_SHIFT_C2)
+                if _C2_MERGE_V2:  # same result up to fp32 summation order (bench/c2_merge_v2_check.py)
+                    out = k8.ext().merge_sink_pool_c2_v2(*margs, _MERGE_WARPS, False)
+                else:
+                    out = k8.ext().merge_sink_pool_c2(*margs)
                 return out.to(query.dtype)
             o, ml = k8.decode_paged_c2(pages, attn_metadata.block_table, attn_metadata.seq_lens, q8, qs,
                                        *self._kv4_args, splits, gk)
@@ -260,11 +290,14 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
                 o, ml = k8.decode_paged_q8(self._kv4_pages(kv_cache), attn_metadata.block_table,
                                            attn_metadata.seq_lens, q8, qs, *self._kv4_args, splits, gk)
         else:
-            qh = mg.prep_q_rot(query, hk, True)
+            qh = (torch.empty((b, hk, 8, query.shape[-1]), dtype=torch.float16, device=query.device)
+                  if "prep" in _ABL_SKIP else mg.prep_q_rot(query, hk, True))
             o, ml = df.ext().decode_fp4_paged(self._kv4_pages(kv_cache), attn_metadata.block_table,
                                               attn_metadata.seq_lens, qh, *self._kv4_args, splits, not self._kv4_nv,
                                               0, gk)
         if self._kv4_sinks:  # swap the 4-bit copies of the first NSK tokens for the BF16 sinks (real heads only)
+            if "merge" in _ABL_SKIP:  # timing-only ablation (see _ABL_SKIP)
+                return torch.empty_like(query)
             st = self._kv4_store
             k4m, v4m = (st.ts_k, st.ts_v) if self._kv4_nv else (1.0, 1.0)
             margs = (o, ml, query.to(torch.bfloat16).contiguous(), qh, attn_metadata.block_table, self._smap,

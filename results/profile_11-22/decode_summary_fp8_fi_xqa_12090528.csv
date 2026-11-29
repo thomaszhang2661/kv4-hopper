@@ -1,0 +1,5 @@
+config,shape,step_ms_median,step_ms_min,gpu_span_ms,gpu_busy_ms,gpu_idle_ms,prefill_steps,splits_seen
+fp8_fi_xqa,1x16384,6.205,6.118,6.467,5.132,1.335,2,
+fp8_fi_xqa,1x65536,8.069,7.907,7.774,6.484,1.290,5,
+fp8_fi_xqa,4x32768,10.037,9.963,9.648,8.190,1.457,10,
+fp8_fi_xqa,8x16384,9.295,9.148,8.895,7.485,1.415,10,

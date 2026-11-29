@@ -18,15 +18,18 @@ M = "princeton-nlp/Llama-3-8B-ProLong-512k-Instruct"
 CONFIGS = {"auto": ("auto", {}), "fp8": ("fp8", {}),
            "recipe": ("ultraquant_4bit", {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_KMEAN": "1", "KV4_SINKS": "1",
                                           "KV4_BOUNDARY": "0"}),
-           "nvfp4_l0": ("ultraquant_4bit", {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0"})}
+           "nvfp4_l0": ("ultraquant_4bit", {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0"}),
+           # 11-29: FP8 on the paper's FP8 baseline path (FlashInfer, XQA decode with a BF16 query) instead of the default
+           # FLASH_ATTN (FA3, which also quantizes the query to FP8); "fp8" above is that default path
+           "fp8_fi": ("fp8", {"VLLM_HAS_FLASHINFER_CUBIN": "1"}, {"attention_backend": "FLASHINFER"})}
 
 
 def child(a):
     from vllm import LLM, SamplingParams
     from bench.ruler_lite import NEW, make_trial
     from bench.vllm_prompt_ppl import wikitext
-    dt, _ = CONFIGS[a.child]
-    kw = dict(kv_cache_dtype=dt)
+    dt = CONFIGS[a.child][0]
+    kw = dict(kv_cache_dtype=dt, **(CONFIGS[a.child][2] if len(CONFIGS[a.child]) > 2 else {}))
     if dt == "ultraquant_4bit":
         kw["block_size"] = 64
     lens = [int(x) for x in a.lens.split(",")]

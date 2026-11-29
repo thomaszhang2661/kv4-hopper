@@ -1,0 +1,26 @@
+\providecommand{\pend}{\textcolor{gray}{pend.}}
+\begin{table}[tbp]
+\centering
+\caption{What each KV-cache option gives on H200 (Llama-3.1-8B for speed, perplexity and KL). Bytes per 128-value
+row of K or V, scales included. Speed: \texttt{vllm bench forward} decode step, all rows in one job, as a speed-up
+over vLLM's FlashInfer FP8 path (XQA decode; higher is faster). MATH-500 (Qwen2.5-7B-Instruct, R1-Distill-Llama-8B, Phi-4) inside vLLM, mean over runs; perplexity increase over BF16 inside vLLM
+(wikitext-2, $16\times8192$; Qwen2.5-7B-Instruct and Llama-3.1-8B); KL offline (FP32, $8\times2048$). One scale per tensor has no decode kernel in vLLM or
+FlashInfer, so it has only offline numbers. KL: no sinks except ours (four); ours with the window K mean. vLLM NVFP4 is \texttt{-{}-kv-cache-dtype nvfp4} with vLLM's defaults
+(every layer, global scale 1.0); $\times$246: perplexity 1542 against 6.27 (FP8: 231). A $\times$ gives the perplexity as a multiple of BF16's, used where the increase exceeds 100\%; smaller increases are in percent. MATH-500 of vLLM NVFP4: three runs each; FP8: one run each. $^*$BF16 at the three shapes whose cache fits (8$\times$16K, 8$\times$32K, 32$\times$16K tokens; at 64$\times$16K and above it does not), from a second job that reran FP8 and ours (ours there 1.12--1.63$\times$).}
+\label{tab:baselines}
+\small\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Speed-up vs FP8} & \multicolumn{3}{c}{MATH-500 (\%)} & \multicolumn{2}{c}{$\Delta$ppl} & Llama \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+KV cache & Bytes & $B\geq8$ & $B=1$ & Qwen2.5 & R1-Llama & Phi-4 & Qwen2.5 & Llama & KL \\
+\midrule
+BF16                                & 256 & 0.63--0.86$^*$ & 0.96--0.97 & 71.2 & 67.7 & 75.3 & -- & -- & -- \\
+FP8 (FlashInfer XQA)                & 128 & 1.00  & 1.00  & 1.6 & 67.0 & 76.0 & $\times$36.8 & +0.94\% & 0.0037 \\
+4-bit, one scale/tensor & 64 & -- & -- & -- & -- & -- & -- & -- & 0.297 \\
+vLLM NVFP4                          & 72  & 0.43--0.72 & 0.87--0.90 & 0.0 & 68.4 & 74.9 & $\times$246 & +2.62\% & 0.0282 \\
+\quad layer 0 in BF16            & 72  & --    & --    & 65.9 & --    & --    & +78\% & +2.56\% & 0.0262 \\
+Ours (recipe)                  & 72  & 1.12--1.64 & 1.01--1.05 & 72.0 & 67.7 & 74.1 & +0.05\% & +0.06\% & 0.0103 \\
+\bottomrule
+\end{tabular}
+\end{table}

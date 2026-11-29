@@ -1,0 +1,4 @@
+model,config,rate,tag,n_req_window,mean_kv_pct,share_kv_ge99,mean_running,mean_waiting,preemptions_window,tok_s,mean_itl_ms,median_itl_ms,check_running_over_itl_tok_s,tok_s_per_req
+Qwen2.5-72B-Instruct-FP8-dynamic,fp8_xqa,0.125,ss1a4,338,59.4,0.0,37.4,0.0,0,1000.2,37.4,36.77,999.9,26.74
+Qwen2.5-72B-Instruct-FP8-dynamic,fp8_xqa,0.15,ss1a4,402,73.3,0.019,46.2,0.1,29,1218.8,37.9,36.77,1219.1,26.38
+Qwen2.5-72B-Instruct-FP8-dynamic,recipe,0.275,ss0a4,733,99.5,0.811,101.5,115.1,2606,1640.0,71.6,46.66,1417.5,16.16

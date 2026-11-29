@@ -1,0 +1,51 @@
+model,mode,task,ctx,config,trial,score,prompt_tokens,output,commit
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,0,0.00,122861,": 20c29014-5ab9-70d1-f393-a412ff9a7eea, 20c29014-5ab",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,1,0.00,122864,": 5ef7f1ca-aeeb-2541-1579-6ce0b678a510, 2d6a952",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,2,0.00,122856,": 4d0cd442-2f1f-e113-5bb2-0b6bb81290f7, 0faafa",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,3,0.00,122846,": 8ee14d5d-f8ac-220f-2f61-527847ebeba7, 3d5bc464-",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,4,0.00,122863,": 0b3a9de7-1a07-d0c8-abbb-e55c8743db8c, 0bcb",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,5,0.00,122851,: 76c2dcce-2429-f80e-5a58-d62a25b6c0ec. What are all the special,c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,6,1.00,122880,": 57d91d57-fbbe-0a10-0f8d-376e49920922, 2f41601c-b",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,7,1.00,122842,: 46fbf992-8938-454b-9c19-53eb9440ff49. What are all the special magic uuids,c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,8,0.00,122875,: 28d4e6b3-4c2b-1b1a-0b3a-0b1b0a5,c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,9,0.00,122863,": 208be643-4652-d821-f542-6480a1adfb00, 6f27c3d2-dc1",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,10,1.00,122873,": 1d0e2d24-3140-9ac6-e717-514e5194dd38, 5a86f4",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,11,0.00,122829,": 0a4c82d9-7c71-96ba-c0fe-701577f87fc3, 97ec7f",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,12,1.00,122877,": 2cb82451-e17b-a593-3856-0988d8d918e4, 7e76b6b9",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,13,0.00,122849,": 7d5f262e-22c9-3b39-f94f-ae7c59f8d492, 9d",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,14,0.00,122841,": 9a19bb58-b96a-c0b1-2838-1acb50721c1c, 0d914d9",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,15,1.00,122880,": 96e47c15-69a9-8941-bf98-8660b105d63c, 0ec15407-",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,16,0.00,122830,": 99c78a6e-9f70-ae50-ff21-b861ecc297bc, 204e72d5-9",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,17,0.00,122852,": 9a3f4eb6-2202-52eb-12d2-235eceb761c6, 2d90b",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,18,1.00,122851,": 310883d6-7c45-3263-de59-a9a4c1655a1d, 0c362976-",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,19,1.00,122860,": 63d0b607-9ad3-ba22-c81c-fa442cdb5787, 63d0b607-9",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,20,0.00,122841,": 22432929-4428-2dd1-d65c-2e178364264c, 8e4230ca-5d",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,21,1.00,122834,": 4833c196-0408-bbd8-0615-e1c2f4df7aab, 0d2a578f",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,22,0.00,122838,": 26bdf1cc-4929-1aca-a4bf-594b79c8d020, 3e6fdb87-",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,23,0.00,122846,": 0e4a0070-20d9-18cf-aadc-a7113d22edc6, 5a760e50",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,24,0.00,122871,": 93b6f2a1-3d3c-7bd0-5c92-161af5b095ee, 6",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,25,0.00,122844,": 9f879eaa-3c14-8be1-fb27-9ce27a02f848, 6a8cff",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,26,1.00,122871,": 1d9ee9c8-25a8-f412-0778-7f096a49046f, 41fbb426",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,27,1.00,122858,": 04f0d312-4902-aa57-ef83-42708f922fcb, 0befdeb3-fc6",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,28,1.00,122878,: 48328dda-f43e-5f60-0c9c-16b9b70b3774. What are all the special,c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,29,1.00,122849,": 5fc940a4-8290-fcf9-4e5a-fe49e991d875, 8fd57245-20",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,30,0.00,122850,": 6a7d7a23-7c6b-65b3-4b3a-a32f69e3e182,",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,31,0.00,122863,": 8a101e5e-1565-1580-ae39-aabd7f6a8bfe, 8a101e",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,32,1.00,122866,": 0156fb2f-d36d-1904-67bb-fd7d36382cb7, 24fa0292-bbd",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,33,1.00,122819,": 5108b9b1-2132-01ed-6f68-84dd4727ad05, 6c73e9",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,34,0.00,122846,": 0db72c90-72a0-10b3-08c1-feea1e4432c7, 4b6",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,35,0.00,122854,": 10124d4d-3ae7-374c-b949-1b8b50a72d3f, 10124d",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,36,0.00,122867,": 4b71f936-a8d7-d2d7-4d86-eeffe9ce656b, 4e5e",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,37,1.00,122846,": 969526c7-847c-b128-8010-f203c636eac5, 08364b0e-ea35-",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,38,1.00,122856,": 7b20b1f8-1cfe-d0ca-3bbd-a6039195f7ae, 134a7",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,39,0.00,122879,": 50c58c98-d699-e937-edd6-0691ea5bdcf1, 7a5db635-bae",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,40,0.00,122822,: 46b2e3d9-5a9b-1b4b-8b9b-5a0c6f4,c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,41,0.00,122879,": 1b802b6f-bc31-1a44-d9c9-477fd228f807, 1e79d0",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,42,0.00,122863,": 10e2d5c2-34b8-27e3-bbbb-84388c32ac90, 2c0cf",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,43,1.00,122862,": 1a157072-a8d9-8936-14e7-19eae6b5b2df, 4cb236",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,44,0.00,122831,: 0e9c8b2b-7a1c-4b5b-0b5d-0a4b8a,c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,45,1.00,122851,": 890a3aa1-6670-e05e-59a3-ac99e95404b0, 6d083038-e23",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,46,0.00,122828,: 0a9d7c0b-5a2b-5b4f-8b9b-5a2b5a,c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,47,0.00,122852,: 0f1d1a67-9a5b-5b6e-0f1b-7b0a5b8,c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,48,1.00,122872,": 62091d60-dc7e-6a73-6f94-d54aae296c42, 7ba54e70",c4b97fc
+meta-llama/Llama-3.1-8B,decode,multikey,122880,rec_k:4,49,0.00,122822,": 6c69cf89-818d-9793-fea7-3c5daa918901, e694d925-1d",c4b97fc

@@ -718,10 +718,16 @@ void launch_paged(const torch::Tensor& pages, const torch::Tensor& block_table, 
 // K - mu in the original basis, scored with the bf16 query q) added as one more partial; invalid ones are merged as
 // plain 4-bit. lshift = the kernel's P shift (P_SHIFT_C2 = 8: its l carries 2^8). Output: the G real query heads.
 // One 128-thread block per (b, kv head, real query head); thread = dim.
+// 11-22 (later): templated on the output type (as merge.cu merge_sink_pool_kernel) so the check can read it in fp32;
+// the bf16 instantiation is the kernel the plugin has run since 11-22.
+__device__ __forceinline__ void c2_store_out(__nv_bfloat16* p, float x) { *p = __float2bfloat16(x); }
+__device__ __forceinline__ void c2_store_out(float* p, float x) { *p = x; }
+
+template <typename OT>
 __global__ void __launch_bounds__(D) merge_sink_pool_c2_kernel(
     const float* __restrict__ o, const float* __restrict__ ml, const __nv_bfloat16* __restrict__ q,
     const int* __restrict__ bt, int bt_stride, const int* __restrict__ smap, int nmap, const int* __restrict__ owner,
-    const __nv_bfloat16* __restrict__ sk, const __nv_bfloat16* __restrict__ sv, __nv_bfloat16* __restrict__ out,
+    const __nv_bfloat16* __restrict__ sk, const __nv_bfloat16* __restrict__ sv, OT* __restrict__ out,
     int HKV, int splits, int GK, int G, float score_mul, float lshift) {
   __shared__ float red[D / 32][NSK];
   const int head = blockIdx.x % G, bh = blockIdx.x / G, b = bh / HKV, h = bh % HKV, d = threadIdx.x;
@@ -761,7 +767,141 @@ __global__ void __launch_bounds__(D) merge_sink_pool_c2_kernel(
       num += wt * __bfloat162float(sv[base + j * D + d]);
       den += wt;
     }
-  out[((size_t)b * HKV * G + h * G + head) * D + d] = __float2bfloat16(num / den);
+  c2_store_out(out + ((size_t)b * HKV * G + h * G + head) * D + d, num / den);
+}
+
+// 11-22 (later, KV4_C2_MERGE=v2; docs/c2_log.md): merge_sink_pool_c2_kernel with the split loop spread over warps,
+// the structure of merge.cu merge_sink_pool_v2_kernel (see there) with C2's semantics: split 0 already excludes the
+// sinks of a valid sequence (the kernel masked them), so nothing is subtracted; the BF16 sinks are one more partial.
+// Lane l holds dims l, l + 32, l + 64, l + 96, so the sink dot products reduce exactly as the old kernel's warp c did
+// over dims 32c..32c+31 (bit-identical sink scores). Warp 0: block table -> sink map -> {owner, sink rows} chain, the
+// sink scores, split 0 and the final combine; warps 1..nw-1: splits 1, 2, ... round-robin, each with its own max and
+// sums, rescaled by warp 0 with exp2(warp max - global max). The global max is the old kernel's (all splits' m and
+// the BF16 sink scores); only the factorization of exp2(m_i - mx) and the summation order differ.
+// nw = 1 + min(max_warps - 1, splits - 1), chosen at launch.
+constexpr int C2_MAXW = 16;
+template <typename OT>
+__global__ void __launch_bounds__(C2_MAXW * 32) merge_sink_pool_c2_v2_kernel(
+    const float* __restrict__ o, const float* __restrict__ ml, const __nv_bfloat16* __restrict__ q,
+    const int* __restrict__ bt, int bt_stride, const int* __restrict__ smap, int nmap, const int* __restrict__ owner,
+    int P, const __nv_bfloat16* __restrict__ sk, const __nv_bfloat16* __restrict__ sv, OT* __restrict__ out,
+    int HKV, int splits, int GK, int G, float score_mul, float lshift) {
+  __shared__ float s_num[C2_MAXW - 1][D];
+  __shared__ float s_den[C2_MAXW], s_mw[C2_MAXW];
+  const int head = blockIdx.x % G, bh = blockIdx.x / G, b = bh / HKV, h = bh % HKV;
+  const int warp = threadIdx.x / 32, lane = threadIdx.x % 32, nw = blockDim.x / 32;
+  const float* m = ml + ((size_t)bh * splits * GK + head) * 2;         // split i: m at m[i * GK * 2], l at +1
+  const float* ob = o + ((size_t)bh * splits * GK + head) * D + lane;  // split i, dim lane + 32c: ob[i * GK * D + 32c]
+  float m0 = 0.f, l0 = 0.f, x[4], sb[NSK], svr[NSK][4];  // warp 0's state across the barrier
+  bool valid = false;
+  if (warp > 0) {
+    const int u = warp - 1, nwk = nw - 1;
+    const int K = splits - 1 - u > 0 ? (splits - 1 - u + nwk - 1) / nwk : 0;  // this warp's splits 1 + u + nwk * k
+    float mw = -INFINITY;
+    for (int k = lane; k < K; k += 32) mw = fmaxf(mw, m[(size_t)(1 + u + nwk * k) * GK * 2]);
+#pragma unroll
+    for (int off = 16; off > 0; off >>= 1) mw = fmaxf(mw, __shfl_xor_sync(0xffffffffu, mw, off));
+    float acc[4] = {0.f, 0.f, 0.f, 0.f}, den = 0.f;
+    for (int k0 = 0; k0 < K; k0 += 32) {
+      float mi_l = -INFINITY, li_l = 0.f;
+      if (k0 + lane < K) {
+        const float* mp = m + (size_t)(1 + u + nwk * (k0 + lane)) * GK * 2;
+        mi_l = mp[0], li_l = mp[1];
+      }
+      const int cnt = min(32, K - k0);
+#pragma unroll 4
+      for (int k = 0; k < cnt; ++k) {
+        const float mi = __shfl_sync(0xffffffffu, mi_l, k), li = __shfl_sync(0xffffffffu, li_l, k);
+        const float* p = ob + (size_t)(1 + u + nwk * (k0 + k)) * GK * D;
+        const float x0 = p[0], x1 = p[32], x2 = p[64], x3 = p[96];
+        const bool e = li == 0.f;  // an empty (or fully masked) split adds nothing
+        const float wt = e ? 0.f : exp2f(mi - mw) * li;
+        acc[0] += wt * x0;
+        acc[1] += wt * x1;
+        acc[2] += wt * x2;
+        acc[3] += wt * x3;
+        den += wt;
+      }
+    }
+#pragma unroll
+    for (int c = 0; c < 4; ++c) s_num[u][lane + 32 * c] = acc[c];
+    if (lane == 0) s_mw[warp] = mw, s_den[warp] = den;
+  } else {
+    // warp 0: loads that do not depend on the chain first, then block table -> sink map -> {owner, sink rows}
+    const int blk = bt[(size_t)b * bt_stride];
+    m0 = m[0];
+    l0 = m[1];
+    float qd[4];
+    const size_t qo = ((size_t)b * HKV * G + h * G + head) * D + lane;
+#pragma unroll
+    for (int c = 0; c < 4; ++c) {
+      x[c] = ob[32 * c];
+      qd[c] = __bfloat162float(q[qo + 32 * c]);
+    }
+    const int slot = (blk >= 0 && blk < nmap) ? smap[blk] : -1;
+    const bool spec = slot >= 0 && slot < P;  // rows of a slot in range are safe to load before the owner check
+    float skr[NSK][4];
+    const size_t base = ((size_t)(spec ? slot : 0) * HKV + h) * NSK * D + lane;
+    if (spec) {
+#pragma unroll
+      for (int j = 0; j < NSK; ++j)
+#pragma unroll
+        for (int c = 0; c < 4; ++c) {
+          const size_t a = base + j * D + 32 * c;
+          skr[j][c] = __bfloat162float(sk[a]), svr[j][c] = __bfloat162float(sv[a]);
+        }
+    }
+    valid = spec && (owner == nullptr || owner[slot] == blk);  // no owner array: timing mode
+    if (valid) {
+#pragma unroll
+      for (int j = 0; j < NSK; ++j) {
+        float xs[4];
+#pragma unroll
+        for (int c = 0; c < 4; ++c) xs[c] = qd[c] * skr[j][c];
+#pragma unroll
+        for (int off = 16; off > 0; off >>= 1)
+#pragma unroll
+          for (int c = 0; c < 4; ++c) xs[c] += __shfl_xor_sync(0xffffffffu, xs[c], off);
+#pragma unroll
+        for (int c = 0; c < 4; ++c) xs[c] = __shfl_sync(0xffffffffu, xs[c], 0);  // the old kernel's red[c][j]
+        sb[j] = (xs[0] + xs[1] + xs[2] + xs[3]) * score_mul;
+      }
+    }
+  }  // warp 0
+  __syncthreads();  // the one barrier: workers' (max, sums) are in shared memory
+  if (warp > 0) return;
+  float mx = m0;  // the old kernel's max: all splits' m, then the BF16 sink scores
+  for (int w = 1; w < nw; ++w) mx = fmaxf(mx, s_mw[w]);
+  if (valid)
+#pragma unroll
+    for (int j = 0; j < NSK; ++j) mx = fmaxf(mx, sb[j]);
+  float num[4] = {0.f, 0.f, 0.f, 0.f}, den = 0.f;
+  if (l0 != 0.f) {  // split 0 (empty or fully masked: adds nothing)
+    const float wt = exp2f(m0 - mx) * l0;
+#pragma unroll
+    for (int c = 0; c < 4; ++c) num[c] += wt * x[c];
+    den += wt;
+  }
+  for (int w = 1; w < nw; ++w) {
+    const float mw = s_mw[w];
+    if (mw == -INFINITY) continue;  // no non-empty split in this warp
+    const float sc = exp2f(mw - mx);
+#pragma unroll
+    for (int c = 0; c < 4; ++c) num[c] += sc * s_num[w - 1][lane + 32 * c];
+    den += sc * s_den[w];
+  }
+  if (valid) {
+#pragma unroll
+    for (int j = 0; j < NSK; ++j) {
+      const float wt = exp2f(sb[j] - mx + lshift);
+#pragma unroll
+      for (int c = 0; c < 4; ++c) num[c] += wt * svr[j][c];
+      den += wt;
+    }
+  }
+  OT* dst = out + ((size_t)b * HKV * G + h * G + head) * D + lane;
+#pragma unroll
+  for (int c = 0; c < 4; ++c) c2_store_out(dst + 32 * c, num[c] / den);
 }
 }  // namespace
 
@@ -849,9 +989,11 @@ std::vector<torch::Tensor> decode_c2_paged(torch::Tensor pages, torch::Tensor bl
 // 11-22 C2: o, ml from decode_c2_paged (run with the same sink_map / sink_owner and nsk = 4); q (B, HQ, 128) bf16
 // (the real heads, original basis); block_table (B, >= 1) int32 with unit stride along dim 1; sk, sv (P, HKV, 4, 128)
 // bf16 sink pools; score_mul = softmax scale x log2(e); lshift = P_SHIFT_C2. Returns (B, HKV * G, 128) bf16.
-torch::Tensor merge_sink_pool_c2(torch::Tensor o, torch::Tensor ml, torch::Tensor q, torch::Tensor block_table,
-                                 torch::Tensor smap, torch::Tensor owner, torch::Tensor sk, torch::Tensor sv, int64_t G,
-                                 double score_mul, double lshift) {
+// 11-22 (later): v2 = merge_sink_pool_c2_v2_kernel with at most max_warps warps; f32 = fp32 output (tests).
+torch::Tensor merge_sink_pool_c2_impl(torch::Tensor o, torch::Tensor ml, torch::Tensor q, torch::Tensor block_table,
+                                      torch::Tensor smap, torch::Tensor owner, torch::Tensor sk, torch::Tensor sv,
+                                      int64_t G, double score_mul, double lshift, bool v2, bool f32,
+                                      int64_t max_warps) {
   TORCH_CHECK(o.is_cuda() && o.is_contiguous() && o.dim() == 5 && o.size(4) == D && ml.is_contiguous());
   const int B = o.size(0), HKV = o.size(1), splits = o.size(2), GK = o.size(3);
   TORCH_CHECK(G >= 1 && G <= GK, "G real heads <= kernel heads");
@@ -862,15 +1004,51 @@ torch::Tensor merge_sink_pool_c2(torch::Tensor o, torch::Tensor ml, torch::Tenso
   for (auto* t : {&sk, &sv})
     TORCH_CHECK(t->is_contiguous() && t->scalar_type() == torch::kBFloat16 && t->dim() == 4 && t->size(1) == HKV &&
                 t->size(2) == NSK && t->size(3) == D && (owner.numel() == 0 || t->size(0) == owner.size(0)));
-  auto out = torch::empty({B, HKV * G, D}, o.options().dtype(torch::kBFloat16));
+  auto out = torch::empty({B, HKV * G, D}, o.options().dtype(f32 ? torch::kFloat : torch::kBFloat16));
   if (B == 0) return out;
   auto bf = [](torch::Tensor& t) { return reinterpret_cast<const __nv_bfloat16*>(t.data_ptr()); };
-  merge_sink_pool_c2_kernel<<<B * HKV * G, D, 0, at::cuda::getCurrentCUDAStream()>>>(
-      o.data_ptr<float>(), ml.data_ptr<float>(), bf(q), block_table.data_ptr<int>(), (int)block_table.stride(0),
-      smap.data_ptr<int>(), (int)smap.numel(), owner.numel() ? owner.data_ptr<int>() : nullptr, bf(sk), bf(sv),
-      reinterpret_cast<__nv_bfloat16*>(out.data_ptr()), HKV, splits, GK, (int)G, (float)score_mul, (float)lshift);
+  auto st = at::cuda::getCurrentCUDAStream();
+  const int nblk = B * HKV * (int)G, bts = (int)block_table.stride(0), nmap = (int)smap.numel();
+  const int* own = owner.numel() ? owner.data_ptr<int>() : nullptr;
+  if (v2) {
+    TORCH_CHECK(max_warps >= 1 && max_warps <= C2_MAXW, "max_warps 1..16");
+    const int nw = 1 + std::min<int>((int)max_warps - 1, splits - 1), P = (int)sk.size(0);
+#define KV4_C2V2(OT) merge_sink_pool_c2_v2_kernel<OT><<<nblk, nw * 32, 0, st>>>(                                    \
+        o.data_ptr<float>(), ml.data_ptr<float>(), bf(q), block_table.data_ptr<int>(), bts, smap.data_ptr<int>(), \
+        nmap, own, P, bf(sk), bf(sv), reinterpret_cast<OT*>(out.data_ptr()), HKV, splits, GK, (int)G,             \
+        (float)score_mul, (float)lshift)
+    if (f32) KV4_C2V2(float); else KV4_C2V2(__nv_bfloat16);
+#undef KV4_C2V2
+  } else {
+#define KV4_C2V1(OT) merge_sink_pool_c2_kernel<OT><<<nblk, D, 0, st>>>(                                              \
+        o.data_ptr<float>(), ml.data_ptr<float>(), bf(q), block_table.data_ptr<int>(), bts, smap.data_ptr<int>(), \
+        nmap, own, bf(sk), bf(sv), reinterpret_cast<OT*>(out.data_ptr()), HKV, splits, GK, (int)G,                \
+        (float)score_mul, (float)lshift)
+    if (f32) KV4_C2V1(float); else KV4_C2V1(__nv_bfloat16);
+#undef KV4_C2V1
+  }
   TORCH_CHECK(cudaGetLastError() == cudaSuccess, "merge_sink_pool_c2 launch failed");
   return out;
+}
+
+// the plugin's C2 merge since 11-22 (old serial kernel, bf16 output); its fp32-output twin (tests); the v2 kernel
+torch::Tensor merge_sink_pool_c2(torch::Tensor o, torch::Tensor ml, torch::Tensor q, torch::Tensor block_table,
+                                 torch::Tensor smap, torch::Tensor owner, torch::Tensor sk, torch::Tensor sv, int64_t G,
+                                 double score_mul, double lshift) {
+  return merge_sink_pool_c2_impl(o, ml, q, block_table, smap, owner, sk, sv, G, score_mul, lshift, false, false, 1);
+}
+
+torch::Tensor merge_sink_pool_c2_f32(torch::Tensor o, torch::Tensor ml, torch::Tensor q, torch::Tensor block_table,
+                                     torch::Tensor smap, torch::Tensor owner, torch::Tensor sk, torch::Tensor sv,
+                                     int64_t G, double score_mul, double lshift) {
+  return merge_sink_pool_c2_impl(o, ml, q, block_table, smap, owner, sk, sv, G, score_mul, lshift, false, true, 1);
+}
+
+torch::Tensor merge_sink_pool_c2_v2(torch::Tensor o, torch::Tensor ml, torch::Tensor q, torch::Tensor block_table,
+                                    torch::Tensor smap, torch::Tensor owner, torch::Tensor sk, torch::Tensor sv,
+                                    int64_t G, double score_mul, double lshift, int64_t max_warps, bool f32) {
+  return merge_sink_pool_c2_impl(o, ml, q, block_table, smap, owner, sk, sv, G, score_mul, lshift, true, f32,
+                                 max_warps);
 }
 
 std::vector<torch::Tensor> prep_q8(torch::Tensor qh) {
@@ -894,4 +1072,7 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
   m.def("prep_q8", &prep_q8, "qh (B, HKV, 8, 128) fp16 -> q8 E4M3, scale per (seq, head), dequantized q (fp16)");
   m.def("decode_c2_paged", &decode_c2_paged, "C2: K8 + P V on FP8 tensor cores (V scale per channel and 32 tokens)");
   m.def("merge_sink_pool_c2", &merge_sink_pool_c2, "C2: split-KV merge adding the plugin's BF16 sinks (no subtraction)");
+  m.def("merge_sink_pool_c2_f32", &merge_sink_pool_c2_f32, "merge_sink_pool_c2 with an fp32 output (tests)");
+  m.def("merge_sink_pool_c2_v2", &merge_sink_pool_c2_v2, "11-22 KV4_C2_MERGE=v2: merge_sink_pool_c2 with the splits "
+        "over warps; extra args max_warps (1..16), f32 output");
 }

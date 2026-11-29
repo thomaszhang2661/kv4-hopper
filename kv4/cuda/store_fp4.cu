@@ -184,28 +184,55 @@ __device__ __forceinline__ void store_v_c2(const __nv_bfloat16* __restrict__ val
   for (int j = 0; j < 4; ++j)
 #pragma unroll
     for (int t = 0; t < 4; ++t) wd[j][t] = u0 ? vw[widx(j, t)] & keep[t] : 0u;
-  // 3. where the scale grew, re-encode the old tokens at the new scale (from code x old scale)
+  // 3. where the scale grew, re-encode the old tokens at the new scale (from code x old scale). 11-23: an old code's
+  // new code depends only on its magnitude (8 values; the sign is kept, -0 is not stored), so the channel's 7 nonzero
+  // magnitudes are re-encoded once into a table (4 bits each) and every old code is mapped through it: bit for bit
+  // what the per-position version computed (job 12069906 timed that version at 34.8 us per call in vLLM's graph vs
+  // 5.5 us for the K8 store: up to 31 serial divide + encode chains per grown channel, a local-memory value table, and
+  // a fully unrolled 32-position body). Positions >= u0 hold code 0, which maps to 0, so whole words are mapped.
+  // 11-23 v2 (job 12070212: the table version still took 16.8 us per call in the graph): the 8 positions of a word are
+  // mapped together with __byte_perm, which is an 8-entry byte table indexed by 3-bit selectors. Per byte, slot L's
+  // magnitude is bits 2-4 (contiguous) and slot H's is bits 0, 1, 6; signs at bits 7 / 5 are kept iff the new
+  // magnitude is nonzero. Branch-free, ~25 operations per word, same bits as the per-position mapping.
   if (__any_sync(0xffffffffu, grow)) {
+    auto sel = [](uint32_t idx) {  // bytes (each 0..7) -> the 4 nibbles of a __byte_perm selector
+      const uint32_t s = (idx | (idx >> 4)) & 0x00FF00FFu;
+      return (s | (s >> 8)) & 0xFFFFu;
+    };
 #pragma unroll
-    for (int p = 0; p < 32; ++p) {
-      if (p >= u0) break;
-      const int t = (p & 15) >> 2;
+    for (int j = 0; j < 4; ++j) {
+      if (snew[j] == sold[j]) continue;
+      const float grid[8] = {0.f, 0.5f, 1.f, 1.5f, 2.f, 3.f, 4.f, 6.f};
+      uint32_t lo = 0, hi = 0;  // byte m of (lo, hi) = new magnitude code (0..7) of old magnitude m
 #pragma unroll
-      for (int j = 0; j < 4; ++j) {
-        if (snew[j] == sold[j]) continue;
-        const int c = e2m1_code(e2m1_val(c2_code(wd[j][t], p)) * so[j] / sn[j]);
-        wd[j][t] = (wd[j][t] & ~c2_place(15, p)) | c2_place(c, p);
+      for (int m = 1; m < 8; ++m) {
+        const uint32_t c = (uint32_t)e2m1_code(grid[m] * so[j] / sn[j]);
+        if (m < 4) lo |= c << (8 * m);
+        else hi |= c << (8 * (m - 4));
+      }
+#pragma unroll
+      for (int t = 0; t < 4; ++t) {
+        const uint32_t w = wd[j][t];
+        const uint32_t nL = __byte_perm(lo, hi, sel((w >> 2) & 0x07070707u));
+        const uint32_t nH = __byte_perm(lo, hi, sel((w & 0x03030303u) | ((w >> 4) & 0x04040404u)));
+        const uint32_t zL = (nL + 0x7F7F7F7Fu) & 0x80808080u;  // bit 7 of a byte set iff its new code is nonzero
+        const uint32_t zH = (nH + 0x7F7F7F7Fu) & 0x80808080u;
+        wd[j][t] = (nL << 2) | (w & zL) | (nH & 0x03030303u) | ((nH & 0x04040404u) << 4) | (w & (zH >> 2));
       }
     }
   }
-  // 4. the new tokens at positions u0 .. u0 + k - 1
+  // 4. the new tokens at positions u0 .. u0 + k - 1 (11-23: a runtime loop; the word is selected by predicated ORs, so
+  // wd stays in registers without the 32-position unrolled body)
+#pragma unroll 1
+  for (int i = 0; i < k; ++i) {
+    const int p = u0 + i, t = (p & 15) >> 2;
+    load4(i, x);
 #pragma unroll
-  for (int p = 0; p < 32; ++p) {
-    if (p < u0 || p >= u0 + k) continue;
-    const int t = (p & 15) >> 2;
-    load4(p - u0, x);
+    for (int j = 0; j < 4; ++j) {
+      const uint32_t b = c2_place(e2m1_code(x[j] / sn[j]), p);
 #pragma unroll
-    for (int j = 0; j < 4; ++j) wd[j][t] |= c2_place(e2m1_code(x[j] / sn[j]), p);
+      for (int t2 = 0; t2 < 4; ++t2) wd[j][t2] |= t2 == t ? b : 0u;
+    }
   }
   // 5. store (each word and scale byte belongs to one channel, i.e. one lane: no atomics)
 #pragma unroll

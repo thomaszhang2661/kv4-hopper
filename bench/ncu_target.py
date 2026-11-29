@@ -6,7 +6,9 @@ reconstruction and MMA leave the SM idle; overlap would help) or by the instruct
 
     ncu --profile-from-start off ... python bench/ncu_target.py --impl ours_int4_tok
 Implementations: ours_{bf16,fp8,int4_tok,int4a_tok,nvfp4,mxfp4}, fi_{bf16,fp8,nvfp4}, bd_int4,
-                 xqa_p{16,64} (11-21, TRT-LLM XQA FP8 via FlashInfer).
+                 xqa_p{16,64} (11-21, TRT-LLM XQA FP8 via FlashInfer),
+                 uq_stock (11-22, vLLM 0.33's stock UltraQuant Triton decode; vLLM env, NVBIT_ENV=vllm).
+    --time: no markers; time the call (L2 flushed, median of 50) and append a row to --time-csv.
 """
 import argparse
 import math
@@ -17,6 +19,8 @@ p = argparse.ArgumentParser()
 p.add_argument("--impl", required=True)
 p.add_argument("--batch", type=int, default=32)
 p.add_argument("--ctx", type=int, default=16384)
+p.add_argument("--time", action="store_true")
+p.add_argument("--time-csv", default="results/nvbit_uq/uq_time_H200.csv")
 args = p.parse_args()
 B, S, HQ, HKV, D = args.batch, args.ctx, 32, 8, 128
 sm = 1 / math.sqrt(D)
@@ -119,6 +123,43 @@ elif kind == "xqa":  # 11-21: TRT-LLM's FP8 decode (XQA) through FlashInfer, as 
     out = torch.empty(B, HQ, D, dtype=torch.bfloat16, device="cuda")
     fn = lambda: xqa_batch_decode_with_kv_cache(q, cache, ws, bt, sl, S, bmm1_scale=sm, bmm2_scale=1.0,  # noqa: E731
                                                 out=out, kv_layout="HND")
+elif kind == "uq":  # 11-22: vLLM 0.33 stock UltraQuant decode, called as UltraQuantAttentionImpl._decode_attention
+    # does on NVIDIA (FlyDSL is ROCm-only): ultraquant_unified_attention -> q @ PiT, FP8 cast, 3D split-KV Triton
+    # kernel (16 segments), reduce_segments. Cache filled by vLLM's own store kernel (K Hadamard-rotated).
+    from vllm.v1.attention.ops.ultraquant.format import slot_size
+    from vllm.v1.attention.ops.ultraquant.triton_dequant import ultraquant_full_dequant_kv
+    from vllm.v1.attention.ops.ultraquant.triton_store import ultraquant_store
+    from vllm.v1.attention.ops.ultraquant.triton_unified_attention import _get_pit, ultraquant_unified_attention
+    page = 64  # UltraQuantAttentionBackend.get_preferred_block_size
+    npages = B * S // page
+    cache = torch.zeros(npages, page, HKV, slot_size(D), device="cuda", dtype=torch.uint8)
+    pit = _get_pit(D, torch.device("cuda"), torch.float32)
+    for b0 in range(B):  # one sequence at a time keeps the BF16 staging small
+        kb = torch.randn(S, HKV, D, device="cuda", dtype=torch.bfloat16)
+        vb = torch.randn_like(kb)
+        ultraquant_store(kb, vb, cache, torch.arange(b0 * S, (b0 + 1) * S, device="cuda", dtype=torch.int64), PiT=pit)
+    del kb, vb
+    q = torch.randn(B, HQ, D, device="cuda", dtype=torch.bfloat16)
+    bt = torch.arange(npages, dtype=torch.int32, device="cuda").reshape(B, S // page)
+    sl = torch.full((B,), S, dtype=torch.int32, device="cuda")
+    qsl = torch.arange(B + 1, dtype=torch.int32, device="cuda")
+    out = torch.empty(B, HQ, D, dtype=torch.bfloat16, device="cuda")
+    fn = lambda: ultraquant_unified_attention(query=q, kv_cache=cache, block_table=bt, seq_lens=sl,  # noqa: E731
+                                              query_start_loc=qsl, scale=sm, PiT=pit, output=out, max_query_len=1,
+                                              max_seq_len=S, sinks=None, sliding_window=None)
+    # sanity: sequences 0 and 1 against vLLM's own dequant + FP32 attention (q rotated and cast to E4M3, as the
+    # kernel sees it)
+    fn()
+    kd = torch.empty(2, HKV, S, D, device="cuda", dtype=torch.bfloat16)
+    vd = torch.empty_like(kd)
+    ultraquant_full_dequant_kv(cache, bt[:2].contiguous(), kd, vd, S)
+    q8 = (q[:2].float() @ pit).to(torch.float8_e4m3fn).float().view(2, HKV, HQ // HKV, D)
+    sc = torch.einsum("bhgd,bhsd->bhgs", q8, kd.float()) * sm
+    ref = torch.einsum("bhgs,bhsd->bhgd", sc.softmax(-1), vd.float()).reshape(2, HQ, D)
+    rel = ((out[:2].float() - ref).norm() / ref.norm()).item()
+    print(f"uq sanity: relative L2 error {rel:.3e}, max |out - ref| {(out[:2].float() - ref).abs().max().item():.3e}, "
+          f"ref max {ref.abs().max().item():.3e}: {'ok' if rel < 5e-2 else 'MISMATCH'}", flush=True)
+    del kd, vd, sc
 else:
     raise SystemExit(f"unknown impl {args.impl}")
 
@@ -133,6 +174,8 @@ elif kind == "k8":
     nbytes = B * HKV * S * 140  # K 64 + 4, V 64 + 8
 elif kind == "xqa":
     nbytes = B * HKV * S * 2 * D  # FP8 K and V, no scales
+elif kind == "uq":
+    nbytes = B * HKV * S * slot_size(D)  # 136 B per token and head: K, V codes 64 + 64, E8M0 scales 4 + 4
 elif kind == "fi":
     nbytes = sum(t.numel() * t.element_size() for t in cache) + sum(
         t.numel() * t.element_size() for t in kw.get("kv_cache_sf", ()))
@@ -152,6 +195,33 @@ def mark(text):
 for _ in range(3):  # compile / JIT / autotune outside the profiled range
     fn()
 torch.cuda.synchronize()
+if args.time:  # same timing as bench/bench_flashinfer.py (L2 flushed before each call, median of 50)
+    import csv
+    import os
+    flush = torch.empty(256 * 2**20, dtype=torch.int8, device="cuda")
+    times = []
+    for _ in range(50):
+        flush.zero_()
+        a, b = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+        a.record()
+        fn()
+        b.record()
+        torch.cuda.synchronize()
+        times.append(a.elapsed_time(b))
+    ms = sorted(times)[len(times) // 2]
+    gbs = nbytes / ms / 1e6
+    gpu = torch.cuda.get_device_name()
+    frac = gbs / 4800 if "H200" in gpu else float("nan")
+    print(f"TIME impl={args.impl} B={B} S={S} ms={ms:.4f} GB/s={gbs:.0f} peak_frac={frac:.3f} gpu={gpu}", flush=True)
+    os.makedirs(os.path.dirname(args.time_csv) or ".", exist_ok=True)
+    new = not os.path.exists(args.time_csv)
+    with open(args.time_csv, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["impl", "batch", "ctx", "ms", "gbs", "peak_frac", "gpu", "host", "job", "commit"])
+        w.writerow([args.impl, B, S, round(ms, 4), round(gbs), round(frac, 3), gpu, os.uname().nodename,
+                    os.environ.get("SLURM_JOB_ID", ""), os.environ.get("KV4_COMMIT", "")])
+    raise SystemExit(0)
 mark(f"==KV4 BEGIN impl={args.impl} B={B} S={S} HKV={HKV} D={D} bytes={nbytes}")
 torch.cuda.profiler.start()
 fn()

@@ -29,6 +29,12 @@ CONFIGS = {
     # TensorRT-LLM's XQA. VLLM_HAS_FLASHINFER_CUBIN=1 (vLLM's switch for pre-downloaded cubins) passes the gate; SM90
     # XQA is JIT-built from source, so no cubin is needed. This is the path a connected H200 takes.
     "fp8_fi_xqa": (["--kv-cache-dtype", "fp8", "--attention-backend", "FLASHINFER"], {"VLLM_HAS_FLASHINFER_CUBIN": "1"}),
+    # 11-26: page-size control for the serving comparison (the recipe serves with 64-token pages, the FP8 baseline with
+    # vLLM's default): the same path with explicit 16- and 64-token pages.
+    "fp8_fi_xqa_b16": (["--kv-cache-dtype", "fp8", "--attention-backend", "FLASHINFER", "--block-size", "16"],
+                       {"VLLM_HAS_FLASHINFER_CUBIN": "1"}),
+    "fp8_fi_xqa_b64": (["--kv-cache-dtype", "fp8", "--attention-backend", "FLASHINFER", "--block-size", "64"],
+                       {"VLLM_HAS_FLASHINFER_CUBIN": "1"}),
     # 11-16: vLLM's own NVFP4 KV (#60620): on SM90 FlashInfer decodes it with fa2 (tensor cores), software FP4 decode.
     # vLLM's default for this dtype (every layer NVFP4, global scale 1.0); a baseline, not our recipe.
     "nvfp4_fi": (["--kv-cache-dtype", "nvfp4", "--attention-backend", "FLASHINFER"], {}),
@@ -50,6 +56,13 @@ CONFIGS = {
     "plugin_recipe": (["--kv-cache-dtype", "ultraquant_4bit", "--block-size", "64"],
                       {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0", "KV4_KMEAN": "1", "KV4_SINKS": "1",
                        "KV4_SINK_TIMING": "1"}),
+    # 11-23 (timing only, outputs wrong): upper bound of fusing the sink merge (and the q prep) into the decode kernel
+    "plugin_recipe_abl_merge": (["--kv-cache-dtype", "ultraquant_4bit", "--block-size", "64"],
+                                {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0", "KV4_KMEAN": "1",
+                                 "KV4_SINKS": "1", "KV4_SINK_TIMING": "1", "KV4_ABL_SKIP": "merge"}),
+    "plugin_recipe_abl_both": (["--kv-cache-dtype", "ultraquant_4bit", "--block-size", "64"],
+                               {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0", "KV4_KMEAN": "1",
+                                "KV4_SINKS": "1", "KV4_SINK_TIMING": "1", "KV4_ABL_SKIP": "prep,merge"}),
     # 11-13: the same with up to 32 splits (few KV heads at small batch)
     "plugin_recipe_s32": (["--kv-cache-dtype", "ultraquant_4bit", "--block-size", "64"],
                           {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0", "KV4_KMEAN": "1", "KV4_SINKS": "1",
@@ -65,7 +78,11 @@ CONFIGS = {
     # 11-22: C2, the recipe with K and P V on FP8 tensor cores (KV4_K8=2, docs/c2_log.md)
     "plugin_recipe_c2": (["--kv-cache-dtype", "ultraquant_4bit", "--block-size", "64"],
                          {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0", "KV4_KMEAN": "1", "KV4_SINKS": "1",
-                          "KV4_SINK_TIMING": "1", "KV4_K8": "2"}),
+                          "KV4_SINK_TIMING": "1", "KV4_K8": "2", "KV4_C2_MERGE": "v1"}),  # 11-23: the old C2 merge, explicit
+    # 11-22 (later): C2 with its v2-style sink merge and 33 splits at B = 1 (KV4_C2_MERGE=v2, docs/c2_log.md)
+    "plugin_recipe_c2m2": (["--kv-cache-dtype", "ultraquant_4bit", "--block-size", "64"],
+                           {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0", "KV4_KMEAN": "1", "KV4_SINKS": "1",
+                            "KV4_SINK_TIMING": "1", "KV4_K8": "2", "KV4_C2_MERGE": "v2"}),
 }
 
 

@@ -48,6 +48,13 @@ export PYTHONPATH=$SLURM_SUBMIT_DIR:$SLURM_SUBMIT_DIR/integrations/vllm_plugin T
 SDIR=${SDIR:-results/vllm_serve_x}
 mkdir -p $SDIR
 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
+# 11-25: GPU telemetry every 10 s (SM / memory clock, power, temperature, active throttle reasons) for the whole job,
+# so a slow-GPU run like X01 12098051 (decode 3-5x slower from the first requests, not diagnosable afterwards) can be
+# told apart from load. Read-only query; it does not touch the measurement. Also logs which jobs share the node.
+nvidia-smi --query-gpu=timestamp,index,pci.bus_id,utilization.gpu,clocks.sm,clocks.mem,power.draw,temperature.gpu,clocks_throttle_reasons.active --format=csv -l 10 > logs/gpu-$SLURM_JOB_ID.csv 2>&1 &
+gpumon=$!
+trap 'kill $gpumon 2>/dev/null' EXIT
+squeue -h -w $(hostname -s) -o "%i %u %b %C" > logs/node-$SLURM_JOB_ID.txt 2>&1
 echo "KV4_COMMIT=${KV4_COMMIT:-unset} vllm $(python -c 'import vllm;print(vllm.__version__)') model $MODEL in $IN out $OUT np $NP rates $RATES"
 # 11-17: the port was 20000 + job id % 20000 (+1 per server), so jobs with adjacent ids on one node picked the same
 # port. The second server failed to bind (Errno 98), but the health check only asked "does something answer on this
@@ -79,14 +86,35 @@ for cfg in $CONFIGS; do
   # 11-16: own process group (setsid), so the cleanup below kills only this server and its engine-core children.
   # The old `pkill -u $USER -f "vllm serve"` also killed the servers of our other jobs on the same node (d4054,
   # 11-15: W-reason 0.75 fp8_fi and 1.25 recipe lost 440 / 203 requests).
-  setsid env $envs vllm serve $MODEL $args $common > logs/serve-$SLURM_JOB_ID-$cfg.log 2>&1 &
-  srv=$!
-  ok=0
-  for i in $(seq 1 120); do
-    kill -0 $srv 2>/dev/null || break  # our server died (e.g. the port was taken): do not talk to someone else's
-    curl -sf http://127.0.0.1:$PORT/v1/models 2>/dev/null | grep -q "\"$SNAME\"" && ok=1 && break; sleep 5
+  # 11-25 (evening): startup with a stall check and one retry, so the GPU does not sit idle and the run is not lost.
+  # Q02 12098048 and X02 12098052 lost their first (FP8) run: the weights were still loading from the VAST NFS after the
+  # 10-min wait (X02: 7 / 16 shards; the GPU idle about 15 min, Research Computing idle notice). Usual loads take
+  # 8-148 s (14 earlier runs); a second load of the same weights on the node took 8-38 s (page cache). Now: each attempt
+  # waits at most HEALTH_TRIES x 5 s (default 144 = 12 min) and gives up early when the server log has not grown for
+  # STALL_S s (default 300); after a failed attempt the server is killed and started once more. Startup only; the
+  # measurement is unchanged.
+  ok=0; att=0
+  while [ $ok != 1 ] && [ $att -lt 2 ]; do
+    att=$((att + 1)); slog=logs/serve-$SLURM_JOB_ID-$cfg.log  # a failed first attempt is kept as ...-try1.log
+    t0s=$(date +%s)
+    setsid env $envs vllm serve $MODEL $args $common > $slog 2>&1 &
+    srv=$!
+    lsz=0; lt=$(date +%s)
+    for i in $(seq 1 ${HEALTH_TRIES:-144}); do
+      kill -0 $srv 2>/dev/null || break  # our server died (e.g. the port was taken): do not talk to someone else's
+      curl -sf http://127.0.0.1:$PORT/v1/models 2>/dev/null | grep -q "\"$SNAME\"" && ok=1 && break
+      sz=$(stat -c %s $slog 2>/dev/null || echo 0); now=$(date +%s)
+      [ "$sz" != "$lsz" ] && lsz=$sz && lt=$now
+      [ $((now - lt)) -ge ${STALL_S:-300} ] && echo "RESULT $cfg: startup attempt $att: log stalled ${STALL_S:-300} s" && break
+      sleep 5
+    done
+    if [ $ok = 1 ]; then echo "RESULT $cfg: server healthy after $(( $(date +%s) - t0s )) s (attempt $att)"; break; fi
+    echo "RESULT $cfg: startup attempt $att failed after $(( $(date +%s) - t0s )) s"; tail -5 $slog; kill -9 -- -$srv 2>/dev/null; sleep 10; [ $att = 1 ] && mv $slog logs/serve-$SLURM_JOB_ID-$cfg-try1.log
+    [ $att = 1 ] && PORT=$(python3 -c 'import socket; s = socket.socket(); s.bind(("", 0)); print(s.getsockname()[1])') \
+      && common="--max-model-len $MAXLEN --gpu-memory-utilization 0.90 --max-num-seqs 512 --port $PORT --served-model-name $SNAME" \
+      && { [ "${APISRV:-1}" != 1 ] && common="$common --api-server-count $APISRV"; true; }
   done
-  if [ $ok != 1 ]; then echo "RESULT $cfg: server not healthy after 10 min"; tail -20 logs/serve-$SLURM_JOB_ID-$cfg.log; kill -9 -- -$srv; continue; fi
+  if [ $ok != 1 ]; then echo "RESULT $cfg: server not healthy after 2 attempts"; continue; fi
   grep -E "KV cache size|Maximum concurrency|kv4-hopper" logs/serve-$SLURM_JOB_ID-$cfg.log | head -5
   echo "RESULT $cfg: backend $(grep -oE "decode_backend=[a-z_-]+, kv_cache_dtype=[a-z0-9_.]+" logs/serve-$SLURM_JOB_ID-$cfg.log | sort -u | tr '\n' ' ')"  # 11-18
   echo "RESULT $cfg: env ${KV4_ENV:-vllm033}, FA $(grep -oE "upgrading FlashAttention [0-9] -> [0-9]|FlashAttention version [0-9]|kv4-hopper: ultraquant_4bit[^,]*" logs/serve-$SLURM_JOB_ID-$cfg.log | sort -u | tr '\n' ';')"  # 11-22
@@ -124,6 +152,9 @@ for cfg in $CONFIGS; do
       dtag=i${IN}_o${OUT}_x${RANGE}
     fi
     n0=$(nlisten $PORT)
+    # 11-23: epoch at the start of the benchmark, so the steady-state analysis (bench/analyze_steady.py) can align the
+    # /metrics csv with the arrival window; WARMUP_S (seconds of arrivals not counted) is only recorded here.
+    mkdir -p $SDIR/t0; echo "$(date +%s.%N) warmup_s=${WARMUP_S:-0} npt=$NPT np=$np" > $SDIR/t0/$(basename $MODEL)_${cfg}${W}_r${r}${RTAG:-}.txt
     vllm bench serve --backend vllm --base-url http://127.0.0.1:$PORT --model $MODEL --served-model-name $SNAME $data \
       --num-prompts $np --request-rate $r --seed ${SEED:-0} --num-warmups ${WARMUP:-5} --goodput $GOODPUT --save-detailed \
       --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,99 --save-result --result-dir $SDIR \

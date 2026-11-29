@@ -1,0 +1,2 @@
+model,fp8_run,recipe_run,fp8_tok_s,recipe_tok_s,ratio_tok_s,fp8_running,recipe_running,ratio_running,fp8_itl_ms,recipe_itl_ms,ratio_itl,ratio_running_over_ratio_itl,fp8_kv_pct,recipe_kv_pct
+Qwen3-32B,0.275_ss1a4,0.4_ss0a4,2147.4,2509.0,1.168,86.1,147.1,1.708,40.72,65.09,1.598,1.069,92.7,97.7

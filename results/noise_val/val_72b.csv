@@ -1,0 +1,12 @@
+model,config,rate,tag,max_kv_pct,max_waiting,qualifies,blocks,sd_obs_run,sd_model_run,ratio_run,sd_obs_kv,sd_model_kv,ratio_kv
+Qwen2.5-72B-Instruct-FP8-dynamic,fp8_xqa,0.125,ss0a4,90.9,0.0,0,9,4.283,5.15,0.832,7.735,9.243,0.837
+Qwen2.5-72B-Instruct-FP8-dynamic,fp8_xqa,0.125,ss1a4,82.7,0.0,1,9,4.487,5.125,0.876,9.079,8.673,1.047
+Qwen2.5-72B-Instruct-FP8-dynamic,fp8_xqa,0.15,ss0a4,99.9,9.0,0,9,6.0,5.668,1.058,8.754,9.765,0.896
+Qwen2.5-72B-Instruct-FP8-dynamic,fp8_xqa,0.15,ss1a4,100.0,9.0,0,9,4.137,5.674,0.729,7.195,9.729,0.74
+Qwen2.5-72B-Instruct-FP8-dynamic,fp8_xqa,0.175,ph0a4,100.0,77.0,0,9,5.177,9.908,0.522,0.582,9.956,0.058
+Qwen2.5-72B-Instruct-FP8-dynamic,recipe,0.175,ph0a4,77.9,0.0,1,9,5.52,5.872,0.94,6.318,6.361,0.993
+Qwen2.5-72B-Instruct-FP8-dynamic,recipe,0.225,ph0a4,100.0,32.0,0,9,7.178,7.971,0.901,6.913,8.598,0.804
+Qwen2.5-72B-Instruct-FP8-dynamic,recipe,0.25,ss0a4,100.0,123.0,0,9,2.91,11.844,0.246,1.724,8.157,0.211
+Qwen2.5-72B-Instruct-FP8-dynamic,recipe,0.275,ss0a4,100.0,228.0,0,9,5.748,16.541,0.347,0.063,6.922,0.009
+Qwen2.5-72B-Instruct-FP8-dynamic,recipe,0.2,ph0a4,87.0,0.0,0,9,3.927,6.936,0.566,4.932,7.339,0.672
+Qwen2.5-72B-Instruct-FP8-dynamic,recipe,0.2,ph2a4,83.2,0.0,1,9,6.315,6.685,0.945,6.601,7.397,0.892
