@@ -9,7 +9,8 @@ TensorRT-LLM's XQA decode). vLLM's own 4-bit paths on Hopper are slower than FP8
 Hopper has no FP4 hardware, so a 4-bit KV cache has to be decoded in software, inside an instruction budget of about
 seven instructions per byte read on H200. The kernels behind vLLM's 4-bit paths exceed it 2–6× and wait on serialized
 loads; this repo's kernel stays inside it. Report: *Fast 4-bit KV-Cache Decoding on Hopper GPUs Without FP4 Hardware*
-(Jian Zhang, 2026; [arXiv:2611.30027](https://arxiv.org/abs/2611.30027), version 2). The LaTeX source of version 2 is
+(Jian Zhang, 2026; [arXiv:2611.30027](https://arxiv.org/abs/2611.30027), version 2;
+[Hugging Face paper page](https://huggingface.co/papers/2611.30027)). The LaTeX source of version 2 is
 in `paper/v2/`, that of version 1 in `paper/`. A shorter walk-through for vLLM users:
 [blog post](https://thomaszhang2661.github.io/2026/11/30/hopper-4bit-kv-cache/)
 ([中文](https://thomaszhang2661.github.io/2026/11/30/hopper-4bit-kv-cache-zh/)).
@@ -107,7 +108,8 @@ pip install --no-deps -e integrations/vllm_plugin
 export PYTHONPATH=$PWD:$PWD/integrations/vllm_plugin TORCH_CUDA_ARCH_LIST=9.0a
 
 # once per model: calibration constants (tensor scales and the static K mean). Files for the ten models of the
-# report are in results/calib/ (see its README); this regenerates one or makes one for another model:
+# report are in results/calib/ (see its README) and on Hugging Face, ThomasZhangNEU/kv4-hopper-calib;
+# this regenerates one or makes one for another model:
 python bench/calib_kv.py --model meta-llama/Llama-3.1-8B --out results/calib/Llama-3.1-8B.pt
 
 # the recipe used for every accuracy number in the report
@@ -140,9 +142,12 @@ version 2 of the report.
 
 `repro/README.md` lists, for every table and figure of version 1 and for the additions up to 11-24, the result files,
 the analysis script and the Slurm jobs behind its numbers, with each job's `sbatch` line as Slurm recorded it;
-`repro/reproduce.sh <label>` prints (or, with `--submit`, submits) the jobs for one label, e.g. `tab:xqa`. The
-version-2 additions after 11-24 (steady-state serving, the 120K run inside vLLM, the three-GPU instruction counts) are
-not yet in that map; their result files are in `results/` under the names the scripts above write.
+`repro/reproduce.sh <label>` prints (or, with `--submit`, submits) the jobs for one label, e.g. `tab:xqa`.
+
+For version 2, every table and figure is mapped to its result files, analysis script and jobs in the card of the
+Hugging Face dataset [ThomasZhangNEU/kv4-hopper-results](https://huggingface.co/datasets/ThomasZhangNEU/kv4-hopper-results)
+(the same files as `results/`, tag `arxiv-v2`, with a table preview in the browser), so each number can be checked
+without a GPU.
 
 Comments in the scripts carry the date they were written or changed (e.g. `11-17:`).
 
