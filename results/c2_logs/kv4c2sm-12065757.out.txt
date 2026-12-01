@@ -1,0 +1,35 @@
+C2 format gauss: quantize_v_c2 == formats nvfp4_t32 -> ok
+C2 format ramp: quantize_v_c2 == formats nvfp4_t32 -> ok
+C2 store V=gauss rot=False mean=False prefill : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0148e-01; dequant K 1.6e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=False mean=False decode  : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0640e-01; dequant K 1.6e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=False mean=False chunked : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0528e-01; dequant K 1.6e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=True mean=False prefill : differing live bytes K codes/K sc/V codes/V sc [1, 0, 0, 0] (K frac 4.7e-07); V rel rms err 1.0148e-01; dequant K 3.7e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=True mean=True prefill : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0148e-01; dequant K 3.2e-03 V 2.8e-03 -> ok
+C2 store V=gauss: V rel rms err decode / prefill 1.048, chunked / prefill 1.037 (running-max re-encoding cost)
+C2 store V=ramp rot=False mean=False prefill : differing live bytes K codes/K sc/V codes/V sc [0, 0, 2212, 385] (K frac 0.0e+00); V rel rms err 1.0104e-01; dequant K 1.6e-03 V 2.1e-01 -> FAIL
+C2 store V=ramp rot=False mean=False decode  : differing live bytes K codes/K sc/V codes/V sc [0, 0, 3066, 385] (K frac 0.0e+00); V rel rms err 1.1200e-01; dequant K 1.6e-03 V 2.5e-01 -> FAIL
+C2 store V=ramp rot=False mean=False chunked : differing live bytes K codes/K sc/V codes/V sc [0, 0, 2653, 385] (K frac 0.0e+00); V rel rms err 1.0493e-01; dequant K 1.6e-03 V 2.1e-01 -> FAIL
+C2 store V=ramp: V rel rms err decode / prefill 1.108, chunked / prefill 1.038 (running-max re-encoding cost)
+C2 store emulation, one call == quantize_v_c2: ok
+C2 paged decode G=4 vmean=0.0 splits=1 lens=[300, 1000, 64, 2304, 257, 33]: max rel err vs emulation 5.68e-03 (bar 1.2e-02), E4M3-P effect 8.30e-03, vs unrounded-P ref 8.49e-03, NaN False -> ok
+C2 paged decode G=4 vmean=0.0 splits=4 lens=[300, 1000, 64, 2304, 257, 33]: max rel err vs emulation 5.29e-03 (bar 1.2e-02), E4M3-P effect 8.30e-03, vs unrounded-P ref 8.49e-03, NaN False -> ok
+C2 paged decode G=4 vmean=2.0 splits=1 lens=[300, 1000, 64, 2304, 257, 33]: max rel err vs emulation 6.06e-03 (bar 2.0e-03), E4M3-P effect 9.21e-03, vs unrounded-P ref 9.91e-03, NaN False -> FAIL
+C2 paged decode G=4 vmean=2.0 splits=4 lens=[300, 1000, 64, 2304, 257, 33]: max rel err vs emulation 6.80e-03 (bar 2.0e-03), E4M3-P effect 7.65e-03, vs unrounded-P ref 9.01e-03, NaN False -> FAIL
+C2 paged decode + BF16 sinks G=4 splits=1 timing=False: max rel err 6.06e-03, NaN False -> FAIL
+C2 paged decode + BF16 sinks G=4 splits=4 timing=False: max rel err 6.80e-03, NaN False -> FAIL
+C2 paged decode + BF16 sinks G=4 splits=1 timing=True: max rel err 6.06e-03, NaN False -> FAIL
+C2 paged decode + BF16 sinks G=4 splits=4 timing=True: max rel err 6.80e-03, NaN False -> FAIL
+C2 paged decode G=8 vmean=0.0 splits=1 lens=[300, 1000, 64, 2304, 257, 33]: max rel err vs emulation 4.69e-03 (bar 1.2e-02), E4M3-P effect 1.10e-02, vs unrounded-P ref 1.19e-02, NaN False -> ok
+C2 paged decode G=8 vmean=0.0 splits=4 lens=[300, 1000, 64, 2304, 257, 33]: max rel err vs emulation 4.69e-03 (bar 1.2e-02), E4M3-P effect 1.10e-02, vs unrounded-P ref 1.19e-02, NaN False -> ok
+C2 paged decode G=8 vmean=2.0 splits=1 lens=[300, 1000, 64, 2304, 257, 33]: max rel err vs emulation 6.45e-03 (bar 2.0e-03), E4M3-P effect 1.15e-02, vs unrounded-P ref 1.36e-02, NaN False -> FAIL
+C2 paged decode G=8 vmean=2.0 splits=4 lens=[300, 1000, 64, 2304, 257, 33]: max rel err vs emulation 6.45e-03 (bar 2.0e-03), E4M3-P effect 1.15e-02, vs unrounded-P ref 1.36e-02, NaN False -> FAIL
+C2 paged decode + BF16 sinks G=8 splits=1 timing=False: max rel err 6.45e-03, NaN False -> FAIL
+C2 paged decode + BF16 sinks G=8 splits=4 timing=False: max rel err 6.45e-03, NaN False -> FAIL
+C2 paged decode + BF16 sinks G=8 splits=1 timing=True: max rel err 6.45e-03, NaN False -> FAIL
+C2 paged decode + BF16 sinks G=8 splits=4 timing=True: max rel err 6.45e-03, NaN False -> FAIL
+C2 store -> paged decode: max rel err 1.43e-02 -> FAIL
+decode checks FAIL
+all checks FAIL (store FAIL, decode FAIL, store->decode FAIL)
+SMALL B=1 S=16384 splits=16: k8 decode+merge 22.0 us; c2 decode+merge 20.4 us; k8 decode+sink merge 27.1 us; c2 decode(sink mask)+sink merge 25.2 us; c2 decode(sink mask) only 16.2 us; c2 decode only 16.0 us; k8 decode only 17.1 us; k8 store 1 tok/seq, offset 31 8.2 us; k8 store 1 tok/seq, offset 0 8.2 us; c2 store 1 tok/seq, offset 31 12.5 us; c2 store 1 tok/seq, offset 0 12.2 us
+SMALL B=8 S=16384 splits=4: k8 decode+merge 62.7 us; c2 decode+merge 58.4 us; k8 decode+sink merge 63.8 us; c2 decode(sink mask)+sink merge 60.8 us; c2 decode(sink mask) only 54.9 us; c2 decode only 54.5 us; k8 decode only 57.2 us; k8 store 1 tok/seq, offset 31 8.7 us; k8 store 1 tok/seq, offset 0 8.7 us; c2 store 1 tok/seq, offset 31 12.3 us; c2 store 1 tok/seq, offset 0 11.6 us
+SMALL B=32 S=16384 splits=1: k8 decode+merge 189.9 us; c2 decode+merge 163.8 us; k8 decode+sink merge 187.5 us; c2 decode(sink mask)+sink merge 165.9 us; c2 decode(sink mask) only 159.9 us; c2 decode only 159.5 us; k8 decode only 180.2 us; k8 store 1 tok/seq, offset 31 8.8 us; k8 store 1 tok/seq, offset 0 8.8 us; c2 store 1 tok/seq, offset 31 12.5 us; c2 store 1 tok/seq, offset 0 11.7 us

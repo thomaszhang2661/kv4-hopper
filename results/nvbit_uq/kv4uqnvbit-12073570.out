@@ -1,0 +1,22 @@
+vllm 0.33.0 triton 3.8.0 torch 2.14.0+cu130
+host d4054 job 12073570
+NVIDIA H200, 570.86.15
+KV4_COMMIT=52d12f3
+tool /scratch/$USER/src/nvbit_release_x86_64/tools/opcode_hist/build/opcode_hist.so
+== time uq_stock 22:20:07
+uq sanity: relative L2 error 2.169e-03, max |out - ref| 1.412e-04, ref max 5.094e-02: ok
+TIME impl=uq_stock B=32 S=16384 ms=1.4440 GB/s=395 peak_frac=0.082 gpu=NVIDIA H200
+== uq_stock 22:20:14
+rc=0 181 kernels logged
+  ISETP.GE.U32.OR = 8uq sanity: relative L2 error 2.169e-03, max |out - ref| 1.412e-04, ref max 5.094e-02: ok
+==KV4 BEGIN impl=uq_stock B=32 S=16384 HKV=8 D=128 bytes=570425344
+kernel 176 - void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>) - #thread-blocks 256,  kernel instructions 220160, total instructions 11808861066
+  BRA = 55296
+  BSSY = 9216
+impl            kernels inst/value  inst/B static budget    BW issue util issue cap  top opcodes per value
+uq_stock              5      22.47   42.30    nan   607%    8%        50%       16%  IMAD 4.84, PRMT 3.32, LOP3 2.08, SHF 1.82, SEL 1.50, FMUL 1.35, FSEL 1.13, ISETP 0.97, VIADD 0.83, LDG 0.58
+                    0.01 inst/B     256 blocks  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{la
+                    0.06 inst/B     128 blocks  sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel
+                    0.00 inst/B     128 blocks  void at::native::vectorized_elementwise_kernel<8, at::native::ConvertToFloat8E4M3fnOp<float>, std::array<char*
+                   42.13 inst/B    5120 blocks  kernel_ultraquant_unified_attention_3d
+                    0.09 inst/B    1024 blocks  reduce_segments

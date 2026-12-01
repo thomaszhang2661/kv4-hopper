@@ -23,6 +23,7 @@ plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.spines.top": 
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
                      "pdf.fonttype": 42})
 BLUE, ORANGE, VERM, GREY = "#0072B2", "#E69F00", "#D55E00", "#9A9A9A"
+RECIPE_LABEL, OUT_VLLM = "Ours (full recipe)", OUT   # v1 defaults; "v2" mode overrides
 
 
 def label(b, s):
@@ -67,7 +68,7 @@ def vllm():
     xs = range(len(cases))
     for k, (c, color, name) in enumerate((("fp8_fi", ORANGE, "FP8 (FlashInfer, XQA decode)"),
                                           ("nvfp4_fi", GREY, "vLLM NVFP4 (FlashInfer)"),
-                                          ("plugin_recipe", BLUE, "Ours (full recipe)"))):
+                                          ("plugin_recipe", BLUE, RECIPE_LABEL))):
         ax.bar([i + (k - 1) * w for i in xs], [d[c][x] for x in cases], w * 0.92, color=color, label=name, linewidth=0)
     for i, x in enumerate(cases):
         ax.text(i + w, d["plugin_recipe"][x] + 0.5, f"{d['fp8_fi'][x] / d['plugin_recipe'][x]:.2f}×", ha="center",
@@ -79,7 +80,7 @@ def vllm():
     ax.grid(axis="y", lw=0.3, color="#dddddd")
     ax.set_axisbelow(True)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig_vllm.pdf"))
+    fig.savefig(os.path.join(OUT_VLLM, "fig_vllm.pdf"))
 
 
 SERVE_CSV = os.environ.get("KV4_SERVE_CSV", os.path.join(ROOT, "results", "serve_goodput_11-17.csv"))
@@ -123,7 +124,71 @@ def serving():
     fig.savefig(os.path.join(OUT, "fig_serving_preview.png"), dpi=200)
 
 
+def _first(*paths):
+    for p in paths:
+        if os.path.exists(p):
+            return p
+    raise FileNotFoundError(paths[0])
+
+
+def kernel_v2():
+    """11-24 (v2 Figure 2, user review): speed-up over the FASTEST FP8 kernel of the same job (min of XQA and FA4
+    native FP8, best split / config each).
+    Ours (paged NVFP4, C1, C2): Table 3's job 12076295 (results/final_v2/fa4_fp8_H200_v2final.csv), CUDA-graph replays,
+    the same best() rule as bench/fa4_fp8_bench.py --merge, so the bars equal Table 3.
+    FlashInfer NVFP4 (vLLM's NVFP4 path): job kv4fig2 (TAG=fig2): bench/final_table.py times it eagerly, so its bar is
+    best FP8 eager / FlashInfer NVFP4 eager, both from that job (results/fa4_fp8_H200_fig2.csv, final_table_H200_fig2.csv)."""
+    R = os.path.join(ROOT, "results")
+
+    def rows(p):
+        return list(csv.DictReader(open(p)))
+
+    def best(rs, impl, timing, b, s):
+        c = [float(r["ms"]) for r in rs if r["impl"] == impl and r.get("timing", timing) == timing
+             and int(r["batch"]) == b and int(r["ctx"]) == s and r["ms"] != "nan"]
+        return min(c) if c else float("nan")
+
+    main = rows(_first(os.path.join(R, "final_v2", "fa4_fp8_H200_v2final.csv"), os.path.join(R, "fa4_fp8_H200_v2final.csv")))
+    f8 = rows(_first(os.path.join(R, "fa4_fp8_H200_fig2.csv"), os.path.join(R, "fig2", "fa4_fp8_H200_fig2.csv")))
+    ft = rows(_first(os.path.join(R, "final_table_H200_fig2.csv"), os.path.join(R, "fig2", "final_table_H200_fig2.csv")))
+    keys = sorted({(int(r["batch"]), int(r["ctx"])) for r in main if r["impl"] == "paged_nvfp4"})
+    ser = {"fi_nvfp4": [], "paged_nvfp4": [], "paged_k8": [], "paged_c2": []}
+    print("shape       FI-NVFP4  NVFP4   C1     C2    (speed-up over best FP8 of the same job)")
+    for b, s in keys:
+        b8 = min(best(main, "xqa_fp8", "graph", b, s), best(main, "fa4_fp8", "graph", b, s))
+        for k in ("paged_nvfp4", "paged_k8", "paged_c2"):
+            ser[k].append(b8 / best(main, k, "graph", b, s))
+        b8e = min(best(f8, "xqa_fp8", "eager", b, s), best(f8, "fa4_fp8", "eager", b, s))
+        ser["fi_nvfp4"].append(b8e / best(ft, "flashinfer_nvfp4", "eager", b, s))
+        print(f"{b:4d}x{s:<6d} " + "  ".join(f"{ser[k][-1]:6.3f}" for k in ("fi_nvfp4", "paged_nvfp4", "paged_k8", "paged_c2")))
+    series = [("fi_nvfp4", "FlashInfer NVFP4 (vLLM NVFP4)", ORANGE), ("paged_nvfp4", "Ours, NVFP4", BLUE),
+              ("paged_k8", "Ours, C1 (K on FP8 TC)", VERM), ("paged_c2", "Ours, C2 (K, V on FP8 TC)", GREY)]
+    fig, ax = plt.subplots(figsize=(6.5, 2.75))
+    w = 0.2
+    for j, (k, name, c) in enumerate(series):
+        ax.bar([i + (j - 1.5) * w for i in range(len(keys))], ser[k], w * 0.92, color=c, label=name, linewidth=0)
+    ax.axhline(1.0, color="black", lw=0.6, label="Fastest FP8 (XQA or FA4) = 1")
+    ax.set_xticks(range(len(keys)), [label(*s) for s in keys], rotation=30, ha="right", fontsize=7)
+    ax.set_ylabel("Speed-up over the\nfastest FP8 kernel")
+    ax.set_xlabel("Batch × context (Llama-3.1-8B head shape, H200 SXM)")
+    ax.set_ylim(0, 2.0)
+    ax.legend(ncol=3, frameon=False, loc="lower left", bbox_to_anchor=(0, 1.01), fontsize=6.5, handlelength=1.6,
+              columnspacing=1.2)
+    ax.grid(axis="y", lw=0.3, color="#dddddd")
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(os.path.join(ROOT, "paper", "v2", "figures", "fig_kernel.pdf"), bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(os.path.join(ROOT, "paper", "v2", "figures", "fig_kernel_preview.png"), dpi=200, bbox_inches="tight", pad_inches=0.02)
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["v2"]:   # 11-24: v2 figures into paper/v2/figures (Figure 2 vs the fastest FP8; Figure 3 label)
+        RECIPE_LABEL, OUT_VLLM = "Ours (recipe)", os.path.join(ROOT, "paper", "v2", "figures")
+        kernel_v2()
+        vllm()
+        print("wrote", OUT_VLLM)
+        sys.exit(0)
     kernel()
     vllm()
     if os.environ.get("KV4_SERVE_FIG") == "1":

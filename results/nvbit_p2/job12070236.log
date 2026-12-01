@@ -1,0 +1,231 @@
+NVIDIA H200, 570.86.15
+d4054
+KV4_COMMIT=14304a8
+ninja: no work to do.
+check abl= 7 L3_full                    B=2 S= 4096 splits=1: max err 1.44e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 0 L0_pipeline                B=2 S= 4096 splits=1: max err 1.44e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 1 L1_layout                  B=2 S= 4096 splits=1: max err 1.44e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 3 L2_regA                    B=2 S= 4096 splits=1: max err 1.44e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 5 x_layout_stage_bitdec      B=2 S= 4096 splits=1: max err 1.44e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 7 L3_full                    B=2 S= 4096 splits=4: max err 1.15e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 0 L0_pipeline                B=2 S= 4096 splits=4: max err 1.15e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 1 L1_layout                  B=2 S= 4096 splits=4: max err 1.15e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 3 L2_regA                    B=2 S= 4096 splits=4: max err 1.15e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 5 x_layout_stage_bitdec      B=2 S= 4096 splits=4: max err 1.15e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 7 L3_full                    B=1 S= 2048 splits=2: max err 1.73e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 0 L0_pipeline                B=1 S= 2048 splits=2: max err 1.73e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 1 L1_layout                  B=1 S= 2048 splits=2: max err 1.73e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 3 L2_regA                    B=1 S= 2048 splits=2: max err 1.73e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 5 x_layout_stage_bitdec      B=1 S= 2048 splits=2: max err 1.73e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 7 L3_full                    B=3 S= 1536 splits=3: max err 1.44e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 0 L0_pipeline                B=3 S= 1536 splits=3: max err 1.44e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 1 L1_layout                  B=3 S= 1536 splits=3: max err 1.44e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 3 L2_regA                    B=3 S= 1536 splits=3: max err 1.44e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 5 x_layout_stage_bitdec      B=3 S= 1536 splits=3: max err 1.44e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 7 L3_full                    B=1 S=16384 splits=1: max err 2.22e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 0 L0_pipeline                B=1 S=16384 splits=1: max err 2.22e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 1 L1_layout                  B=1 S=16384 splits=1: max err 2.22e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 3 L2_regA                    B=1 S=16384 splits=1: max err 2.22e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+check abl= 5 x_layout_stage_bitdec      B=1 S=16384 splits=1: max err 2.22e-04 (rel. to max |out|), max |out - L3| 0.00e+00, non-finite 0 -> ok
+CHECK 0:ok 1:ok 3:ok 7:ok 5:ok
+ABLS=0,1,3,7,5
+ninja: no work to do.
+ninja: no work to do.
+NVIDIA H200 commit 14304a8
+L0_pipeline                  B= 32 S= 16384 splits= 1   0.5187 ms   1164 GB/s (24%) 2.756x full  prev 
+L1_layout                    B= 32 S= 16384 splits= 1   0.3578 ms   1688 GB/s (35%) 1.901x full  prev 1.450
+L2_regA                      B= 32 S= 16384 splits= 1   0.2799 ms   2158 GB/s (45%) 1.487x full  prev 1.278
+L3_full                      B= 32 S= 16384 splits= 1   0.1882 ms   3209 GB/s (67%) 1.000x full  prev 1.487
+x_layout_stage_bitdec        B= 32 S= 16384 splits= 1   0.2911 ms   2075 GB/s (43%) 1.547x full  prev 
+L0_pipeline@own              B= 32 S= 16384 splits= 4   0.5218 ms   1157 GB/s (24%) 2.773x full  prev 
+L1_layout@own                B= 32 S= 16384 splits= 4   0.3494 ms   1729 GB/s (36%) 1.857x full  prev 
+L2_regA@own                  B= 32 S= 16384 splits= 4   0.2716 ms   2223 GB/s (46%) 1.443x full  prev 
+L3_full@own                  B= 32 S= 16384 splits= 1   0.1884 ms   3205 GB/s (67%) 1.001x full  prev 
+x_layout_stage_bitdec@own    B= 32 S= 16384 splits= 1   0.2911 ms   2075 GB/s (43%) 1.547x full  prev 
+ship_decode_fp4              B= 32 S= 16384 splits= 1   0.1884 ms   3205 GB/s (67%) 1.001x full  prev 
+copy_same_bytes              B= 32 S= 16384 splits= 0   0.2885 ms   4186 GB/s (87%) 1.533x full  prev 
+L0_pipeline                  B=  1 S= 65536 splits=32   0.0820 ms    921 GB/s (19%) 1.972x full  prev 
+L1_layout                    B=  1 S= 65536 splits=32   0.0626 ms   1206 GB/s (25%) 1.507x full  prev 1.309
+L2_regA                      B=  1 S= 65536 splits=32   0.0525 ms   1439 GB/s (30%) 1.263x full  prev 1.193
+L3_full                      B=  1 S= 65536 splits=32   0.0416 ms   1816 GB/s (38%) 1.000x full  prev 1.263
+x_layout_stage_bitdec        B=  1 S= 65536 splits=32   0.0546 ms   1383 GB/s (29%) 1.313x full  prev 
+L0_pipeline@own              B=  1 S= 65536 splits=32   0.0819 ms    922 GB/s (19%) 1.970x full  prev 
+L1_layout@own                B=  1 S= 65536 splits=32   0.0626 ms   1207 GB/s (25%) 1.505x full  prev 
+L2_regA@own                  B=  1 S= 65536 splits=32   0.0524 ms   1439 GB/s (30%) 1.262x full  prev 
+L3_full@own                  B=  1 S= 65536 splits=32   0.0416 ms   1815 GB/s (38%) 1.001x full  prev 
+x_layout_stage_bitdec@own    B=  1 S= 65536 splits=32   0.0547 ms   1380 GB/s (29%) 1.316x full  prev 
+ship_decode_fp4              B=  1 S= 65536 splits=32   0.0415 ms   1818 GB/s (38%) 0.999x full  prev 
+copy_same_bytes              B=  1 S= 65536 splits= 0   0.0412 ms   3664 GB/s (76%) 0.992x full  prev 
+wrote /home/$USER/kv4-p2/results/ablation_cumul_H200_v1.csv
+nvbit abl=0 32x16384 splits=1 rc=0 3412 kernels logged
+nvbit abl=1 32x16384 splits=1 rc=0 4886 kernels logged
+nvbit abl=3 32x16384 splits=1 rc=0 4886 kernels logged
+nvbit abl=7 32x16384 splits=1 rc=0 4886 kernels logged
+nvbit abl=5 32x16384 splits=1 rc=0 4886 kernels logged
+impl            kernels inst/value  inst/B static budget    BW issue util issue cap  top opcodes per value
+abl0_L0_pipeline       2       5.61    9.97    nan   143%  nan%       nan%       70%  PRMT 1.26, IMAD 0.79, LOP3 0.69, HMUL2 0.50, SHF 0.40, R2UR 0.38, BRA 0.19, SYNCS 0.18, NANOSLEEP 0.17, STS 0.15
+                    9.94 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 0>(unsigned char const*, unsigne
+                    0.03 inst/B    1024 blocks  (anonymous namespace)::merge_kernel(float const*, float const*, __nv_bfloat16*, int, int)
+abl1_L1_layout        2       5.18    9.21    nan   132%  nan%       nan%       76%  PRMT 1.27, LOP3 0.66, HMUL2 0.50, SHF 0.49, R2UR 0.38, IMAD 0.23, F2FP 0.20, BRA 0.18, SYNCS 0.17, NANOSLEEP 0.16
+                    9.18 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 1>(unsigned char const*, unsigne
+                    0.03 inst/B    1024 blocks  (anonymous namespace)::merge_kernel(float const*, float const*, __nv_bfloat16*, int, int)
+abl3_L2_regA          2       4.62    8.21    nan   118%  nan%       nan%       85%  PRMT 1.27, LOP3 0.65, HMUL2 0.50, SHF 0.48, F2FP 0.20, SYNCS 0.16, BRA 0.16, IMAD 0.15, NANOSLEEP 0.14, R2UR 0.13
+                    8.18 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 3>(unsigned char const*, unsigne
+                    0.03 inst/B    1024 blocks  (anonymous namespace)::merge_kernel(float const*, float const*, __nv_bfloat16*, int, int)
+abl5_x_layout_stage_bitdec       2       4.25    7.55    nan   108%  nan%       nan%       92%  IMAD 0.86, LOP3 0.79, HMUL2 0.50, R2UR 0.38, F2FP 0.20, BRA 0.14, SYNCS 0.14, NANOSLEEP 0.13, HGMMA 0.12, STSM 0.12
+                    7.52 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 5>(unsigned char const*, unsigne
+                    0.03 inst/B    1024 blocks  (anonymous namespace)::merge_kernel(float const*, float const*, __nv_bfloat16*, int, int)
+abl7_L3_full          2       3.62    6.44    nan    92%  nan%       nan%      100%  LOP3 0.77, IMAD 0.73, HMUL2 0.50, F2FP 0.20, SHF 0.15, R2UR 0.13, SYNCS 0.13, HGMMA 0.12, BRA 0.12, NANOSLEEP 0.11
+                    6.41 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 7>(unsigned char const*, unsigne
+                    0.03 inst/B    1024 blocks  (anonymous namespace)::merge_kernel(float const*, float const*, __nv_bfloat16*, int, int)
+nvbit abl=0 1x65536 splits=32 rc=0 122 kernels logged
+nvbit abl=1 1x65536 splits=32 rc=0 170 kernels logged
+nvbit abl=3 1x65536 splits=32 rc=0 170 kernels logged
+nvbit abl=7 1x65536 splits=32 rc=0 170 kernels logged
+nvbit abl=5 1x65536 splits=32 rc=0 170 kernels logged
+impl            kernels inst/value  inst/B static budget    BW issue util issue cap  top opcodes per value
+abl0_L0_pipeline       2       5.67   10.08    nan   145%  nan%       nan%       69%  PRMT 1.26, IMAD 0.83, LOP3 0.70, HMUL2 0.50, SHF 0.41, R2UR 0.38, BRA 0.16, STS 0.15, SYNCS 0.14, NANOSLEEP 0.13
+                   10.04 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 0>(unsigned char const*, unsigne
+                    0.05 inst/B      32 blocks  (anonymous namespace)::merge_kernel(float const*, float const*, __nv_bfloat16*, int, int)
+abl1_L1_layout        2       5.25    9.33    nan   134%  nan%       nan%       75%  PRMT 1.27, LOP3 0.67, HMUL2 0.50, SHF 0.50, R2UR 0.38, IMAD 0.26, F2FP 0.20, BRA 0.15, SYNCS 0.14, HGMMA 0.12
+                    9.29 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 1>(unsigned char const*, unsigne
+                    0.05 inst/B      32 blocks  (anonymous namespace)::merge_kernel(float const*, float const*, __nv_bfloat16*, int, int)
+abl3_L2_regA          2       4.64    8.25    nan   118%  nan%       nan%       85%  PRMT 1.27, LOP3 0.66, HMUL2 0.50, SHF 0.49, F2FP 0.20, IMAD 0.19, R2UR 0.13, BRA 0.13, HGMMA 0.12, SYNCS 0.11
+                    8.20 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 3>(unsigned char const*, unsigne
+                    0.05 inst/B      32 blocks  (anonymous namespace)::merge_kernel(float const*, float const*, __nv_bfloat16*, int, int)
+abl5_x_layout_stage_bitdec       2       4.34    7.71    nan   111%  nan%       nan%       90%  IMAD 0.89, LOP3 0.80, HMUL2 0.50, R2UR 0.38, F2FP 0.20, SHF 0.13, HGMMA 0.12, STSM 0.12, BRA 0.12, SYNCS 0.11
+                    7.66 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 5>(unsigned char const*, unsigne
+                    0.05 inst/B      32 blocks  (anonymous namespace)::merge_kernel(float const*, float const*, __nv_bfloat16*, int, int)
+abl7_L3_full          2       3.68    6.54    nan    94%  nan%       nan%      100%  LOP3 0.78, IMAD 0.76, HMUL2 0.50, F2FP 0.20, SHF 0.16, R2UR 0.13, HGMMA 0.12, BRA 0.10, SYNCS 0.09, NANOSLEEP 0.08
+                    6.49 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 7>(unsigned char const*, unsigne
+                    0.05 inst/B      32 blocks  (anonymous namespace)::merge_kernel(float const*, float const*, __nv_bfloat16*, int, int)
+== opcodes abl 0 (decode kernel, 32x16384)
+  PRMT = 42401792
+  LOP3.LUT = 23009792
+  HMUL2 = 16777216
+  IMAD.U32 = 16734720
+  SHF.R.U32.HI = 13127680
+  R2UR = 12746752
+  BRA = 6269548
+  SYNCS.PHASECHK.TRANS64.TRYWAIT = 6017334
+  NANOSLEEP = 5828945
+  STS.128 = 4200448
+  HGMMA.64x8x16.F32 = 4194304
+  IMAD.MOV.U32 = 4073270
+  IADD3 = 2437888
+  FMNMX.FTZ = 2361344
+  IMAD.X = 2293760
+  FADD.FTZ = 1871872
+  FFMA.FTZ = 1845248
+  IMAD = 1601280
+  UMOV = 1463040
+  BAR.SYNC.DEFER_BLOCKING = 1319168
+  SHFL.BFLY = 1064960
+  LDS.128 = 1051648
+  LDS.U16 = 1048576
+  F2FP.F16.E4M3.UNPACK_B = 1048576
+  UIADD3.64 = 983040
+== opcodes abl 1 (decode kernel, 32x16384)
+  PRMT = 42467328
+  LOP3.LUT = 21987328
+  HMUL2 = 16777216
+  SHF.R.U32.HI = 16138240
+  R2UR = 12755968
+  F2FP.F16.E4M3.UNPACK_B = 6291456
+  BRA = 5800835
+  SYNCS.PHASECHK.TRANS64.TRYWAIT = 5546452
+  NANOSLEEP = 5349861
+  STSM.16.M88.4 = 4194304
+  HGMMA.64x8x16.F32 = 4194304
+  IMAD.MOV.U32 = 3479215
+  FMNMX.FTZ = 2361344
+  IMAD = 1907712
+  FADD.FTZ = 1871872
+  LDS.128 = 1838080
+  FFMA.FTZ = 1779712
+  BAR.SYNC.DEFER_BLOCKING = 1319168
+  SHFL.BFLY = 1064960
+  IADD3 = 926464
+  IMAD.X = 917504
+  VIADD = 839680
+  MUFU.EX2 = 790528
+  FENCE.VIEW.ASYNC.S = 657920
+  MEMBAR.ALL.CTA = 657664
+== opcodes abl 3 (decode kernel, 32x16384)
+  PRMT = 42467328
+  LOP3.LUT = 21666304
+  HMUL2 = 16777216
+  SHF.R.U32.HI = 16007168
+  F2FP.F16.E4M3.UNPACK_B = 6291456
+  BRA = 5212300
+  SYNCS.PHASECHK.TRANS64.TRYWAIT = 4935808
+  NANOSLEEP = 4389638
+  R2UR = 4358144
+  HGMMA.64x8x16.F32 = 4194304
+  FMNMX.FTZ = 2361344
+  FADD.FTZ = 1871872
+  LDS.128 = 1838080
+  IMAD = 1781504
+  FFMA.FTZ = 1714176
+  IMAD.MOV.U32 = 1605132
+  SHFL.BFLY = 1064960
+  UMOV = 807680
+  MUFU.EX2 = 790528
+  VIADD = 582144
+  FMUL.FTZ = 550912
+  LEA = 549754
+  STS.U16 = 548864
+  S2R = 546170
+  MOV = 540794
+== opcodes abl 7 (decode kernel, 32x16384)
+  LOP3.LUT = 25858560
+  IMAD.SHL.U32 = 20218368
+  HMUL2 = 16777216
+  F2FP.F16.E4M3.UNPACK_B = 6291456
+  R2UR = 4358144
+  HGMMA.64x8x16.F32 = 4194304
+  BRA = 4079206
+  SYNCS.PHASECHK.TRANS64.TRYWAIT = 3807334
+  SHF.R.U32.HI = 3424256
+  NANOSLEEP = 3353032
+  FMNMX.FTZ = 2361344
+  FADD.FTZ = 1871872
+  LDS.128 = 1838080
+  FFMA.FTZ = 1714176
+  IMAD = 1708544
+  IMAD.MOV.U32 = 1403648
+  SHF.L.U32 = 1181696
+  SHFL.BFLY = 1064960
+  UMOV = 807680
+  MUFU.EX2 = 790528
+  LEA = 596382
+  VIADD = 582144
+  FMUL.FTZ = 550912
+  STS.U16 = 548864
+  WARPGROUP.DEPBAR.LE = 524288
+== opcodes abl 5 (decode kernel, 32x16384)
+  LOP3.LUT = 26384896
+  IMAD.SHL.U32 = 21596672
+  HMUL2 = 16777216
+  R2UR = 12746752
+  F2FP.F16.E4M3.UNPACK_B = 6291456
+  BRA = 4752466
+  SYNCS.PHASECHK.TRANS64.TRYWAIT = 4498195
+  NANOSLEEP = 4313949
+  STSM.16.M88.4 = 4194304
+  HGMMA.64x8x16.F32 = 4194304
+  SHF.R.U32.HI = 3555328
+  IMAD.MOV.U32 = 3284799
+  FMNMX.FTZ = 2361344
+  IMAD = 1912576
+  FADD.FTZ = 1871872
+  LDS.128 = 1838080
+  FFMA.FTZ = 1779712
+  BAR.SYNC.DEFER_BLOCKING = 1319168
+  SHFL.BFLY = 1064960
+  IADD3 = 926464
+  IMAD.X = 917504
+  VIADD = 844288
+  UMOV = 807680
+  MUFU.EX2 = 790528
+  FENCE.VIEW.ASYNC.S = 657920

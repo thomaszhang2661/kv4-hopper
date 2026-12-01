@@ -1,0 +1,111 @@
+NVIDIA H200, 570.86.15
+KV4_COMMIT=f7dc862 vllm 0.34.0rc1.dev955+g0d8b46bf3 model meta-llama/Llama-3.1-8B in 1024 out 8192 np 150 rates 1 2 4 8 inf
+=== fp8_fa4: KV4_VLLM=0 vllm serve meta-llama/Llama-3.1-8B --kv-cache-dtype fp8 --max-model-len 14336 --gpu-memory-utilization 0.90 --max-num-seqs 512 --port 45341 --served-model-name kv4srv-12063653-fp8_fa4 --api-server-count 4
+(EngineCore pid=2216876) INFO 11-22 16:40:30 [kv_cache_utils.py:1134] GPU KV cache size: 1,783,808 tokens, Maximum concurrency for 14,336 tokens per request: 124.43x
+RESULT fp8_fa4: backend 
+RESULT fp8_fa4: env fa4, FA FlashAttention version 4;upgrading FlashAttention 3 -> 4;
+/var/spool/slurmd/job12063653/slurm_script: line 108: $1: unbound variable
+RESULT fp8_fa4 rate 1.25: Successful requests:                     750       
+RESULT fp8_fa4 rate 1.25: Failed requests:                         0         
+RESULT fp8_fa4 rate 1.25: Request throughput (req/s):              0.83      
+RESULT fp8_fa4 rate 1.25: Request goodput (req/s):                 0.82      
+RESULT fp8_fa4 rate 1.25: Output token throughput (tok/s):         6867.56   
+RESULT fp8_fa4 rate 1.25: Total token throughput (tok/s):          7728.53   
+RESULT fp8_fa4 rate 1.25: Mean TTFT (ms):                          156.84    
+RESULT fp8_fa4 rate 1.25: P50 TTFT (ms):                           121.05    
+RESULT fp8_fa4 rate 1.25: P99 TTFT (ms):                           1624.77   
+RESULT fp8_fa4 rate 1.25: Mean TPOT (ms):                          30.32     
+RESULT fp8_fa4 rate 1.25: P50 TPOT (ms):                           32.80     
+RESULT fp8_fa4 rate 1.25: P99 TPOT (ms):                           41.50     
+RESULT fp8_fa4 rate 1.25: Mean ITL (ms):                           30.30     
+RESULT fp8_fa4 rate 1.25: P50 ITL (ms):                            31.31     
+RESULT fp8_fa4 rate 1.25: P99 ITL (ms):                            78.26     
+RESULT fp8_fa4 rate 1.25: Mean E2EL (ms):                          251571.76 
+RESULT fp8_fa4 rate 1.25: P50 E2EL (ms):                           252592.86 
+RESULT fp8_fa4 rate 1.25: P99 E2EL (ms):                           444758.86 
+RESULT fp8_fa4 rate 1.25: listeners on port 45341 before / after: 1 / 1
+RESULT fp8_fa4 rate 1.25: max KV usage / max waiting / preemptions / prefix hit rate 1 13 132 0.0121121
+RESULT fp8_fa4 rate 1.3: Successful requests:                     780       
+RESULT fp8_fa4 rate 1.3: Failed requests:                         0         
+RESULT fp8_fa4 rate 1.3: Request throughput (req/s):              0.81      
+RESULT fp8_fa4 rate 1.3: Request goodput (req/s):                 0.73      
+RESULT fp8_fa4 rate 1.3: Output token throughput (tok/s):         6769.89   
+RESULT fp8_fa4 rate 1.3: Total token throughput (tok/s):          7615.19   
+RESULT fp8_fa4 rate 1.3: Mean TTFT (ms):                          6819.42   
+RESULT fp8_fa4 rate 1.3: P50 TTFT (ms):                           127.50    
+RESULT fp8_fa4 rate 1.3: P99 TTFT (ms):                           135050.64 
+RESULT fp8_fa4 rate 1.3: Mean TPOT (ms):                          32.61     
+RESULT fp8_fa4 rate 1.3: P50 TPOT (ms):                           35.11     
+RESULT fp8_fa4 rate 1.3: P99 TPOT (ms):                           49.98     
+RESULT fp8_fa4 rate 1.3: Mean ITL (ms):                           32.53     
+RESULT fp8_fa4 rate 1.3: P50 ITL (ms):                            32.17     
+RESULT fp8_fa4 rate 1.3: P99 ITL (ms):                            88.48     
+RESULT fp8_fa4 rate 1.3: Mean E2EL (ms):                          277204.48 
+RESULT fp8_fa4 rate 1.3: P50 E2EL (ms):                           282567.39 
+RESULT fp8_fa4 rate 1.3: P99 E2EL (ms):                           473678.53 
+RESULT fp8_fa4 rate 1.3: listeners on port 45341 before / after: 1 / 1
+RESULT fp8_fa4 rate 1.3: max KV usage / max waiting / preemptions / prefix hit rate 1 81 726 0.0133251
+RESULT fp8_fa4 rate 1.35: Successful requests:                     810       
+RESULT fp8_fa4 rate 1.35: Failed requests:                         0         
+RESULT fp8_fa4 rate 1.35: Request throughput (req/s):              0.82      
+RESULT fp8_fa4 rate 1.35: Request goodput (req/s):                 0.66      
+RESULT fp8_fa4 rate 1.35: Output token throughput (tok/s):         6819.49   
+RESULT fp8_fa4 rate 1.35: Total token throughput (tok/s):          7676.69   
+RESULT fp8_fa4 rate 1.35: Mean TTFT (ms):                          15852.08  
+RESULT fp8_fa4 rate 1.35: P50 TTFT (ms):                           133.44    
+RESULT fp8_fa4 rate 1.35: P99 TTFT (ms):                           140632.75 
+RESULT fp8_fa4 rate 1.35: Mean TPOT (ms):                          33.65     
+RESULT fp8_fa4 rate 1.35: P50 TPOT (ms):                           36.25     
+RESULT fp8_fa4 rate 1.35: P99 TPOT (ms):                           51.54     
+RESULT fp8_fa4 rate 1.35: Mean ITL (ms):                           33.63     
+RESULT fp8_fa4 rate 1.35: P50 ITL (ms):                            33.57     
+RESULT fp8_fa4 rate 1.35: P99 ITL (ms):                            106.35    
+RESULT fp8_fa4 rate 1.35: Mean E2EL (ms):                          294142.38 
+RESULT fp8_fa4 rate 1.35: P50 E2EL (ms):                           307279.11 
+RESULT fp8_fa4 rate 1.35: P99 E2EL (ms):                           495611.96 
+RESULT fp8_fa4 rate 1.35: listeners on port 45341 before / after: 1 / 1
+RESULT fp8_fa4 rate 1.35: max KV usage / max waiting / preemptions / prefix hit rate 1 132 914 0.0126567
+=== recipe_k8: KV4_VLLM=1 KV4_CALIB=results/calib/Llama-3.1-8B.pt KV4_FORMAT=nvfp4 KV4_KMEAN=1 KV4_SINKS=1 KV4_BOUNDARY=0 KV4_K8=1 vllm serve meta-llama/Llama-3.1-8B --kv-cache-dtype ultraquant_4bit --block-size 64 --max-model-len 14336 --gpu-memory-utilization 0.90 --max-num-seqs 512 --port 51027 --served-model-name kv4srv-12063653-recipe_k8 --api-server-count 4
+(EngineCore pid=3091196) INFO 11-22 17:36:34 [kv_cache_utils.py:1134] GPU KV cache size: 2,892,288 tokens, Maximum concurrency for 14,336 tokens per request: 201.75x
+RESULT recipe_k8: backend 
+RESULT recipe_k8: env fa4, FA FlashAttention version 3;
+RESULT recipe_k8 rate 1.65: Successful requests:                     990       
+RESULT recipe_k8 rate 1.65: Failed requests:                         0         
+RESULT recipe_k8 rate 1.65: Request throughput (req/s):              1.10      
+RESULT recipe_k8 rate 1.65: Request goodput (req/s):                 1.10      
+RESULT recipe_k8 rate 1.65: Output token throughput (tok/s):         9080.17   
+RESULT recipe_k8 rate 1.65: Total token throughput (tok/s):          10219.32  
+RESULT recipe_k8 rate 1.65: Mean TTFT (ms):                          114.30    
+RESULT recipe_k8 rate 1.65: P50 TTFT (ms):                           116.47    
+RESULT recipe_k8 rate 1.65: P99 TTFT (ms):                           194.00    
+RESULT recipe_k8 rate 1.65: Mean TPOT (ms):                          31.42     
+RESULT recipe_k8 rate 1.65: P50 TPOT (ms):                           34.29     
+RESULT recipe_k8 rate 1.65: P99 TPOT (ms):                           43.97     
+RESULT recipe_k8 rate 1.65: Mean ITL (ms):                           31.48     
+RESULT recipe_k8 rate 1.65: P50 ITL (ms):                            32.51     
+RESULT recipe_k8 rate 1.65: P99 ITL (ms):                            66.06     
+RESULT recipe_k8 rate 1.65: Mean E2EL (ms):                          261018.77 
+RESULT recipe_k8 rate 1.65: P50 E2EL (ms):                           263384.30 
+RESULT recipe_k8 rate 1.65: P99 E2EL (ms):                           462509.47 
+RESULT recipe_k8 rate 1.65: listeners on port 51027 before / after: 1 / 1
+RESULT recipe_k8 rate 1.65: max KV usage / max waiting / preemptions / prefix hit rate 0.898852  0 0.00969358
+RESULT recipe_k8 rate 1.7: Successful requests:                     1020      
+RESULT recipe_k8 rate 1.7: Failed requests:                         0         
+RESULT recipe_k8 rate 1.7: Request throughput (req/s):              1.10      
+RESULT recipe_k8 rate 1.7: Request goodput (req/s):                 1.04      
+RESULT recipe_k8 rate 1.7: Output token throughput (tok/s):         9118.48   
+RESULT recipe_k8 rate 1.7: Total token throughput (tok/s):          10267.60  
+RESULT recipe_k8 rate 1.7: Mean TTFT (ms):                          426.87    
+RESULT recipe_k8 rate 1.7: P50 TTFT (ms):                           118.64    
+RESULT recipe_k8 rate 1.7: P99 TTFT (ms):                           6366.96   
+RESULT recipe_k8 rate 1.7: Mean TPOT (ms):                          32.75     
+RESULT recipe_k8 rate 1.7: P50 TPOT (ms):                           36.04     
+RESULT recipe_k8 rate 1.7: P99 TPOT (ms):                           45.94     
+RESULT recipe_k8 rate 1.7: Mean ITL (ms):                           32.80     
+RESULT recipe_k8 rate 1.7: P50 ITL (ms):                            33.79     
+RESULT recipe_k8 rate 1.7: P99 ITL (ms):                            69.08     
+RESULT recipe_k8 rate 1.7: Mean E2EL (ms):                          271125.53 
+RESULT recipe_k8 rate 1.7: P50 E2EL (ms):                           272193.53 
+RESULT recipe_k8 rate 1.7: P99 E2EL (ms):                           479273.74 
+RESULT recipe_k8 rate 1.7: listeners on port 51027 before / after: 1 / 1
+RESULT recipe_k8 rate 1.7: max KV usage / max waiting / preemptions / prefix hit rate 0.932509 14 0 0.008571

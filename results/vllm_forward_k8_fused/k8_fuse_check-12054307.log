@@ -1,0 +1,18 @@
+host d4053 job 12054307
+NVIDIA H200, 570.86.15
+KV4_COMMIT=bbf3ba4
+NVIDIA H200 commit bbf3ba4
+[1/2] /shared/EL9/explorer/cuda/12.8.0/bin/nvcc -MD -MF merge.cuda.o.d -DTORCH_EXTENSION_NAME=kv4_merge -DTORCH_API_INCLUDE_EXTENSION_H -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /shared/EL9/explorer/cuda/12.8.0/include -isystem /home/$USER/.conda/envs/fp4/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++20 -gencode=arch=compute_90a,code=sm_90a --use_fast_math -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -c /home/$USER/kv4-k8fuse/kv4/cuda/merge.cu -o merge.cuda.o 
+[2/2] c++ merge.cuda.o -shared -L/scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/shared/EL9/explorer/cuda/12.8.0/lib64 -lcudart -o kv4_merge.so
+[1/2] /shared/EL9/explorer/cuda/12.8.0/bin/nvcc -MD -MF decode_fp4_k8.cuda.o.d -DTORCH_EXTENSION_NAME=kv4_decode_fp4_k8 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/$USER/kv4-k8fuse/kv4/cuda -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /shared/EL9/explorer/cuda/12.8.0/include -isystem /home/$USER/.conda/envs/fp4/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++20 -gencode=arch=compute_90a,code=sm_90a --use_fast_math -lineinfo -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -c /home/$USER/kv4-k8fuse/kv4/cuda/decode_fp4_k8.cu -o decode_fp4_k8.cuda.o 
+[2/2] c++ decode_fp4_k8.cuda.o -shared -L/scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/shared/EL9/explorer/cuda/12.8.0/lib64 -lcudart -o kv4_decode_fp4_k8.so
+prep bit-exactness: 160 cases -> ok
+all-zero q: scales 1, q8 0, qd 0 -> ok
+paged K8 decode b=1 s=4096 hkv=8 g=4 (kernel G 4) splits=16: two-launch vs fused (o, ml, qd) identical True
+paged K8 decode b=3 s=2048 hkv=8 g=4 (kernel G 4) splits=4: two-launch vs fused (o, ml, qd) identical True
+paged K8 decode b=2 s=1024 hkv=4 g=7 (kernel G 8) splits=2: two-launch vs fused (o, ml, qd) identical True
+paged K8 decode b=2 s=1024 hkv=4 g=8 (kernel G 8) splits=1: two-launch vs fused (o, ml, qd) identical True
+all checks ok
+TIMING B=1 S=16384 splits=16, 32 layers in one CUDA graph: decode+merge with two-launch prep 16.35 us/layer, fused 14.99 us/layer (saves 1.35); prep alone 3.10 vs 1.73 us/layer
+TIMING B=1 S=32768 splits=16, 32 layers in one CUDA graph: decode+merge with two-launch prep 21.89 us/layer, fused 20.39 us/layer (saves 1.49); prep alone 3.09 vs 1.73 us/layer
+TIMING B=8 S=16384 splits=4, 32 layers in one CUDA graph: decode+merge with two-launch prep 50.56 us/layer, fused 48.93 us/layer (saves 1.64); prep alone 3.19 vs 1.82 us/layer

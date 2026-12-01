@@ -1,0 +1,43 @@
+NVIDIA H200, 570.86.15
+KV4_COMMIT=fd375df vllm 0.33.0 dtype fp8
+(EngineCore pid=1187814) INFO 11-13 13:39:42 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1187814) INFO 11-13 13:39:42 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Avg latency: 1.7693462489793699 seconds
+(EngineCore pid=1208756) INFO 11-13 13:42:45 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1208756) INFO 11-13 13:42:45 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Avg latency: 0.4744415593643983 seconds
+(EngineCore pid=1227186) INFO 11-13 13:45:22 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1227186) INFO 11-13 13:45:22 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Avg latency: 2.579377914468447 seconds
+(EngineCore pid=1246829) INFO 11-13 13:48:01 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1246829) INFO 11-13 13:48:01 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Avg latency: 1.1195888873189688 seconds
+(EngineCore pid=1266993) INFO 11-13 13:50:23 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1266993) INFO 11-13 13:50:23 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Avg latency: 5.7870951512207585 seconds
+(EngineCore pid=1286828) INFO 11-13 13:53:40 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1286828) INFO 11-13 13:53:40 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Avg latency: 3.805145443106691 seconds
+(EngineCore pid=1308629) INFO 11-13 13:56:27 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1308629) INFO 11-13 13:56:27 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Avg latency: 11.787744843090573 seconds
+(EngineCore pid=1327811) INFO 11-13 13:59:27 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1327811) INFO 11-13 13:59:27 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Avg latency: 8.997124129285416 seconds
+(EngineCore pid=1342671) INFO 11-13 14:02:14 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1342671) INFO 11-13 14:02:14 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Avg latency: 18.86980844226976 seconds
+(EngineCore pid=1357576) INFO 11-13 14:05:38 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1357576) INFO 11-13 14:05:38 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Avg latency: 15.314575554803014 seconds
+(EngineCore pid=1370227) INFO 11-13 14:08:57 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1370227) INFO 11-13 14:08:57 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Throughput: 3.10 requests/s, 27009.45 total tokens/s, 1588.79 output tokens/s
+Total num prompt tokens:  2097152
+Total num output tokens:  131072
+(EngineCore pid=1387206) INFO 11-13 14:13:08 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=1387206) INFO 11-13 14:13:08 [kv_cache_utils.py:1147] GPU KV cache size: 1,761,600 tokens, Maximum concurrency for 33,792 tokens per request: 52.13x
+Throughput: 1.49 requests/s, 25195.11 total tokens/s, 763.49 output tokens/s
+Total num prompt tokens:  4194304
+Total num output tokens:  131072
+done

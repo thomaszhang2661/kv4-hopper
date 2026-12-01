@@ -1,0 +1,128 @@
+host d4054 job 12060132 KV4_COMMIT=a930689
+NVIDIA H200, 570.86.15
+### vLLM 0.33.0 env, nvcc Build cuda_13.2.r13.2/compiler.37434383_0
+versions: {'vllm': '0.33.0', 'torch': '2.14.0', 'flashinfer-python': '0.7.2.post1', 'nvidia-cutlass-dsl': '4.8.0', 'quack-kernels': '0.6.5'}
+=== fp8: vllm bench forward --model meta-llama/Llama-3.1-8B --max-model-len 66048 --gpu-memory-utilization 0.90 --kv-len-jitter 0 --output-json results/vllm_forward_fa4/v033/Llama-3.1-8B_fp8.json --kv-cache-dtype fp8 --case b1_16k=1*1@16384 --case b1_32k=1*1@32768 --case b8_16k=8*1@16384 --case b8_32k=8*1@32768 --case b32_16k=32*1@16384 --case b32_32k=32*1@32768 --case b64_16k=64*1@16384 --case b16_64k=16*1@65536 --case b128_8k=128*1@8192
+[forward] b1_16k: 1 reqs, 1 tokens, median 5124.7 us, sample spread 0.10%, graph vs eager rel rms 0.0e+00
+[forward] b1_32k: 1 reqs, 1 tokens, median 5664.8 us, sample spread 0.09%, graph vs eager rel rms 0.0e+00
+[forward] b8_16k: 8 reqs, 8 tokens, median 7769.4 us, sample spread 0.05%, graph vs eager rel rms 0.0e+00
+[forward] b8_32k: 8 reqs, 8 tokens, median 10609.9 us, sample spread 0.05%, graph vs eager rel rms 0.0e+00
+[forward] b32_16k: 32 reqs, 32 tokens, median 16390.5 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b32_32k: 32 reqs, 32 tokens, median 27579.3 us, sample spread 0.07%, graph vs eager rel rms 0.0e+00
+[forward] b64_16k: 64 reqs, 64 tokens, median 27748.6 us, sample spread 0.01%, graph vs eager rel rms 0.0e+00
+[forward] b16_64k: 16 reqs, 16 tokens, median 27449.6 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b128_8k: 128 reqs, 128 tokens, median 28559.1 us, sample spread 0.09%, graph vs eager rel rms 0.0e+00
+BACKEND (MainProcess pid=136300) INFO 11-22 04:10:14 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/scratch/$USER/hf_cache/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b', speculative_config=None, tokenizer='/scratch/$USER/hf_cache/hub/models--meta
+BACKEND (MainProcess pid=136300) INFO 11-22 04:10:17 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=env:// backend=nccl
+BACKEND (MainProcess pid=136300) INFO 11-22 04:10:19 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN'].
+BACKEND (MainProcess pid=136300) INFO 11-22 04:10:19 [flash_attn.py:1122] Using FlashAttention version 3
+=== fp8 exit 0
+=== fp8_fi_xqa: vllm bench forward --model meta-llama/Llama-3.1-8B --max-model-len 66048 --gpu-memory-utilization 0.90 --kv-len-jitter 0 --output-json results/vllm_forward_fa4/v033/Llama-3.1-8B_fp8_fi_xqa.json --kv-cache-dtype fp8 --attention-backend FLASHINFER --case b1_16k=1*1@16384 --case b1_32k=1*1@32768 --case b8_16k=8*1@16384 --case b8_32k=8*1@32768 --case b32_16k=32*1@16384 --case b32_32k=32*1@32768 --case b64_16k=64*1@16384 --case b16_64k=16*1@65536 --case b128_8k=128*1@8192
+[forward] b1_16k: 1 reqs, 1 tokens, median 4980.0 us, sample spread 0.05%, graph vs eager rel rms 0.0e+00
+[forward] b1_32k: 1 reqs, 1 tokens, median 5582.9 us, sample spread 0.03%, graph vs eager rel rms 0.0e+00
+[forward] b8_16k: 8 reqs, 8 tokens, median 7526.8 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b8_32k: 8 reqs, 8 tokens, median 10259.3 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b32_16k: 32 reqs, 32 tokens, median 12657.3 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b32_32k: 32 reqs, 32 tokens, median 20402.0 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b64_16k: 64 reqs, 64 tokens, median 24756.2 us, sample spread 0.15%, graph vs eager rel rms 0.0e+00
+[forward] b16_64k: 16 reqs, 16 tokens, median 26847.9 us, sample spread 0.05%, graph vs eager rel rms 0.0e+00
+[forward] b128_8k: 128 reqs, 128 tokens, median 21821.4 us, sample spread 0.13%, graph vs eager rel rms 0.0e+00
+BACKEND (MainProcess pid=150223) INFO 11-22 04:11:19 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/scratch/$USER/hf_cache/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b', speculative_config=None, tokenizer='/scratch/$USER/hf_cache/hub/models--meta
+BACKEND (MainProcess pid=150223) INFO 11-22 04:11:21 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=env:// backend=nccl
+BACKEND (MainProcess pid=150223) INFO 11-22 04:11:23 [cuda.py:448] Using AttentionBackendEnum.FLASHINFER backend.
+BACKEND (MainProcess pid=150223) INFO 11-22 04:11:27 [flashinfer.py:1106] FlashInfer resolved query dtypes: prefill=torch.float8_e4m3fn, decode=torch.bfloat16, decode_backend=xqa, kv_cache_dtype=torch.float8_e4m3fn, arch=sm90
+=== fp8_fi_xqa exit 0
+=== plugin_recipe: vllm bench forward --model meta-llama/Llama-3.1-8B --max-model-len 66048 --gpu-memory-utilization 0.90 --kv-len-jitter 0 --output-json results/vllm_forward_fa4/v033/Llama-3.1-8B_plugin_recipe.json --kv-cache-dtype ultraquant_4bit --block-size 64 --case b1_16k=1*1@16384 --case b1_32k=1*1@32768 --case b8_16k=8*1@16384 --case b8_32k=8*1@32768 --case b32_16k=32*1@16384 --case b32_32k=32*1@32768 --case b64_16k=64*1@16384 --case b16_64k=16*1@65536 --case b128_8k=128*1@8192
+[forward] b1_16k: 1 reqs, 1 tokens, median 4918.7 us, sample spread 0.04%, graph vs eager rel rms 0.0e+00
+[forward] b1_32k: 1 reqs, 1 tokens, median 5318.3 us, sample spread 0.08%, graph vs eager rel rms 0.0e+00
+[forward] b8_16k: 8 reqs, 8 tokens, median 6710.9 us, sample spread 0.04%, graph vs eager rel rms 0.0e+00
+[forward] b8_32k: 8 reqs, 8 tokens, median 8069.3 us, sample spread 0.41%, graph vs eager rel rms 0.0e+00
+[forward] b32_16k: 32 reqs, 32 tokens, median 10949.1 us, sample spread 0.04%, graph vs eager rel rms 0.0e+00
+[forward] b32_32k: 32 reqs, 32 tokens, median 16438.4 us, sample spread 0.06%, graph vs eager rel rms 0.0e+00
+[forward] b64_16k: 64 reqs, 64 tokens, median 16739.9 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b16_64k: 16 reqs, 16 tokens, median 16356.0 us, sample spread 0.03%, graph vs eager rel rms 0.0e+00
+[forward] b128_8k: 128 reqs, 128 tokens, median 17490.9 us, sample spread 0.04%, graph vs eager rel rms 0.0e+00
+BACKEND (MainProcess pid=156644) WARNING 11-22 04:12:13 [arg_utils.py:2759] UltraQuant is not yet compatible with FlashAttention >= 3. Overriding flash_attn_version to 2. To silence this warning, pass --attention-config.flash_attn_version=2
+BACKEND (MainProcess pid=156644) INFO 11-22 04:12:15 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/scratch/$USER/hf_cache/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b', speculative_config=None, tokenizer='/scratch/$USER/hf_cache/hub/models--meta
+BACKEND (MainProcess pid=156644) INFO 11-22 04:12:17 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=env:// backend=nccl
+BACKEND (MainProcess pid=156644) INFO 11-22 04:12:19 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+BACKEND (MainProcess pid=156644) INFO 11-22 04:12:19 [flash_attn.py:1122] Using FlashAttention version 3
+BACKEND (MainProcess pid=156644) INFO 11-22 04:12:19 [cuda.py:508] Using ULTRAQUANT attention backend out of potential backends: ['ULTRAQUANT'].
+=== plugin_recipe exit 0
+=== plugin_recipe_k8: vllm bench forward --model meta-llama/Llama-3.1-8B --max-model-len 66048 --gpu-memory-utilization 0.90 --kv-len-jitter 0 --output-json results/vllm_forward_fa4/v033/Llama-3.1-8B_plugin_recipe_k8.json --kv-cache-dtype ultraquant_4bit --block-size 64 --case b1_16k=1*1@16384 --case b1_32k=1*1@32768 --case b8_16k=8*1@16384 --case b8_32k=8*1@32768 --case b32_16k=32*1@16384 --case b32_32k=32*1@32768 --case b64_16k=64*1@16384 --case b16_64k=16*1@65536 --case b128_8k=128*1@8192
+[forward] b1_16k: 1 reqs, 1 tokens, median 4904.6 us, sample spread 0.03%, graph vs eager rel rms 0.0e+00
+[forward] b1_32k: 1 reqs, 1 tokens, median 5284.1 us, sample spread 0.07%, graph vs eager rel rms 0.0e+00
+[forward] b8_16k: 8 reqs, 8 tokens, median 6580.9 us, sample spread 0.05%, graph vs eager rel rms 0.0e+00
+[forward] b8_32k: 8 reqs, 8 tokens, median 7824.0 us, sample spread 0.03%, graph vs eager rel rms 0.0e+00
+[forward] b32_16k: 32 reqs, 32 tokens, median 10421.2 us, sample spread 0.13%, graph vs eager rel rms 0.0e+00
+[forward] b32_32k: 32 reqs, 32 tokens, median 15353.3 us, sample spread 0.07%, graph vs eager rel rms 0.0e+00
+[forward] b64_16k: 64 reqs, 64 tokens, median 15728.5 us, sample spread 0.14%, graph vs eager rel rms 0.0e+00
+[forward] b16_64k: 16 reqs, 16 tokens, median 15262.8 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b128_8k: 128 reqs, 128 tokens, median 16564.2 us, sample spread 0.03%, graph vs eager rel rms 0.0e+00
+BACKEND (MainProcess pid=164234) WARNING 11-22 04:13:20 [arg_utils.py:2759] UltraQuant is not yet compatible with FlashAttention >= 3. Overriding flash_attn_version to 2. To silence this warning, pass --attention-config.flash_attn_version=2
+BACKEND (MainProcess pid=164234) INFO 11-22 04:13:22 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/scratch/$USER/hf_cache/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b', speculative_config=None, tokenizer='/scratch/$USER/hf_cache/hub/models--meta
+BACKEND (MainProcess pid=164234) INFO 11-22 04:13:25 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=env:// backend=nccl
+BACKEND (MainProcess pid=164234) INFO 11-22 04:13:28 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+BACKEND (MainProcess pid=164234) INFO 11-22 04:13:28 [flash_attn.py:1122] Using FlashAttention version 3
+BACKEND (MainProcess pid=164234) INFO 11-22 04:13:28 [cuda.py:508] Using ULTRAQUANT attention backend out of potential backends: ['ULTRAQUANT'].
+BACKEND [1/2] /shared/EL9/explorer//cuda/13.2.0/bin/nvcc -MD -MF decode_fp4_k8.cuda.o.d -DTORCH_EXTENSION_NAME=kv4_decode_fp4_k8 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/$USER/kv4-fa4/kv4/cuda -isystem /scratch/$USER/envs/vllm/lib/python3.11/site-packages/torch/include -isystem /scratch/$USER/envs/vllm/lib/pyt
+BACKEND /home/$USER/kv4-fa4/kv4/cuda/decode_fp4_k8.cu(383): warning #177-D: variable "Os" was declared but never referenced
+BACKEND [2/2] c++ decode_fp4_k8.cuda.o -shared -L/scratch/$USER/envs/vllm/lib/python3.11/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/shared/EL9/explorer//cuda/13.2.0/lib64 -lcudart -o kv4_decode_fp4_k8.so
+=== plugin_recipe_k8 exit 0
+
+RESULT median us per decode step
+case                 fp8     fp8_fi_xqa  plugin_recipe plugin_recipe_k8
+b1_16k            5124.7         4980.0         4918.7         4904.6
+b1_32k            5664.8         5582.9         5318.3         5284.1
+b8_16k            7769.4         7526.8         6710.9         6580.9
+b8_32k           10609.9        10259.3         8069.3         7824.0
+b32_16k          16390.5        12657.3        10949.1        10421.2
+b32_32k          27579.3        20402.0        16438.4        15353.3
+b64_16k          27748.6        24756.2        16739.9        15728.5
+b16_64k          27449.6        26847.9        16356.0        15262.8
+b128_8k          28559.1        21821.4        17490.9        16564.2
+### vllm_fa4 env, nvcc Build cuda_13.2.r13.2/compiler.37434383_0
+versions: {'vllm': '0.34.0rc1.dev955+g0d8b46bf3', 'torch': '2.14.0', 'flashinfer-python': '0.7.4', 'nvidia-cutlass-dsl': '4.8.0', 'quack-kernels': '0.6.5'}
+=== fp8: vllm bench forward --model meta-llama/Llama-3.1-8B --max-model-len 66048 --gpu-memory-utilization 0.90 --kv-len-jitter 0 --output-json results/vllm_forward_fa4/pr63139/Llama-3.1-8B_fp8.json --kv-cache-dtype fp8 --case b1_16k=1*1@16384 --case b1_32k=1*1@32768 --case b8_16k=8*1@16384 --case b8_32k=8*1@32768 --case b32_16k=32*1@16384 --case b32_32k=32*1@32768 --case b64_16k=64*1@16384 --case b16_64k=16*1@65536 --case b128_8k=128*1@8192
+[forward] b1_16k: 1 reqs, 1 tokens, median 6017.1 us, sample spread 0.04%, graph vs eager rel rms 0.0e+00
+[forward] b1_32k: 1 reqs, 1 tokens, median 6280.5 us, sample spread 0.03%, graph vs eager rel rms 0.0e+00
+[forward] b8_16k: 8 reqs, 8 tokens, median 7888.4 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b8_32k: 8 reqs, 8 tokens, median 9795.6 us, sample spread 0.08%, graph vs eager rel rms 0.0e+00
+[forward] b32_16k: 32 reqs, 32 tokens, median 13744.1 us, sample spread 0.03%, graph vs eager rel rms 0.0e+00
+[forward] b32_32k: 32 reqs, 32 tokens, median 21437.3 us, sample spread 0.05%, graph vs eager rel rms 0.0e+00
+[forward] b64_16k: 64 reqs, 64 tokens, median 21619.6 us, sample spread 0.07%, graph vs eager rel rms 0.0e+00
+[forward] b16_64k: 16 reqs, 16 tokens, median 21380.9 us, sample spread 0.03%, graph vs eager rel rms 0.0e+00
+[forward] b128_8k: 128 reqs, 128 tokens, median 22134.7 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+BACKEND (MainProcess pid=251155) INFO 11-22 04:15:44 [core.py:153] Initializing a V1 LLM engine (v0.34.0rc1.dev955+g0d8b46bf3) with config: model='/scratch/$USER/hf_cache/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b', speculative_config=None, tokenizer='/scratch/$USER/hf_c
+BACKEND (MainProcess pid=251155) INFO 11-22 04:15:49 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=env:// backend=nccl
+BACKEND (MainProcess pid=251155) INFO 11-22 04:15:51 [fa_utils.py:170] FA4 runs FP8 KV cache natively on SM90: upgrading FlashAttention 3 -> 4
+BACKEND (MainProcess pid=251155) INFO 11-22 04:15:53 [flash_attn.py:1090] Using FlashAttention version 4
+BACKEND (MainProcess pid=251155) INFO 11-22 04:15:54 [utils.py:418]   attention |    32 | FLASH_ATTN [kv_cache=fp8] | model.layers.[0-31].self_attn.attn
+=== fp8 exit 0
+=== fp8_fi_xqa: vllm bench forward --model meta-llama/Llama-3.1-8B --max-model-len 66048 --gpu-memory-utilization 0.90 --kv-len-jitter 0 --output-json results/vllm_forward_fa4/pr63139/Llama-3.1-8B_fp8_fi_xqa.json --kv-cache-dtype fp8 --attention-backend FLASHINFER --case b1_16k=1*1@16384 --case b1_32k=1*1@32768 --case b8_16k=8*1@16384 --case b8_32k=8*1@32768 --case b32_16k=32*1@16384 --case b32_32k=32*1@32768 --case b64_16k=64*1@16384 --case b16_64k=16*1@65536 --case b128_8k=128*1@8192
+[forward] b1_16k: 1 reqs, 1 tokens, median 6073.2 us, sample spread 0.03%, graph vs eager rel rms 0.0e+00
+[forward] b1_32k: 1 reqs, 1 tokens, median 6474.4 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b8_16k: 8 reqs, 8 tokens, median 8529.2 us, sample spread 0.06%, graph vs eager rel rms 0.0e+00
+[forward] b8_32k: 8 reqs, 8 tokens, median 11212.0 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b32_16k: 32 reqs, 32 tokens, median 13785.5 us, sample spread 0.03%, graph vs eager rel rms 0.0e+00
+[forward] b32_32k: 32 reqs, 32 tokens, median 21444.9 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b64_16k: 64 reqs, 64 tokens, median 25513.3 us, sample spread 0.14%, graph vs eager rel rms 0.0e+00
+[forward] b16_64k: 16 reqs, 16 tokens, median 27503.6 us, sample spread 0.02%, graph vs eager rel rms 0.0e+00
+[forward] b128_8k: 128 reqs, 128 tokens, median 23224.3 us, sample spread 0.08%, graph vs eager rel rms 0.0e+00
+BACKEND (MainProcess pid=259300) INFO 11-22 04:17:00 [core.py:153] Initializing a V1 LLM engine (v0.34.0rc1.dev955+g0d8b46bf3) with config: model='/scratch/$USER/hf_cache/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b', speculative_config=None, tokenizer='/scratch/$USER/hf_c
+BACKEND (MainProcess pid=259300) INFO 11-22 04:17:03 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=env:// backend=nccl
+BACKEND (MainProcess pid=259300) INFO 11-22 04:17:10 [flashinfer.py:1216] FlashInfer resolved query dtypes: prefill=torch.float8_e4m3fn, decode=torch.bfloat16, decode_backend=xqa, kv_cache_dtype=torch.float8_e4m3fn, arch=sm90
+BACKEND 2026-11-22 04:18:22,741 - INFO - core.py:635 - flashinfer.jit: Building JIT module xqa_input_bf16_kv_cache_e4m3_output_bf16_page_size_64_head_dim_128_head_group_ratio_4_use_sliding_window_False_use_spec_dec_False_spec_q_seq_len_1; this can take several minutes on first use.
+=== fp8_fi_xqa exit 0
+
+RESULT median us per decode step
+case                 fp8     fp8_fi_xqa
+b1_16k            6017.1         6073.2
+b1_32k            6280.5         6474.4
+b8_16k            7888.4         8529.2
+b8_32k            9795.6        11212.0
+b32_16k          13744.1        13785.5
+b32_32k          21437.3        21444.9
+b64_16k          21619.6        25513.3
+b16_64k          21380.9        27503.6
+b128_8k          22134.7        23224.3

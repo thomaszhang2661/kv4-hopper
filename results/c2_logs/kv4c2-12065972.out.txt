@@ -1,0 +1,68 @@
+C2 format gauss: quantize_v_c2 vs formats nvfp4_t32: 0 of 163840 scales differ (max 0 step: ties), codes equal elsewhere -> ok
+C2 format ramp: quantize_v_c2 vs formats nvfp4_t32: 987 of 163840 scales differ (max 1 step: ties), codes equal elsewhere -> ok
+C2 store V=gauss rot=False mean=False prefill : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0148e-01; dequant K 1.6e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=False mean=False decode  : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0640e-01; dequant K 1.6e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=False mean=False chunked : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0528e-01; dequant K 1.6e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=True mean=False prefill : differing live bytes K codes/K sc/V codes/V sc [1, 0, 0, 0] (K frac 4.7e-07); V rel rms err 1.0148e-01; dequant K 3.7e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=True mean=True prefill : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0148e-01; dequant K 3.2e-03 V 2.8e-03 -> ok
+C2 store V=gauss: V rel rms err decode / prefill 1.048, chunked / prefill 1.037 (running-max re-encoding cost)
+C2 store V=ramp rot=False mean=False prefill : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0101e-01; dequant K 1.6e-03 V 2.9e-03 -> ok
+C2 store V=ramp rot=False mean=False decode  : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.1193e-01; dequant K 1.6e-03 V 2.9e-03 -> ok
+C2 store V=ramp rot=False mean=False chunked : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0488e-01; dequant K 1.6e-03 V 2.9e-03 -> ok
+C2 store V=ramp: V rel rms err decode / prefill 1.108, chunked / prefill 1.038 (running-max re-encoding cost)
+C2 store emulation, one call == quantize_v_c2: ok
+C2 FP8-accumulation model fit (G=4, benign K, V+2, splits 1), max rel err kernel vs emulation per kept fraction bits F: F=None 3.14e-03, F=16 3.14e-03, F=14 3.14e-03, F=13 3.14e-03, F=12 3.27e-03, F=11 3.62e-03, F=10 4.74e-03, F=9 8.38e-03 -> F* = None
+C2 paged decode G=4 vmean=0.0 kstrong=True splits=1: vs emulation max rel err 2.49e-03 (bar 1.2e-2), 8.51 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 8.49e-03; NaN False -> ok
+C2 paged decode G=4 vmean=0.0 kstrong=True splits=4: vs emulation max rel err 2.49e-03 (bar 1.2e-2), 8.29 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 8.49e-03; NaN False -> ok
+C2 paged decode G=4 vmean=2.0 kstrong=True splits=1: vs emulation max rel err 3.40e-03 (bar 1.2e-2), 1.53 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 9.91e-03; NaN False -> ok
+C2 paged decode G=4 vmean=2.0 kstrong=True splits=4: vs emulation max rel err 4.67e-03 (bar 1.2e-2), 1.29 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 9.01e-03; NaN False -> ok
+C2 paged decode G=4 vmean=2.0 kstrong=False splits=1: vs emulation max rel err 3.14e-03 (bar 1.2e-2), 0.81 bf16 ulp (bar 1); vs unrounded-P ref 1.35e-02; NaN False -> ok
+C2 paged decode G=4 vmean=2.0 kstrong=False splits=4: vs emulation max rel err 3.14e-03 (bar 1.2e-2), 0.81 bf16 ulp (bar 1); vs unrounded-P ref 1.35e-02; NaN False -> ok
+C2 paged decode + BF16 sinks G=4 splits=1 timing=False: max rel err 3.21e-03, 0.72 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=4 splits=4 timing=False: max rel err 3.21e-03, 0.72 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=4 splits=1 timing=True: max rel err 3.21e-03, 0.72 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=4 splits=4 timing=True: max rel err 3.21e-03, 0.72 bf16 ulp, NaN False -> ok
+C2 paged decode G=8 vmean=0.0 kstrong=True splits=1: vs emulation max rel err 2.00e-03 (bar 1.2e-2), 1.15 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 1.19e-02; NaN False -> ok
+C2 paged decode G=8 vmean=0.0 kstrong=True splits=4: vs emulation max rel err 2.01e-03 (bar 1.2e-2), 1.16 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 1.19e-02; NaN False -> ok
+C2 paged decode G=8 vmean=2.0 kstrong=True splits=1: vs emulation max rel err 2.46e-03 (bar 1.2e-2), 0.94 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 1.36e-02; NaN False -> ok
+C2 paged decode G=8 vmean=2.0 kstrong=True splits=4: vs emulation max rel err 2.47e-03 (bar 1.2e-2), 0.94 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 1.36e-02; NaN False -> ok
+C2 paged decode G=8 vmean=2.0 kstrong=False splits=1: vs emulation max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1); vs unrounded-P ref 1.40e-02; NaN False -> ok
+C2 paged decode G=8 vmean=2.0 kstrong=False splits=4: vs emulation max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1); vs unrounded-P ref 1.40e-02; NaN False -> ok
+C2 paged decode + BF16 sinks G=8 splits=1 timing=False: max rel err 3.32e-03, 0.92 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=8 splits=4 timing=False: max rel err 3.32e-03, 0.92 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=8 splits=1 timing=True: max rel err 3.32e-03, 0.92 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=8 splits=4 timing=True: max rel err 3.32e-03, 0.92 bf16 ulp, NaN False -> ok
+C2 store -> paged decode: max rel err 3.25e-03, 0.53 bf16 ulp -> ok
+decode checks ok
+all checks ok
+RESULT G=4 B=1 S=16384 nvfp4 0.0219 (sp 16) k8 0.0214 (sp 16) c2 0.0204 (sp 16) xqa 0.0274 (p64)  k8/c2 1.052 nvfp4/c2 1.077 xqa/c2 1.344
+RESULT G=4 B=1 S=65536 nvfp4 0.0416 (sp 32) k8 0.0408 (sp 32) c2 0.0387 (sp 16) xqa 0.0707 (p32)  k8/c2 1.054 nvfp4/c2 1.075 xqa/c2 1.826
+RESULT G=4 B=1 S=131072 nvfp4 0.0629 (sp 32) k8 0.0606 (sp 32) c2 0.0588 (sp 16) xqa 0.1252 (p64)  k8/c2 1.032 nvfp4/c2 1.070 xqa/c2 2.131
+RESULT G=4 B=4 S=32768 nvfp4 0.0611 (sp 8) k8 0.0585 (sp 8) c2 0.0572 (sp 8) xqa 0.1232 (p128)  k8/c2 1.023 nvfp4/c2 1.069 xqa/c2 2.156
+RESULT G=4 B=8 S=65536 nvfp4 0.1877 (sp 4) k8 0.1711 (sp 4) c2 0.1585 (sp 4) xqa 0.3459 (p64)  k8/c2 1.080 nvfp4/c2 1.185 xqa/c2 2.182
+RESULT G=4 B=16 S=32768 nvfp4 0.1884 (sp 2) k8 0.1726 (sp 2) c2 0.1593 (sp 2) xqa 0.3420 (p128)  k8/c2 1.084 nvfp4/c2 1.183 xqa/c2 2.147
+RESULT G=4 B=16 S=131072 nvfp4 0.6844 (sp 2) k8 0.6092 (sp 2) c2 0.5662 (sp 2) xqa 1.3157 (p128)  k8/c2 1.076 nvfp4/c2 1.209 xqa/c2 2.324
+RESULT G=4 B=32 S=4096 nvfp4 0.0609 (sp 1) k8 0.0590 (sp 1) c2 0.0573 (sp 1) xqa 0.0776 (p64)  k8/c2 1.030 nvfp4/c2 1.063 xqa/c2 1.354
+RESULT G=4 B=32 S=16384 nvfp4 0.1881 (sp 1) k8 0.1712 (sp 1) c2 0.1585 (sp 1) xqa 0.2551 (p128)  k8/c2 1.080 nvfp4/c2 1.187 xqa/c2 1.610
+RESULT G=4 B=64 S=16384 nvfp4 0.3556 (sp 2) k8 0.3197 (sp 1) c2 0.2972 (sp 1) xqa 0.6088 (p64)  k8/c2 1.076 nvfp4/c2 1.196 xqa/c2 2.048
+RESULT G=4 B=128 S=16384 nvfp4 0.6826 (sp 1) k8 0.6121 (sp 1) c2 0.5707 (sp 1) xqa 0.9959 (p128)  k8/c2 1.073 nvfp4/c2 1.196 xqa/c2 1.745
+RESULT G=8 B=1 S=16384 nvfp4 0.0225 (sp 16) k8 0.0209 (sp 16) c2 0.0202 (sp 16) xqa nan (p0)  k8/c2 1.038 nvfp4/c2 1.116 xqa/c2 nan
+RESULT G=8 B=1 S=65536 nvfp4 0.0423 (sp 32) k8 0.0404 (sp 32) c2 0.0386 (sp 16) xqa nan (p0)  k8/c2 1.046 nvfp4/c2 1.097 xqa/c2 nan
+RESULT G=8 B=1 S=131072 nvfp4 0.0645 (sp 32) k8 0.0602 (sp 32) c2 0.0587 (sp 16) xqa nan (p0)  k8/c2 1.026 nvfp4/c2 1.099 xqa/c2 nan
+RESULT G=8 B=4 S=32768 nvfp4 0.0621 (sp 8) k8 0.0582 (sp 8) c2 0.0574 (sp 8) xqa nan (p0)  k8/c2 1.014 nvfp4/c2 1.082 xqa/c2 nan
+RESULT G=8 B=8 S=65536 nvfp4 0.1948 (sp 4) k8 0.1720 (sp 4) c2 0.1590 (sp 4) xqa nan (p0)  k8/c2 1.082 nvfp4/c2 1.225 xqa/c2 nan
+RESULT G=8 B=16 S=32768 nvfp4 0.1949 (sp 2) k8 0.1727 (sp 2) c2 0.1596 (sp 2) xqa nan (p0)  k8/c2 1.082 nvfp4/c2 1.221 xqa/c2 nan
+RESULT G=8 B=32 S=4096 nvfp4 0.0630 (sp 1) k8 0.0590 (sp 1) c2 0.0580 (sp 1) xqa nan (p0)  k8/c2 1.018 nvfp4/c2 1.087 xqa/c2 nan
+RESULT G=8 B=32 S=16384 nvfp4 0.1981 (sp 1) k8 0.1723 (sp 1) c2 0.1596 (sp 1) xqa nan (p0)  k8/c2 1.079 nvfp4/c2 1.241 xqa/c2 nan
+wrote /home/$USER/kv4-c2/results/c2_speed_H200_v1.csv
+nvbit paged_nvfp4g4 rc=0 4467 kernels logged
+nvbit paged_k8g4 rc=0 3537 kernels logged
+nvbit paged_c2g4 rc=0 4145 kernels logged
+nvbit paged_k8g8 rc=0 3537 kernels logged
+nvbit paged_c2g8 rc=0 4145 kernels logged
+impl            kernels inst/value  inst/B static budget    BW issue util issue cap  top opcodes per value
+                    4.03 inst/B     256 blocks  void (anonymous namespace)::decode_k8_kernel<true, 4, true>(unsigned char const*, unsigned char const*, unsign
+                    4.30 inst/B     256 blocks  void (anonymous namespace)::decode_k8_kernel<true, 8, true>(unsigned char const*, unsigned char const*, unsign
+                    5.26 inst/B     256 blocks  void (anonymous namespace)::decode_k8_kernel<true, 4, false>(unsigned char const*, unsigned char const*, unsig
+                    5.54 inst/B     256 blocks  void (anonymous namespace)::decode_k8_kernel<true, 8, false>(unsigned char const*, unsigned char const*, unsig
+                    6.35 inst/B     256 blocks  void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, true, 4>(unsigned char const*, unsigned ch

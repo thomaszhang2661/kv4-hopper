@@ -1,0 +1,94 @@
+host d4077 job 12076355 KV4_COMMIT=f361e4e PARTS=check
+NVIDIA H200 NVL, 595.58.03
+NVIDIA H200 NVL commit f361e4e
+ninja: no work to do.
+WARN A bf16 G4 owner s48: 6.00 ulps (0.01% differ)
+WARN A bf16 G4 timing s46: 3.00 ulps (0.02% differ)
+WARN A bf16 G4 timing s56: 28.00 ulps (0.02% differ)
+WARN A bf16 G4 outside s8: 8.00 ulps (0.01% differ)
+WARN A bf16 G4 outside s14: 2.00 ulps (0.02% differ)
+WARN A bf16 G4 masked0 s23: 3.00 ulps (0.01% differ)
+WARN A bf16 G4 masked0 s28: 2.00 ulps (0.02% differ)
+WARN A bf16 G4 masked0 s29: 3.00 ulps (0.03% differ)
+WARN A bf16 G4 masked0 s38: 5.00 ulps (0.02% differ)
+WARN A bf16 G4 masked0 s39: 18.00 ulps (0.02% differ)
+WARN A bf16 G4 masked0 s45: 5.00 ulps (0.03% differ)
+WARN A bf16 G8 owner s13: 3.00 ulps (0.00% differ)
+WARN A bf16 G8 owner s21: 4.00 ulps (0.01% differ)
+WARN A bf16 G8 owner s23: 4.00 ulps (0.01% differ)
+WARN A bf16 G8 owner s42: 10.00 ulps (0.01% differ)
+WARN A bf16 G8 owner s56: 10.00 ulps (0.03% differ)
+WARN A bf16 G8 owner s60: 5.00 ulps (0.02% differ)
+WARN A bf16 G8 owner s64: 2.00 ulps (0.00% differ)
+WARN A bf16 G8 timing s27: 3.00 ulps (0.02% differ)
+WARN A bf16 G8 timing s28: 3.00 ulps (0.01% differ)
+WARN A bf16 G8 timing s50: 2.00 ulps (0.01% differ)
+WARN A bf16 G8 timing s62: 2.00 ulps (0.00% differ)
+WARN A bf16 G8 outside s16: 3.00 ulps (0.01% differ)
+WARN A bf16 G8 outside s20: 9.00 ulps (0.01% differ)
+WARN A bf16 G8 outside s24: 233.50 ulps (0.01% differ)
+WARN A bf16 G8 outside s35: 2.00 ulps (0.00% differ)
+WARN A bf16 G8 outside s36: 6.00 ulps (0.01% differ)
+WARN A bf16 G8 masked0 s34: 3.00 ulps (0.02% differ)
+WARN A bf16 G8 masked0 s44: 2.00 ulps (0.01% differ)
+WARN A bf16 G7 owner s19: 6.00 ulps (0.01% differ)
+WARN A bf16 G7 owner s35: 2.00 ulps (0.02% differ)
+WARN A bf16 G7 owner s55: 2.00 ulps (0.02% differ)
+WARN A bf16 G7 timing s3: 2.00 ulps (0.01% differ)
+WARN A bf16 G7 timing s8: 2.00 ulps (0.01% differ)
+WARN A bf16 G7 timing s22: 2.00 ulps (0.01% differ)
+WARN A bf16 G7 timing s27: 1.50 ulps (0.01% differ)
+WARN A bf16 G7 timing s32: 3.00 ulps (0.01% differ)
+WARN A bf16 G7 timing s42: 3.00 ulps (0.02% differ)
+WARN A bf16 G7 timing s54: 2.00 ulps (0.01% differ)
+WARN A bf16 G7 timing s58: 2.00 ulps (0.01% differ)
+WARN A bf16 G7 timing s60: 2.00 ulps (0.00% differ)
+WARN A bf16 G7 outside s20: 3.00 ulps (0.01% differ)
+WARN A bf16 G7 outside s28: 2.00 ulps (0.00% differ)
+WARN A bf16 G7 outside s53: 2.00 ulps (0.01% differ)
+WARN A bf16 G7 outside s60: 7.00 ulps (0.02% differ)
+WARN A bf16 G7 masked0 s42: 2.00 ulps (0.01% differ)
+WARN A bf16 G7 masked0 s45: 3.00 ulps (0.01% differ)
+WARN A bf16 G7 masked0 s49: 3.00 ulps (0.03% differ)
+WARN A bf16 G7 masked0 s51: 3.00 ulps (0.01% differ)
+PASS A random partials G4 max_warps 2: worst normwise rel over splits 1..64 x 4 modes 5.39e-07 (tol 1e-05)
+PASS A random partials G4 max_warps 8: worst normwise rel over splits 1..64 x 4 modes 6.50e-07 (tol 1e-05)
+PASS A random partials G4 max_warps 16: worst normwise rel over splits 1..64 x 4 modes 5.83e-07 (tol 1e-05)
+PASS A random partials G7 max_warps 2: worst normwise rel over splits 1..64 x 4 modes 5.43e-07 (tol 1e-05)
+PASS A random partials G7 max_warps 8: worst normwise rel over splits 1..64 x 4 modes 5.62e-07 (tol 1e-05)
+PASS A random partials G7 max_warps 16: worst normwise rel over splits 1..64 x 4 modes 6.60e-07 (tol 1e-05)
+PASS A random partials G8 max_warps 2: worst normwise rel over splits 1..64 x 4 modes 4.84e-07 (tol 1e-05)
+PASS A random partials G8 max_warps 8: worst normwise rel over splits 1..64 x 4 modes 6.07e-07 (tol 1e-05)
+PASS A random partials G8 max_warps 16: worst normwise rel over splits 1..64 x 4 modes 7.75e-07 (tol 1e-05)
+WARN A bf16 outputs: max 233.50 bf16 ulp between v2 and old
+ninja: no work to do.
+  real partials splits 16 max_warps 8: rel 3.08e-07
+  real partials splits 16 max_warps 16: rel 2.20e-07
+  real partials splits 33 max_warps 8: rel 3.96e-07
+  real partials splits 33 max_warps 16: rel 5.28e-07
+  real partials splits 64 max_warps 8: rel 4.40e-07
+  real partials splits 64 max_warps 16: rel 4.40e-07
+PASS B real C2 decode partials (ragged 64K / 20K / 300, sinks, splits 16 / 33 / 64): worst normwise rel 5.28e-07
+PASS C e2e G=4 timing=False splits=16 merge=old: max rel err 3.21e-03 (bar 1.2e-2), 0.72 bf16 ulp (bar 1), NaN False
+PASS C e2e G=4 timing=False splits=16 merge=v2: max rel err 3.21e-03 (bar 1.2e-2), 0.72 bf16 ulp (bar 1), NaN False
+PASS C e2e G=4 timing=False splits=33 merge=old: max rel err 3.21e-03 (bar 1.2e-2), 0.72 bf16 ulp (bar 1), NaN False
+PASS C e2e G=4 timing=False splits=33 merge=v2: max rel err 3.21e-03 (bar 1.2e-2), 0.72 bf16 ulp (bar 1), NaN False
+PASS C e2e G=4 timing=True splits=16 merge=old: max rel err 3.21e-03 (bar 1.2e-2), 0.72 bf16 ulp (bar 1), NaN False
+PASS C e2e G=4 timing=True splits=16 merge=v2: max rel err 3.21e-03 (bar 1.2e-2), 0.72 bf16 ulp (bar 1), NaN False
+PASS C e2e G=4 timing=True splits=33 merge=old: max rel err 3.21e-03 (bar 1.2e-2), 0.72 bf16 ulp (bar 1), NaN False
+PASS C e2e G=4 timing=True splits=33 merge=v2: max rel err 3.21e-03 (bar 1.2e-2), 0.72 bf16 ulp (bar 1), NaN False
+PASS C e2e G=8 timing=False splits=16 merge=old: max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1), NaN False
+PASS C e2e G=8 timing=False splits=16 merge=v2: max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1), NaN False
+PASS C e2e G=8 timing=False splits=33 merge=old: max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1), NaN False
+PASS C e2e G=8 timing=False splits=33 merge=v2: max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1), NaN False
+PASS C e2e G=8 timing=True splits=16 merge=old: max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1), NaN False
+PASS C e2e G=8 timing=True splits=16 merge=v2: max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1), NaN False
+PASS C e2e G=8 timing=True splits=33 merge=old: max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1), NaN False
+PASS C e2e G=8 timing=True splits=33 merge=v2: max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1), NaN False
+CHECK all PASS
+ninja: no work to do.
+TIME B=1 S=16384: c2 s16 decode 16.2 us; c2 s16 +old merge 25.0 us; c2 s16 +v2 merge 21.8 us; c2 s33 decode 16.5 us; c2 s33 +old merge 30.8 us; c2 s33 +v2 merge 22.3 us; k8 s33 +v2 merge 23.5 us
+TIME B=1 S=32768: c2 s16 decode 23.7 us; c2 s16 +old merge 32.1 us; c2 s16 +v2 merge 28.7 us; c2 s33 decode 22.5 us; c2 s33 +old merge 36.9 us; c2 s33 +v2 merge 28.6 us; k8 s33 +v2 merge 29.3 us
+TIME B=1 S=65536: c2 s16 decode 37.3 us; c2 s16 +old merge 46.8 us; c2 s16 +v2 merge 41.9 us; c2 s33 decode 34.5 us; c2 s33 +old merge 49.1 us; c2 s33 +v2 merge 40.7 us; k8 s33 +v2 merge 41.4 us
+TIME B=2 S=32768: c2 s16 decode 35.9 us; c2 s16 +old merge 44.3 us; c2 s16 +v2 merge 40.6 us; k8 s16 +v2 merge 41.2 us
+done

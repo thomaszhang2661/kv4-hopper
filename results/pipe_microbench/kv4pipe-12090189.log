@@ -1,0 +1,37 @@
+NVIDIA H200, 570.86.15, 1980 MHz
+KV4_COMMIT=10a9241 host d4054 job 12090189
+SASS tput_lop3:     134 LOP3.LUT      10 NOP       4 VIADD       2 LDC.64 
+SASS tput_prmt:     128 PRMT      10 NOP       6 LOP3.LUT       4 VIADD 
+SASS tput_iadd:      34 IMAD      32 LEA      10 NOP       6 LOP3.LUT 
+SASS tput_shf:     128 SHF.L.W.U32.HI      10 NOP       6 LOP3.LUT       4 VIADD 
+SASS tput_imad:     130 IMAD      10 NOP       6 LOP3.LUT       4 IADD3 
+SASS tput_ffma:     256 FFMA      10 NOP       6 LOP3.LUT       4 IADD3 
+SASS tput_hmul2:      33 HFMA2.MMA      32 HMUL2      10 NOP       6 LOP3.LUT 
+SASS tput_f2fp:      64 F2FP.F16.E4M3.UNPACK_B      12 NOP       7 PRMT       6 LOP3.LUT 
+SASS tput_ex2:      64 MUFU.EX2      11 NOP       6 LOP3.LUT       4 FSETP.GEU.AND 
+device NVIDIA H200, 132 SMs, max SM clock 1.980 GHz
+RESULT,tput,LOP3,125.47,63.4
+RESULT,lat,LOP3,4.07
+RESULT,tput,PRMT,125.47,63.4
+RESULT,lat,PRMT,4.07
+RESULT,tput,IADD3,482.02,243.4
+RESULT,lat,IADD3,2.52
+RESULT,tput,SHF,125.47,63.4
+RESULT,lat,SHF,4.07
+RESULT,tput,IMAD,126.54,63.9
+RESULT,lat,IMAD,4.07
+RESULT,tput,FFMA,249.80,126.2
+RESULT,lat,FFMA,4.04
+RESULT,tput,HMUL2,219.82,111.0
+RESULT,lat,HMUL2,8.02
+RESULT,tput,F2FP_E4M3,112.53,56.8
+RESULT,lat,F2FP_E4M3,4.17
+RESULT,tput,MUFU_EX2,31.61,16.0
+RESULT,lat,MUFU_EX2,17.44
+RESULT,bw,read_only_grid528,4470,0.931
+RESULT,bw,read_only_grid1056,4509,0.939
+RESULT,bw,read_only_grid2112,4523,0.942
+RESULT,bw,read_only_grid4224,4536,0.945
+RESULT,bw,copy_read_bytes,2148,0.447
+RESULT,bw,copy_read_plus_write,4296,0.895
+SM clock samples (MHz):       1 345 

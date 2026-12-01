@@ -1,0 +1,8 @@
+500 problems common to all runs
+config       runs acc per run                      mean    sd flips/run pair
+k8              3 0.658 0.656 0.672               0.662 0.009           60.0
+c2              3 0.674 0.692 0.668               0.678 0.012           50.0
+
+against k8 (per-problem mean correctness, paired sign-flip permutation test):
+  c2           diff +1.60 points, p = 0.244 (138 problems differ)
+               95% CI [-1.67, +4.87] points (two-level bootstrap, 20000 draws); SE 1.65, minimum detectable difference 4.63 points

@@ -1,0 +1,3 @@
+RESULT plugin recipe prefix: control 4/4, trigger 4/4; trigger outputs [' 4721.', ' 8306.', ' 5194.', ' 2687.'] -> ok
+RESULT plugin recipe chunked: control 4/4, trigger 4/4; trigger outputs [' 4721.', ' 8306.', ' 5194.', ' 2687.'] -> ok
+plugin cached-KV checks ok

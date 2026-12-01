@@ -1,0 +1,37 @@
+C2 format gauss: quantize_v_c2 vs formats nvfp4_t32: 0 of 163840 scales differ (max 0 step: ties), codes equal elsewhere -> ok
+C2 format ramp: quantize_v_c2 vs formats nvfp4_t32: 987 of 163840 scales differ (max 1 step: ties), codes equal elsewhere -> ok
+C2 store V=gauss rot=False mean=False prefill : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0148e-01; dequant K 1.6e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=False mean=False decode  : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0640e-01; dequant K 1.6e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=False mean=False chunked : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0528e-01; dequant K 1.6e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=True mean=False prefill : differing live bytes K codes/K sc/V codes/V sc [1, 0, 0, 0] (K frac 4.7e-07); V rel rms err 1.0148e-01; dequant K 3.7e-03 V 2.8e-03 -> ok
+C2 store V=gauss rot=True mean=True prefill : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0148e-01; dequant K 3.2e-03 V 2.8e-03 -> ok
+C2 store V=gauss: V rel rms err decode / prefill 1.048, chunked / prefill 1.037 (running-max re-encoding cost)
+C2 store V=ramp rot=False mean=False prefill : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0101e-01; dequant K 1.6e-03 V 2.9e-03 -> ok
+C2 store V=ramp rot=False mean=False decode  : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.1193e-01; dequant K 1.6e-03 V 2.9e-03 -> ok
+C2 store V=ramp rot=False mean=False chunked : differing live bytes K codes/K sc/V codes/V sc [0, 0, 0, 0] (K frac 0.0e+00); V rel rms err 1.0488e-01; dequant K 1.6e-03 V 2.9e-03 -> ok
+C2 store V=ramp: V rel rms err decode / prefill 1.108, chunked / prefill 1.038 (running-max re-encoding cost)
+C2 store emulation, one call == quantize_v_c2: ok
+C2 FP8-accumulation model fit (G=4, benign K, V+2, splits 1), max rel err kernel vs emulation per kept fraction bits F: F=None 3.14e-03, F=16 3.14e-03, F=14 3.14e-03, F=13 3.14e-03, F=12 3.27e-03, F=11 3.62e-03, F=10 4.74e-03, F=9 8.38e-03 -> F* = None
+C2 paged decode G=4 vmean=0.0 kstrong=True splits=1: vs emulation max rel err 2.49e-03 (bar 1.2e-2), 8.51 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 8.49e-03; NaN False -> ok
+C2 paged decode G=4 vmean=0.0 kstrong=True splits=4: vs emulation max rel err 2.49e-03 (bar 1.2e-2), 8.29 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 8.49e-03; NaN False -> ok
+C2 paged decode G=4 vmean=2.0 kstrong=True splits=1: vs emulation max rel err 3.40e-03 (bar 1.2e-2), 1.53 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 9.91e-03; NaN False -> ok
+C2 paged decode G=4 vmean=2.0 kstrong=True splits=4: vs emulation max rel err 4.67e-03 (bar 1.2e-2), 1.29 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 9.01e-03; NaN False -> ok
+C2 paged decode G=4 vmean=2.0 kstrong=False splits=1: vs emulation max rel err 3.14e-03 (bar 1.2e-2), 0.81 bf16 ulp (bar 1); vs unrounded-P ref 1.35e-02; NaN False -> ok
+C2 paged decode G=4 vmean=2.0 kstrong=False splits=4: vs emulation max rel err 3.14e-03 (bar 1.2e-2), 0.81 bf16 ulp (bar 1); vs unrounded-P ref 1.35e-02; NaN False -> ok
+C2 paged decode + BF16 sinks G=4 splits=1 timing=False: max rel err 3.21e-03, 0.72 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=4 splits=4 timing=False: max rel err 3.21e-03, 0.72 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=4 splits=1 timing=True: max rel err 3.21e-03, 0.72 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=4 splits=4 timing=True: max rel err 3.21e-03, 0.72 bf16 ulp, NaN False -> ok
+C2 paged decode G=8 vmean=0.0 kstrong=True splits=1: vs emulation max rel err 2.00e-03 (bar 1.2e-2), 1.15 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 1.19e-02; NaN False -> ok
+C2 paged decode G=8 vmean=0.0 kstrong=True splits=4: vs emulation max rel err 2.01e-03 (bar 1.2e-2), 1.16 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 1.19e-02; NaN False -> ok
+C2 paged decode G=8 vmean=2.0 kstrong=True splits=1: vs emulation max rel err 2.46e-03 (bar 1.2e-2), 0.94 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 1.36e-02; NaN False -> ok
+C2 paged decode G=8 vmean=2.0 kstrong=True splits=4: vs emulation max rel err 2.47e-03 (bar 1.2e-2), 0.94 bf16 ulp (bar 1 n/a: strong K); vs unrounded-P ref 1.36e-02; NaN False -> ok
+C2 paged decode G=8 vmean=2.0 kstrong=False splits=1: vs emulation max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1); vs unrounded-P ref 1.40e-02; NaN False -> ok
+C2 paged decode G=8 vmean=2.0 kstrong=False splits=4: vs emulation max rel err 3.32e-03 (bar 1.2e-2), 0.92 bf16 ulp (bar 1); vs unrounded-P ref 1.40e-02; NaN False -> ok
+C2 paged decode + BF16 sinks G=8 splits=1 timing=False: max rel err 3.32e-03, 0.92 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=8 splits=4 timing=False: max rel err 3.32e-03, 0.92 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=8 splits=1 timing=True: max rel err 3.32e-03, 0.92 bf16 ulp, NaN False -> ok
+C2 paged decode + BF16 sinks G=8 splits=4 timing=True: max rel err 3.32e-03, 0.92 bf16 ulp, NaN False -> ok
+C2 store -> paged decode: max rel err 3.25e-03, 0.53 bf16 ulp -> ok
+decode checks ok
+all checks ok

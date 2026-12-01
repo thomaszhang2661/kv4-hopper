@@ -1,0 +1,51 @@
+NVIDIA H200 NVL, 595.58.03
+KV4_COMMIT=9a00fde
+vllm 0.33.0 from /scratch/$USER/envs/vllm/lib/python3.11/site-packages/vllm [base]
+RESULT [base] auto prefix: control 4/4, trigger 4/4; trigger outputs [' 4721.', ' 8306.', ' 5194.', ' 2687.']
+vllm 0.33.0 from /scratch/$USER/envs/vllm/lib/python3.11/site-packages/vllm [base]
+RESULT [base] auto chunked: control 4/4, trigger 4/4; trigger outputs [' 4721.', ' 8306.', ' 5194.', ' 2687.']
+vllm 0.33.0 from /scratch/$USER/envs/vllm/lib/python3.11/site-packages/vllm [base]
+(MainProcess pid=21830) WARNING 11-15 21:24:23 [rocm.py:53] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(MainProcess pid=21830) WARNING 11-15 21:24:23 [rocm.py:58] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(MainProcess pid=21830) WARNING 11-15 21:24:23 [rocm.py:69] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+RESULT [base] turboquant_k8v4 prefix: control 4/4, trigger 0/4; trigger outputs [' the secret code. The secret code is', ' the secret code. The secret code is', ' the secret code. The secret code is', ' the secret code. The secret code is']
+vllm 0.33.0 from /scratch/$USER/envs/vllm/lib/python3.11/site-packages/vllm [base]
+(MainProcess pid=22033) WARNING 11-15 21:25:46 [rocm.py:53] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(MainProcess pid=22033) WARNING 11-15 21:25:46 [rocm.py:58] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(MainProcess pid=22033) WARNING 11-15 21:25:46 [rocm.py:69] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+RESULT [base] turboquant_k8v4 chunked: control 4/4, trigger 0/4; trigger outputs [' the secret code. The secret code is', ' the secret code. The secret code is', ' the secret code. The secret code is', ' the secret code. The secret code is']
+vllm 0.33.0 from /scratch/$USER/envs/vllm/lib/python3.11/site-packages/vllm [base]
+(MainProcess pid=22252) WARNING 11-15 21:28:03 [rocm.py:53] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(MainProcess pid=22252) WARNING 11-15 21:28:03 [rocm.py:58] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(MainProcess pid=22252) WARNING 11-15 21:28:03 [rocm.py:69] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+RESULT [base] ultraquant_4bit prefix: control 4/4, trigger 0/4; trigger outputs [' the secret code. The secret code is', ' the secret code. The secret code is', ' the secret code. The secret code is', ' the secret code. The secret code is']
+vllm 0.33.0 from /scratch/$USER/envs/vllm/lib/python3.11/site-packages/vllm [base]
+(MainProcess pid=22438) WARNING 11-15 21:29:43 [rocm.py:53] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(MainProcess pid=22438) WARNING 11-15 21:29:43 [rocm.py:58] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(MainProcess pid=22438) WARNING 11-15 21:29:43 [rocm.py:69] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+RESULT [base] ultraquant_4bit chunked: control 4/4, trigger 0/4; trigger outputs [' the secret code. The secret code is', ' the secret code. The secret code is', ' the secret code. The secret code is', ' the secret code. The secret code is']
+patching file vllm/v1/attention/backends/turboquant_attn.py
+Hunk #4 succeeded at 668 (offset 1 line).
+Hunk #5 succeeded at 756 (offset 1 line).
+patching file vllm/v1/attention/backends/ultraquant_attn.py
+vllm 0.33.0 from /tmp/pr67789_11893478/vllm [pr67789]
+(MainProcess pid=23802) WARNING 11-15 21:34:04 [rocm.py:53] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(MainProcess pid=23802) WARNING 11-15 21:34:04 [rocm.py:58] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(MainProcess pid=23802) WARNING 11-15 21:34:04 [rocm.py:69] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+RESULT [pr67789] turboquant_k8v4 prefix: control 4/4, trigger 4/4; trigger outputs [' 4721.', ' 8306.', ' 5194.', ' 2687.']
+vllm 0.33.0 from /tmp/pr67789_11893478/vllm [pr67789]
+(MainProcess pid=24204) WARNING 11-15 21:35:18 [rocm.py:53] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(MainProcess pid=24204) WARNING 11-15 21:35:18 [rocm.py:58] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(MainProcess pid=24204) WARNING 11-15 21:35:18 [rocm.py:69] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+RESULT [pr67789] turboquant_k8v4 chunked: control 4/4, trigger 4/4; trigger outputs [' 4721.', ' 8306.', ' 5194.', ' 2687.']
+vllm 0.33.0 from /tmp/pr67789_11893478/vllm [pr67789]
+(MainProcess pid=25238) WARNING 11-15 21:36:22 [rocm.py:53] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(MainProcess pid=25238) WARNING 11-15 21:36:22 [rocm.py:58] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(MainProcess pid=25238) WARNING 11-15 21:36:22 [rocm.py:69] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+RESULT [pr67789] ultraquant_4bit prefix: control 4/4, trigger 4/4; trigger outputs [' 4721.', ' 8306.', ' 5194.', ' 2687.']
+vllm 0.33.0 from /tmp/pr67789_11893478/vllm [pr67789]
+(MainProcess pid=25419) WARNING 11-15 21:37:29 [rocm.py:53] Failed to import from amdsmi with ModuleNotFoundError("No module named 'amdsmi'")
+(MainProcess pid=25419) WARNING 11-15 21:37:29 [rocm.py:58] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+(MainProcess pid=25419) WARNING 11-15 21:37:29 [rocm.py:69] Failed to import from vllm._rocm_C with ModuleNotFoundError("No module named 'vllm._rocm_C'")
+RESULT [pr67789] ultraquant_4bit chunked: control 4/4, trigger 4/4; trigger outputs [' 4721.', ' 8306.', ' 5194.', ' 2687.']
+done

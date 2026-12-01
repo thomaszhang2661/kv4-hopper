@@ -1,0 +1,560 @@
+host d4054 job 12098997 KV4_COMMIT=1b0d2a9 TAG=fig2
+NVIDIA H200, 570.86.15, 1980 MHz, 3201 MHz
+NVIDIA H200 commit 1b0d2a9 part paged
+flashinfer 0.7.3 torch 2.14.1+cu126 KV4_K8V (.cu default)
+[1/2] /shared/EL9/explorer/cuda/12.8.0/bin/nvcc -MD -MF decode_fp4.cuda.o.d -DTORCH_EXTENSION_NAME=kv4_decode_fp4 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/$USER/kv4-hopper/kv4/cuda -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /shared/EL9/explorer/cuda/12.8.0/include -isystem /home/$USER/.conda/envs/fp4/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++20 -gencode=arch=compute_90a,code=sm_90a --use_fast_math -lineinfo -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -c /home/$USER/kv4-hopper/kv4/cuda/decode_fp4.cu -o decode_fp4.cuda.o 
+/home/$USER/kv4-hopper/kv4/cuda/decode_fp4.cu(370): warning #177-D: variable "A" was declared but never referenced
+        uint32_t (&A)[8][4] = AQ[ILP ? sub : 0];
+                   ^
+          detected during:
+            instantiation of "void <unnamed>::decode_nvfp4_kernel<NST,MX,ILP,DIAG,PAGED,G,ABL>(const uint8_t *, const uint8_t *, const uint8_t *, const uint8_t *, const __half *, float *, float *, int, int, float, float, uint32_t, uint32_t, const uint8_t *, const int *, const int *, int) [with NST=2, MX=false, ILP=false, DIAG=0, PAGED=false, G=4, ABL=0]" at line 701
+            instantiation of "void <unnamed>::launch_abl<ABL>(const at::Tensor &, const at::Tensor &, const at::Tensor &, const at::Tensor &, const at::Tensor &, at::Tensor &, at::Tensor &, int, float, float) [with ABL=0]" at line 822
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/$USER/kv4-hopper/kv4/cuda/decode_fp4.cu(510): warning #177-D: variable "A" was declared but never referenced
+        uint32_t (&A)[4][2][4] = AV[ILP ? kh : 0];
+                   ^
+          detected during:
+            instantiation of "void <unnamed>::decode_nvfp4_kernel<NST,MX,ILP,DIAG,PAGED,G,ABL>(const uint8_t *, const uint8_t *, const uint8_t *, const uint8_t *, const __half *, float *, float *, int, int, float, float, uint32_t, uint32_t, const uint8_t *, const int *, const int *, int) [with NST=2, MX=false, ILP=false, DIAG=0, PAGED=false, G=4, ABL=0]" at line 701
+            instantiation of "void <unnamed>::launch_abl<ABL>(const at::Tensor &, const at::Tensor &, const at::Tensor &, const at::Tensor &, const at::Tensor &, at::Tensor &, at::Tensor &, int, float, float) [with ABL=0]" at line 822
+
+/home/$USER/kv4-hopper/kv4/cuda/decode_fp4.cu(342): warning #177-D: variable "kb" was declared but never referenced
+      const uint8_t* kb = s_k + s * CODE_BYTES;
+                     ^
+          detected during:
+            instantiation of "void <unnamed>::decode_nvfp4_kernel<NST,MX,ILP,DIAG,PAGED,G,ABL>(const uint8_t *, const uint8_t *, const uint8_t *, const uint8_t *, const __half *, float *, float *, int, int, float, float, uint32_t, uint32_t, const uint8_t *, const int *, const int *, int) [with NST=2, MX=false, ILP=false, DIAG=0, PAGED=false, G=4, ABL=0]" at line 701
+            instantiation of "void <unnamed>::launch_abl<ABL>(const at::Tensor &, const at::Tensor &, const at::Tensor &, const at::Tensor &, const at::Tensor &, at::Tensor &, at::Tensor &, int, float, float) [with ABL=0]" at line 822
+
+/home/$USER/kv4-hopper/kv4/cuda/decode_fp4.cu(505): warning #177-D: variable "vb" was declared but never referenced
+      const uint8_t* vb = s_v + s * CODE_BYTES + wg * (CODE_BYTES / 2);
+                     ^
+          detected during:
+            instantiation of "void <unnamed>::decode_nvfp4_kernel<NST,MX,ILP,DIAG,PAGED,G,ABL>(const uint8_t *, const uint8_t *, const uint8_t *, const uint8_t *, const __half *, float *, float *, int, int, float, float, uint32_t, uint32_t, const uint8_t *, const int *, const int *, int) [with NST=2, MX=false, ILP=false, DIAG=0, PAGED=false, G=4, ABL=0]" at line 701
+            instantiation of "void <unnamed>::launch_abl<ABL>(const at::Tensor &, const at::Tensor &, const at::Tensor &, const at::Tensor &, const at::Tensor &, at::Tensor &, at::Tensor &, int, float, float) [with ABL=0]" at line 822
+
+/home/$USER/kv4-hopper/kv4/cuda/decode_fp4.cu(43): warning #177-D: variable "<unnamed>::GQA" was declared but never referenced
+  constexpr int GQA = 4;
+                ^
+
+ptxas info    : (C7519) warpgroup.arrive is injected in around line 113257 by compiler to allow use of registers in GMMA in function '_ZN46_GLOBAL__N__1d95b17d_13_decode_fp4_cu_d6e9bc9f19decode_nvfp4_kernelILi2ELb0ELb0ELi2ELb1ELi4ELi7EEEvPKhS2_S2_S2_PK6__halfPfS6_iiffjjS2_PKiS8_i'
+ptxas info    : (C7520) Potential Performance Loss: wgmma.mma_async instructions are serialized due to program dependence on compiler-inserted WG.AR in divergent path in the function '_ZN46_GLOBAL__N__1d95b17d_13_decode_fp4_cu_d6e9bc9f19decode_nvfp4_kernelILi2ELb0ELb0ELi2ELb1ELi4ELi7EEEvPKhS2_S2_S2_PK6__halfPfS6_iiffjjS2_PKiS8_i'
+ptxas info    : (C7512) Potential Performance Loss: wgmma.mma_async instructions are serialized due to insufficient register resources for the function '_ZN46_GLOBAL__N__1d95b17d_13_decode_fp4_cu_d6e9bc9f19decode_nvfp4_kernelILi2ELb0ELb1ELi0ELb0ELi4ELi7EEEvPKhS2_S2_S2_PK6__halfPfS6_iiffjjS2_PKiS8_i'
+ptxas info    : (C7512) Potential Performance Loss: wgmma.mma_async instructions are serialized due to insufficient register resources for the function '_ZN46_GLOBAL__N__1d95b17d_13_decode_fp4_cu_d6e9bc9f19decode_nvfp4_kernelILi2ELb1ELb1ELi0ELb0ELi4ELi7EEEvPKhS2_S2_S2_PK6__halfPfS6_iiffjjS2_PKiS8_i'
+ptxas info    : (C7519) warpgroup.arrive is injected in around line 18647 by compiler to allow use of registers in GMMA in function '_ZN46_GLOBAL__N__1d95b17d_13_decode_fp4_cu_d6e9bc9f19decode_nvfp4_kernelILi2ELb0ELb0ELi2ELb0ELi4ELi7EEEvPKhS2_S2_S2_PK6__halfPfS6_iiffjjS2_PKiS8_i'
+ptxas info    : (C7520) Potential Performance Loss: wgmma.mma_async instructions are serialized due to program dependence on compiler-inserted WG.AR in divergent path in the function '_ZN46_GLOBAL__N__1d95b17d_13_decode_fp4_cu_d6e9bc9f19decode_nvfp4_kernelILi2ELb0ELb0ELi2ELb0ELi4ELi7EEEvPKhS2_S2_S2_PK6__halfPfS6_iiffjjS2_PKiS8_i'
+[2/2] c++ decode_fp4.cuda.o -shared -L/scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/shared/EL9/explorer/cuda/12.8.0/lib64 -lcudart -o kv4_decode_fp4.so
+[1/2] /shared/EL9/explorer/cuda/12.8.0/bin/nvcc -MD -MF merge.cuda.o.d -DTORCH_EXTENSION_NAME=kv4_merge -DTORCH_API_INCLUDE_EXTENSION_H -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /shared/EL9/explorer/cuda/12.8.0/include -isystem /home/$USER/.conda/envs/fp4/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++20 -gencode=arch=compute_90a,code=sm_90a --use_fast_math -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -c /home/$USER/kv4-hopper/kv4/cuda/merge.cu -o merge.cuda.o 
+[2/2] c++ merge.cuda.o -shared -L/scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/shared/EL9/explorer/cuda/12.8.0/lib64 -lcudart -o kv4_merge.so
+[1/2] /shared/EL9/explorer/cuda/12.8.0/bin/nvcc -MD -MF decode_fp4_k8.cuda.o.d -DTORCH_EXTENSION_NAME=kv4_decode_fp4_k8 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/$USER/kv4-hopper/kv4/cuda -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /shared/EL9/explorer/cuda/12.8.0/include -isystem /home/$USER/.conda/envs/fp4/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++20 -gencode=arch=compute_90a,code=sm_90a --use_fast_math -lineinfo -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -c /home/$USER/kv4-hopper/kv4/cuda/decode_fp4_k8.cu -o decode_fp4_k8.cuda.o 
+/home/$USER/kv4-hopper/kv4/cuda/decode_fp4_k8.cu(510): warning #177-D: variable "Os" was declared but never referenced
+      float Os[2][4];
+            ^
+          detected during instantiation of "void <unnamed>::decode_k8_kernel<PAGED,G,C2>(const uint8_t *, const uint8_t *, const uint8_t *, const uint8_t *, const uint8_t *, const float *, float *, float *, int, int, float, float, const uint8_t *, const int *, const int *, int, const int *, int, const int *, int) [with PAGED=false, G=4, C2=false]" at line 922
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+[2/2] c++ decode_fp4_k8.cuda.o -shared -L/scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/shared/EL9/explorer/cuda/12.8.0/lib64 -lcudart -o kv4_decode_fp4_k8.so
+B=  1 S= 16384 graph: paged nvfp4 0.0214 c1 0.0205 c2 0.0196 contig nvfp4 0.0211 xqa 0.0274 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+B=  1 S= 65536 graph: paged nvfp4 0.0409 c1 0.0395 c2 0.0381 contig nvfp4 0.0411 xqa 0.0700 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+B=  1 S=131072 graph: paged nvfp4 0.0619 c1 0.0588 c2 0.0576 contig nvfp4 0.0618 xqa 0.1243 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+B=  4 S= 32768 graph: paged nvfp4 0.0597 c1 0.0572 c2 0.0565 contig nvfp4 0.0598 xqa 0.1222 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+B=  8 S= 65536 graph: paged nvfp4 0.1857 c1 0.1650 c2 0.1577 contig nvfp4 0.1858 xqa 0.3435 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+B= 16 S= 32768 graph: paged nvfp4 0.1844 c1 0.1654 c2 0.1587 contig nvfp4 0.1861 xqa 0.3425 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+B= 16 S=131072 graph: paged nvfp4 0.7041 c1 0.6526 c2 0.5688 contig nvfp4 0.6930 xqa 1.3320 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+B= 32 S=  4096 graph: paged nvfp4 0.0603 c1 0.0574 c2 0.0561 contig nvfp4 0.0606 xqa 0.0778 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+B= 32 S= 16384 graph: paged nvfp4 0.1860 c1 0.1647 c2 0.1578 contig nvfp4 0.1856 xqa 0.2553 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+B= 64 S= 16384 graph: paged nvfp4 0.3510 c1 0.3096 c2 0.2969 contig nvfp4 0.3493 xqa 0.6140 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+B=128 S= 16384 graph: paged nvfp4 0.6790 c1 0.6159 c2 0.5742 contig nvfp4 0.6895 xqa 1.0135 ms
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_paged.csv
+NVIDIA H200 commit 1b0d2a9
+[1/2] /shared/EL9/explorer/cuda/12.8.0/bin/nvcc -MD -MF decode_int4.cuda.o.d -DTORCH_EXTENSION_NAME=kv4_decode_int4 -DTORCH_API_INCLUDE_EXTENSION_H -I/home/$USER/kv4-hopper/kv4/cuda -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include -isystem /scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /shared/EL9/explorer/cuda/12.8.0/include -isystem /home/$USER/.conda/envs/fp4/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++20 -gencode=arch=compute_90a,code=sm_90a --use_fast_math -lineinfo -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ -c /home/$USER/kv4-hopper/kv4/cuda/decode_int4.cu -o decode_int4.cuda.o 
+[2/2] c++ decode_int4.cuda.o -shared -L/scratch/$USER/envs/kv4base/lib/python3.11/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/shared/EL9/explorer/cuda/12.8.0/lib64 -lcudart -o kv4_decode_int4.so
+ninja: no work to do.
+ninja: no work to do.
+check merge: max err 2.39e-03 (bf16 output) -> ok
+flashinfer_bf16    B=  1 S= 16384              0.0366 ms   1833 GB/s (38%)
+flashinfer_fp8     B=  1 S= 16384              0.0326 ms   1029 GB/s (21%)
+flashinfer_nvfp4   B=  1 S= 16384              0.0403 ms    469 GB/s (10%)
+cuda_int4a         B=  1 S= 16384 splits=16    0.0205 ms    869 GB/s (18%)
+cuda_nvfp4         B=  1 S= 16384 splits=16    0.0220 ms    859 GB/s (18%)
+cuda_mxfp4         B=  1 S= 16384 splits=16    0.0219 ms    816 GB/s (17%)
+flashinfer_bf16    B=  1 S= 65536              0.0851 ms   3154 GB/s (66%)
+flashinfer_fp8     B=  1 S= 65536              0.0696 ms   1929 GB/s (40%)
+flashinfer_nvfp4   B=  1 S= 65536              0.1041 ms    725 GB/s (15%)
+cuda_int4a         B=  1 S= 65536 splits=32    0.0387 ms   1843 GB/s (38%)
+cuda_nvfp4         B=  1 S= 65536 splits=32    0.0419 ms   1804 GB/s (38%)
+cuda_mxfp4         B=  1 S= 65536 splits=32    0.0408 ms   1746 GB/s (36%)
+flashinfer_bf16    B=  1 S=131072              0.1487 ms   3611 GB/s (75%)
+flashinfer_fp8     B=  1 S=131072              0.1159 ms   2317 GB/s (48%)
+flashinfer_nvfp4   B=  1 S=131072              0.1864 ms    810 GB/s (17%)
+cuda_int4a         B=  1 S=131072 splits=32    0.0581 ms   2454 GB/s (51%)
+cuda_nvfp4         B=  1 S=131072 splits=32    0.0627 ms   2407 GB/s (50%)
+cuda_mxfp4         B=  1 S=131072 splits=32    0.0617 ms   2310 GB/s (48%)
+flashinfer_bf16    B=  4 S= 32768              0.1540 ms   3487 GB/s (73%)
+flashinfer_fp8     B=  4 S= 32768              0.1172 ms   2291 GB/s (48%)
+flashinfer_nvfp4   B=  4 S= 32768              0.1870 ms    807 GB/s (17%)
+cuda_int4a         B=  4 S= 32768 splits=8     0.0556 ms   2564 GB/s (53%)
+cuda_nvfp4         B=  4 S= 32768 splits=8     0.0612 ms   2468 GB/s (51%)
+cuda_mxfp4         B=  4 S= 32768 splits=8     0.0604 ms   2363 GB/s (49%)
+flashinfer_bf16    B=  8 S= 65536              0.4993 ms   4301 GB/s (90%)
+flashinfer_fp8     B=  8 S= 65536              0.3987 ms   2693 GB/s (56%)
+flashinfer_nvfp4   B=  8 S= 65536              0.6678 ms    904 GB/s (19%)
+cuda_int4a         B=  8 S= 65536 splits=4     0.1621 ms   3519 GB/s (73%)
+cuda_nvfp4         B=  8 S= 65536 splits=4     0.1864 ms   3241 GB/s (68%)
+cuda_mxfp4         B=  8 S= 65536 splits=4     0.1868 ms   3053 GB/s (64%)
+flashinfer_bf16    B= 16 S= 32768              0.5012 ms   4285 GB/s (89%)
+flashinfer_fp8     B= 16 S= 32768              0.3994 ms   2688 GB/s (56%)
+flashinfer_nvfp4   B= 16 S= 32768              0.6714 ms    900 GB/s (19%)
+cuda_int4a         B= 16 S= 32768 splits=2     0.1629 ms   3502 GB/s (73%)
+cuda_nvfp4         B= 16 S= 32768 splits=2     0.1874 ms   3223 GB/s (67%)
+cuda_mxfp4         B= 16 S= 32768 splits=2     0.1873 ms   3045 GB/s (63%)
+flashinfer_bf16    B= 16 S=131072              1.9208 ms   4472 GB/s (93%)
+flashinfer_fp8     B= 16 S=131072              1.6004 ms   2684 GB/s (56%)
+flashinfer_nvfp4   B= 16 S=131072              2.6119 ms    925 GB/s (19%)
+cuda_int4a         B= 16 S=131072 splits=2     0.5734 ms   3979 GB/s (83%)
+cuda_nvfp4         B= 16 S=131072 splits=2     0.6724 ms   3593 GB/s (75%)
+cuda_mxfp4         B= 16 S=131072 splits=4     0.6755 ms   3378 GB/s (70%)
+flashinfer_bf16    B= 32 S=  4096              0.1492 ms   3599 GB/s (75%)
+flashinfer_fp8     B= 32 S=  4096              0.1154 ms   2327 GB/s (48%)
+flashinfer_nvfp4   B= 32 S=  4096              0.1884 ms    802 GB/s (17%)
+cuda_int4a         B= 32 S=  4096 splits=1     0.0570 ms   2502 GB/s (52%)
+cuda_nvfp4         B= 32 S=  4096 splits=1     0.0615 ms   2456 GB/s (51%)
+cuda_mxfp4         B= 32 S=  4096 splits=1     0.0604 ms   2362 GB/s (49%)
+flashinfer_bf16    B= 32 S= 16384              0.4964 ms   4326 GB/s (90%)
+flashinfer_fp8     B= 32 S= 16384              0.3970 ms   2704 GB/s (56%)
+flashinfer_nvfp4   B= 32 S= 16384              0.6691 ms    903 GB/s (19%)
+cuda_int4a         B= 32 S= 16384 splits=1     0.1627 ms   3506 GB/s (73%)
+cuda_nvfp4         B= 32 S= 16384 splits=1     0.1873 ms   3224 GB/s (67%)
+cuda_mxfp4         B= 32 S= 16384 splits=1     0.1865 ms   3059 GB/s (64%)
+flashinfer_bf16    B= 64 S= 16384              0.9722 ms   4418 GB/s (92%)
+flashinfer_fp8     B= 64 S= 16384              0.7895 ms   2720 GB/s (57%)
+flashinfer_nvfp4   B= 64 S= 16384              1.2896 ms    937 GB/s (20%)
+cuda_int4a         B= 64 S= 16384 splits=1     0.3010 ms   3790 GB/s (79%)
+cuda_nvfp4         B= 64 S= 16384 splits=1     0.3503 ms   3448 GB/s (72%)
+cuda_mxfp4         B= 64 S= 16384 splits=1     0.3510 ms   3251 GB/s (68%)
+flashinfer_bf16    B=128 S= 16384              1.9208 ms   4472 GB/s (93%)
+flashinfer_fp8     B=128 S= 16384              1.5521 ms   2767 GB/s (58%)
+flashinfer_nvfp4   B=128 S= 16384              2.6082 ms    926 GB/s (19%)
+cuda_int4a         B=128 S= 16384 splits=1     0.5722 ms   3988 GB/s (83%)
+cuda_nvfp4         B=128 S= 16384 splits=1     0.6713 ms   3599 GB/s (75%)
+cuda_mxfp4         B=128 S= 16384 splits=1     0.6750 ms   3380 GB/s (70%)
+wrote /home/$USER/kv4-hopper/results/final_table_H200_fig2.csv
+
+| B | S | flashinfer_bf16 | flashinfer_fp8 | flashinfer_nvfp4 | cuda_int4a | cuda_nvfp4 | cuda_mxfp4 |
+|---|---|---|---|---|---|---|---|
+| 1 | 16384 | 0.037 (0.89x) | 0.033 (1.00x) | 0.040 (0.81x) | 0.021 (1.59x) | 0.022 (1.48x) | 0.022 (1.49x) |
+| 1 | 65536 | 0.085 (0.82x) | 0.070 (1.00x) | 0.104 (0.67x) | 0.039 (1.80x) | 0.042 (1.66x) | 0.041 (1.70x) |
+| 1 | 131072 | 0.149 (0.78x) | 0.116 (1.00x) | 0.186 (0.62x) | 0.058 (1.99x) | 0.063 (1.85x) | 0.062 (1.88x) |
+| 4 | 32768 | 0.154 (0.76x) | 0.117 (1.00x) | 0.187 (0.63x) | 0.056 (2.11x) | 0.061 (1.92x) | 0.060 (1.94x) |
+| 8 | 65536 | 0.499 (0.80x) | 0.399 (1.00x) | 0.668 (0.60x) | 0.162 (2.46x) | 0.186 (2.14x) | 0.187 (2.13x) |
+| 16 | 32768 | 0.501 (0.80x) | 0.399 (1.00x) | 0.671 (0.59x) | 0.163 (2.45x) | 0.187 (2.13x) | 0.187 (2.13x) |
+| 16 | 131072 | 1.921 (0.83x) | 1.600 (1.00x) | 2.612 (0.61x) | 0.573 (2.79x) | 0.672 (2.38x) | 0.676 (2.37x) |
+| 32 | 4096 | 0.149 (0.77x) | 0.115 (1.00x) | 0.188 (0.61x) | 0.057 (2.02x) | 0.061 (1.88x) | 0.060 (1.91x) |
+| 32 | 16384 | 0.496 (0.80x) | 0.397 (1.00x) | 0.669 (0.59x) | 0.163 (2.44x) | 0.187 (2.12x) | 0.186 (2.13x) |
+| 64 | 16384 | 0.972 (0.81x) | 0.790 (1.00x) | 1.290 (0.61x) | 0.301 (2.62x) | 0.350 (2.25x) | 0.351 (2.25x) |
+| 128 | 16384 | 1.921 (0.81x) | 1.552 (1.00x) | 2.608 (0.60x) | 0.572 (2.71x) | 0.671 (2.31x) | 0.675 (2.30x) |
+NVIDIA H200 commit 1b0d2a9 part fa4
+versions {'vllm': '0.34.0rc1.dev955+g0d8b46bf3', 'torch': '2.14.0', 'nvidia-cutlass-dsl': '4.8.0', 'quack-kernels': '0.6.5', 'flashinfer-python': '0.7.4'}
+FA4 cute interface has native_fp8 (flash-attention #206 applied): True
+fa4 B=2 S=4096 page=16 splits=0: max|fa4 - ref(q e4m3)| 2.54e-03, max|ref(q e4m3) - ref(q exact)| 3.38e-03, max|ref| 1.61e-01
+fa4 B=2 S=4096 page=16 splits=4: max|fa4 - ref(q e4m3)| 2.33e-03, max|ref(q e4m3) - ref(q exact)| 3.38e-03, max|ref| 1.61e-01
+fa4 B=2 S=4096 page=16 splits=32: max|fa4 - ref(q e4m3)| 2.16e-03, max|ref(q e4m3) - ref(q exact)| 3.38e-03, max|ref| 1.61e-01
+fa4 B=2 S=4096 page=64 splits=0: max|fa4 - ref(q e4m3)| 2.54e-03, max|ref(q e4m3) - ref(q exact)| 3.38e-03, max|ref| 1.61e-01
+fa4 B=2 S=4096 page=64 splits=4: max|fa4 - ref(q e4m3)| 2.33e-03, max|ref(q e4m3) - ref(q exact)| 3.38e-03, max|ref| 1.61e-01
+fa4 B=2 S=4096 page=64 splits=32: max|fa4 - ref(q e4m3)| 2.16e-03, max|ref(q e4m3) - ref(q exact)| 3.38e-03, max|ref| 1.61e-01
+fa4 B=1 S=16384 page=16 splits=0: max|fa4 - ref(q e4m3)| 1.08e-03, max|ref(q e4m3) - ref(q exact)| 1.45e-03, max|ref| 4.73e-02
+fa4 B=1 S=16384 page=16 splits=4: max|fa4 - ref(q e4m3)| 1.08e-03, max|ref(q e4m3) - ref(q exact)| 1.45e-03, max|ref| 4.73e-02
+fa4 B=1 S=16384 page=16 splits=32: max|fa4 - ref(q e4m3)| 1.08e-03, max|ref(q e4m3) - ref(q exact)| 1.45e-03, max|ref| 4.73e-02
+fa4 B=1 S=16384 page=64 splits=0: max|fa4 - ref(q e4m3)| 1.08e-03, max|ref(q e4m3) - ref(q exact)| 1.45e-03, max|ref| 4.73e-02
+fa4 B=1 S=16384 page=64 splits=4: max|fa4 - ref(q e4m3)| 1.08e-03, max|ref(q e4m3) - ref(q exact)| 1.45e-03, max|ref| 4.73e-02
+fa4 B=1 S=16384 page=64 splits=32: max|fa4 - ref(q e4m3)| 1.08e-03, max|ref(q e4m3) - ref(q exact)| 1.45e-03, max|ref| 4.73e-02
+fa4 B=  1 S= 16384 page=16,splits=0   eager 0.0601 graph 0.0250 ms  1341 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 16384 page=16,splits=1   eager 0.1580 graph 0.1386 ms  242 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=16,splits=2   eager 0.1080 graph 0.0792 ms  424 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=16,splits=4   eager 0.0740 graph 0.0454 ms  739 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=16,splits=8   eager 0.0596 graph 0.0300 ms  1119 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=16,splits=16  eager 0.0580 graph 0.0247 ms  1357 GB/s (graph)  maxdiff_vs_first=1.2e-03
+fa4 B=  1 S= 16384 page=16,splits=32  eager 0.0591 graph 0.0257 ms  1304 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 16384 page=32,splits=0   eager 0.0588 graph 0.0255 ms  1317 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 16384 page=32,splits=1   eager 0.1539 graph 0.1353 ms  248 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=32,splits=2   eager 0.1047 graph 0.0761 ms  441 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=32,splits=4   eager 0.0714 graph 0.0439 ms  764 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=32,splits=8   eager 0.0590 graph 0.0293 ms  1143 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=32,splits=16  eager 0.0593 graph 0.0242 ms  1385 GB/s (graph)  maxdiff_vs_first=1.2e-03
+fa4 B=  1 S= 16384 page=32,splits=32  eager 0.0605 graph 0.0252 ms  1332 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 16384 page=64,splits=0   eager 0.0597 graph 0.0252 ms  1332 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 16384 page=64,splits=1   eager 0.1544 graph 0.1355 ms  248 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=64,splits=2   eager 0.1046 graph 0.0757 ms  443 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=64,splits=4   eager 0.0715 graph 0.0436 ms  770 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=64,splits=8   eager 0.0596 graph 0.0289 ms  1161 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=64,splits=16  eager 0.0590 graph 0.0239 ms  1406 GB/s (graph)  maxdiff_vs_first=1.2e-03
+fa4 B=  1 S= 16384 page=64,splits=32  eager 0.0597 graph 0.0251 ms  1337 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 16384 page=128,splits=0  eager 0.0583 graph 0.0253 ms  1324 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 16384 page=128,splits=1  eager 0.1539 graph 0.1353 ms  248 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=128,splits=2  eager 0.1042 graph 0.0760 ms  442 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=128,splits=4  eager 0.0714 graph 0.0441 ms  761 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=128,splits=8  eager 0.0601 graph 0.0292 ms  1147 GB/s (graph)  maxdiff_vs_first=1.5e-03
+fa4 B=  1 S= 16384 page=128,splits=16 eager 0.0595 graph 0.0241 ms  1391 GB/s (graph)  maxdiff_vs_first=1.2e-03
+fa4 B=  1 S= 16384 page=128,splits=32 eager 0.0605 graph 0.0254 ms  1321 GB/s (graph)  maxdiff_vs_first=0.0e+00
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+fa4 B=  1 S= 65536 page=16,splits=0   eager 0.0827 graph 0.0540 ms  2485 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 65536 page=16,splits=1   eager 0.5473 graph 0.5284 ms  254 GB/s (graph)  maxdiff_vs_first=7.9e-04
+fa4 B=  1 S= 65536 page=16,splits=2   eager 0.3127 graph 0.2837 ms  473 GB/s (graph)  maxdiff_vs_first=8.5e-04
+fa4 B=  1 S= 65536 page=16,splits=4   eager 0.1749 graph 0.1478 ms  908 GB/s (graph)  maxdiff_vs_first=9.5e-04
+fa4 B=  1 S= 65536 page=16,splits=8   eager 0.1108 graph 0.0814 ms  1649 GB/s (graph)  maxdiff_vs_first=7.3e-04
+fa4 B=  1 S= 65536 page=16,splits=16  eager 0.0820 graph 0.0537 ms  2501 GB/s (graph)  maxdiff_vs_first=6.6e-04
+fa4 B=  1 S= 65536 page=16,splits=32  eager 0.0830 graph 0.0542 ms  2477 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B=  1 S= 65536 page=32,splits=0   eager 0.0819 graph 0.0531 ms  2528 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 65536 page=32,splits=1   eager 0.5369 graph 0.5171 ms  260 GB/s (graph)  maxdiff_vs_first=7.9e-04
+fa4 B=  1 S= 65536 page=32,splits=2   eager 0.2983 graph 0.2704 ms  496 GB/s (graph)  maxdiff_vs_first=8.5e-04
+fa4 B=  1 S= 65536 page=32,splits=4   eager 0.1678 graph 0.1415 ms  949 GB/s (graph)  maxdiff_vs_first=9.5e-04
+fa4 B=  1 S= 65536 page=32,splits=8   eager 0.1060 graph 0.0782 ms  1716 GB/s (graph)  maxdiff_vs_first=7.3e-04
+fa4 B=  1 S= 65536 page=32,splits=16  eager 0.0809 graph 0.0526 ms  2553 GB/s (graph)  maxdiff_vs_first=6.6e-04
+fa4 B=  1 S= 65536 page=32,splits=32  eager 0.0832 graph 0.0540 ms  2483 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B=  1 S= 65536 page=64,splits=0   eager 0.0807 graph 0.0533 ms  2516 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 65536 page=64,splits=1   eager 0.5348 graph 0.5163 ms  260 GB/s (graph)  maxdiff_vs_first=7.9e-04
+fa4 B=  1 S= 65536 page=64,splits=2   eager 0.2989 graph 0.2705 ms  496 GB/s (graph)  maxdiff_vs_first=8.5e-04
+fa4 B=  1 S= 65536 page=64,splits=4   eager 0.1685 graph 0.1413 ms  950 GB/s (graph)  maxdiff_vs_first=9.5e-04
+fa4 B=  1 S= 65536 page=64,splits=8   eager 0.1070 graph 0.0781 ms  1718 GB/s (graph)  maxdiff_vs_first=7.3e-04
+fa4 B=  1 S= 65536 page=64,splits=16  eager 0.0811 graph 0.0527 ms  2545 GB/s (graph)  maxdiff_vs_first=6.6e-04
+fa4 B=  1 S= 65536 page=64,splits=32  eager 0.0834 graph 0.0542 ms  2475 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B=  1 S= 65536 page=128,splits=0  eager 0.0812 graph 0.0534 ms  2513 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S= 65536 page=128,splits=1  eager 0.5361 graph 0.5166 ms  260 GB/s (graph)  maxdiff_vs_first=7.9e-04
+fa4 B=  1 S= 65536 page=128,splits=2  eager 0.2990 graph 0.2704 ms  496 GB/s (graph)  maxdiff_vs_first=8.5e-04
+fa4 B=  1 S= 65536 page=128,splits=4  eager 0.1679 graph 0.1414 ms  949 GB/s (graph)  maxdiff_vs_first=9.5e-04
+fa4 B=  1 S= 65536 page=128,splits=8  eager 0.1062 graph 0.0785 ms  1710 GB/s (graph)  maxdiff_vs_first=7.3e-04
+fa4 B=  1 S= 65536 page=128,splits=16 eager 0.0810 graph 0.0530 ms  2533 GB/s (graph)  maxdiff_vs_first=6.6e-04
+fa4 B=  1 S= 65536 page=128,splits=32 eager 0.0837 graph 0.0543 ms  2472 GB/s (graph)  maxdiff_vs_first=5.8e-04
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+fa4 B=  1 S=131072 page=16,splits=0   eager 0.1131 graph 0.0842 ms  3190 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S=131072 page=16,splits=1   eager 1.0650 graph 1.0458 ms  257 GB/s (graph)  maxdiff_vs_first=6.3e-04
+fa4 B=  1 S=131072 page=16,splits=2   eager 0.5851 graph 0.5563 ms  483 GB/s (graph)  maxdiff_vs_first=6.1e-04
+fa4 B=  1 S=131072 page=16,splits=4   eager 0.3112 graph 0.2845 ms  943 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B=  1 S=131072 page=16,splits=8   eager 0.1776 graph 0.1492 ms  1799 GB/s (graph)  maxdiff_vs_first=5.7e-04
+fa4 B=  1 S=131072 page=16,splits=16  eager 0.1178 graph 0.0889 ms  3021 GB/s (graph)  maxdiff_vs_first=5.4e-04
+fa4 B=  1 S=131072 page=16,splits=32  eager 0.1132 graph 0.0840 ms  3196 GB/s (graph)  maxdiff_vs_first=4.9e-04
+fa4 B=  1 S=131072 page=32,splits=0   eager 0.1139 graph 0.0848 ms  3166 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S=131072 page=32,splits=1   eager 1.0428 graph 1.0250 ms  262 GB/s (graph)  maxdiff_vs_first=6.3e-04
+fa4 B=  1 S=131072 page=32,splits=2   eager 0.5583 graph 0.5302 ms  506 GB/s (graph)  maxdiff_vs_first=6.1e-04
+fa4 B=  1 S=131072 page=32,splits=4   eager 0.2976 graph 0.2716 ms  988 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B=  1 S=131072 page=32,splits=8   eager 0.1719 graph 0.1431 ms  1876 GB/s (graph)  maxdiff_vs_first=5.7e-04
+fa4 B=  1 S=131072 page=32,splits=16  eager 0.1151 graph 0.0865 ms  3102 GB/s (graph)  maxdiff_vs_first=5.4e-04
+fa4 B=  1 S=131072 page=32,splits=32  eager 0.1130 graph 0.0843 ms  3185 GB/s (graph)  maxdiff_vs_first=4.9e-04
+fa4 B=  1 S=131072 page=64,splits=0   eager 0.1118 graph 0.0839 ms  3199 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S=131072 page=64,splits=1   eager 1.0443 graph 1.0241 ms  262 GB/s (graph)  maxdiff_vs_first=6.3e-04
+fa4 B=  1 S=131072 page=64,splits=2   eager 0.5587 graph 0.5306 ms  506 GB/s (graph)  maxdiff_vs_first=6.1e-04
+fa4 B=  1 S=131072 page=64,splits=4   eager 0.2983 graph 0.2713 ms  989 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B=  1 S=131072 page=64,splits=8   eager 0.1708 graph 0.1426 ms  1883 GB/s (graph)  maxdiff_vs_first=5.7e-04
+fa4 B=  1 S=131072 page=64,splits=16  eager 0.1152 graph 0.0861 ms  3116 GB/s (graph)  maxdiff_vs_first=5.4e-04
+fa4 B=  1 S=131072 page=64,splits=32  eager 0.1134 graph 0.0844 ms  3182 GB/s (graph)  maxdiff_vs_first=4.9e-04
+fa4 B=  1 S=131072 page=128,splits=0  eager 0.1127 graph 0.0849 ms  3161 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  1 S=131072 page=128,splits=1  eager 1.0440 graph 1.0252 ms  262 GB/s (graph)  maxdiff_vs_first=6.3e-04
+fa4 B=  1 S=131072 page=128,splits=2  eager 0.5595 graph 0.5300 ms  506 GB/s (graph)  maxdiff_vs_first=6.1e-04
+fa4 B=  1 S=131072 page=128,splits=4  eager 0.2987 graph 0.2716 ms  988 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B=  1 S=131072 page=128,splits=8  eager 0.1714 graph 0.1433 ms  1874 GB/s (graph)  maxdiff_vs_first=5.7e-04
+fa4 B=  1 S=131072 page=128,splits=16 eager 0.1160 graph 0.0869 ms  3090 GB/s (graph)  maxdiff_vs_first=5.4e-04
+fa4 B=  1 S=131072 page=128,splits=32 eager 0.1138 graph 0.0844 ms  3182 GB/s (graph)  maxdiff_vs_first=4.9e-04
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+fa4 B=  4 S= 32768 page=16,splits=0   eager 0.1126 graph 0.0824 ms  3258 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  4 S= 32768 page=16,splits=1   eager 0.2890 graph 0.2694 ms  996 GB/s (graph)  maxdiff_vs_first=1.2e-03
+fa4 B=  4 S= 32768 page=16,splits=2   eager 0.1776 graph 0.1487 ms  1805 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B=  4 S= 32768 page=16,splits=4   eager 0.1153 graph 0.0880 ms  3052 GB/s (graph)  maxdiff_vs_first=8.5e-04
+fa4 B=  4 S= 32768 page=16,splits=8   eager 0.1116 graph 0.0827 ms  3248 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  4 S= 32768 page=16,splits=16  eager 0.1158 graph 0.0865 ms  3105 GB/s (graph)  maxdiff_vs_first=9.2e-04
+fa4 B=  4 S= 32768 page=16,splits=32  eager 0.1216 graph 0.0920 ms  2917 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B=  4 S= 32768 page=32,splits=0   eager 0.1122 graph 0.0836 ms  3213 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  4 S= 32768 page=32,splits=1   eager 0.2834 graph 0.2640 ms  1017 GB/s (graph)  maxdiff_vs_first=1.2e-03
+fa4 B=  4 S= 32768 page=32,splits=2   eager 0.1698 graph 0.1423 ms  1886 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B=  4 S= 32768 page=32,splits=4   eager 0.1129 graph 0.0854 ms  3143 GB/s (graph)  maxdiff_vs_first=8.5e-04
+fa4 B=  4 S= 32768 page=32,splits=8   eager 0.1121 graph 0.0834 ms  3220 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  4 S= 32768 page=32,splits=16  eager 0.1154 graph 0.0870 ms  3086 GB/s (graph)  maxdiff_vs_first=9.2e-04
+fa4 B=  4 S= 32768 page=32,splits=32  eager 0.1216 graph 0.0918 ms  2925 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B=  4 S= 32768 page=64,splits=0   eager 0.1124 graph 0.0832 ms  3228 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  4 S= 32768 page=64,splits=1   eager 0.2831 graph 0.2638 ms  1018 GB/s (graph)  maxdiff_vs_first=1.2e-03
+fa4 B=  4 S= 32768 page=64,splits=2   eager 0.1705 graph 0.1420 ms  1890 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B=  4 S= 32768 page=64,splits=4   eager 0.1124 graph 0.0852 ms  3149 GB/s (graph)  maxdiff_vs_first=8.5e-04
+fa4 B=  4 S= 32768 page=64,splits=8   eager 0.1113 graph 0.0827 ms  3245 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  4 S= 32768 page=64,splits=16  eager 0.1159 graph 0.0867 ms  3095 GB/s (graph)  maxdiff_vs_first=9.2e-04
+fa4 B=  4 S= 32768 page=64,splits=32  eager 0.1216 graph 0.0915 ms  2933 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B=  4 S= 32768 page=128,splits=0  eager 0.1122 graph 0.0832 ms  3226 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  4 S= 32768 page=128,splits=1  eager 0.2828 graph 0.2640 ms  1017 GB/s (graph)  maxdiff_vs_first=1.2e-03
+fa4 B=  4 S= 32768 page=128,splits=2  eager 0.1703 graph 0.1422 ms  1887 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B=  4 S= 32768 page=128,splits=4  eager 0.1121 graph 0.0857 ms  3131 GB/s (graph)  maxdiff_vs_first=8.5e-04
+fa4 B=  4 S= 32768 page=128,splits=8  eager 0.1119 graph 0.0830 ms  3235 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  4 S= 32768 page=128,splits=16 eager 0.1161 graph 0.0868 ms  3092 GB/s (graph)  maxdiff_vs_first=9.2e-04
+fa4 B=  4 S= 32768 page=128,splits=32 eager 0.1210 graph 0.0917 ms  2927 GB/s (graph)  maxdiff_vs_first=1.1e-03
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+fa4 B=  8 S= 65536 page=16,splits=0   eager 0.2923 graph 0.2603 ms  4125 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  8 S= 65536 page=16,splits=1   eager 0.5522 graph 0.5329 ms  2015 GB/s (graph)  maxdiff_vs_first=9.5e-04
+fa4 B=  8 S= 65536 page=16,splits=2   eager 0.3276 graph 0.2957 ms  3631 GB/s (graph)  maxdiff_vs_first=7.3e-04
+fa4 B=  8 S= 65536 page=16,splits=4   eager 0.2919 graph 0.2612 ms  4111 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  8 S= 65536 page=16,splits=8   eager 0.2941 graph 0.2658 ms  4040 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B=  8 S= 65536 page=16,splits=16  eager 0.2996 graph 0.2700 ms  3978 GB/s (graph)  maxdiff_vs_first=8.2e-04
+fa4 B=  8 S= 65536 page=16,splits=32  eager 0.3138 graph 0.2818 ms  3811 GB/s (graph)  maxdiff_vs_first=9.8e-04
+fa4 B=  8 S= 65536 page=32,splits=0   eager 0.2920 graph 0.2605 ms  4121 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  8 S= 65536 page=32,splits=1   eager 0.5441 graph 0.5271 ms  2037 GB/s (graph)  maxdiff_vs_first=9.5e-04
+fa4 B=  8 S= 65536 page=32,splits=2   eager 0.3189 graph 0.2888 ms  3718 GB/s (graph)  maxdiff_vs_first=7.3e-04
+fa4 B=  8 S= 65536 page=32,splits=4   eager 0.2908 graph 0.2599 ms  4131 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  8 S= 65536 page=32,splits=8   eager 0.2942 graph 0.2640 ms  4067 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B=  8 S= 65536 page=32,splits=16  eager 0.2995 graph 0.2694 ms  3985 GB/s (graph)  maxdiff_vs_first=8.2e-04
+fa4 B=  8 S= 65536 page=32,splits=32  eager 0.3111 graph 0.2811 ms  3820 GB/s (graph)  maxdiff_vs_first=9.8e-04
+fa4 B=  8 S= 65536 page=64,splits=0   eager 0.2904 graph 0.2599 ms  4131 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  8 S= 65536 page=64,splits=1   eager 0.5441 graph 0.5249 ms  2046 GB/s (graph)  maxdiff_vs_first=9.5e-04
+fa4 B=  8 S= 65536 page=64,splits=2   eager 0.3184 graph 0.2865 ms  3747 GB/s (graph)  maxdiff_vs_first=7.3e-04
+fa4 B=  8 S= 65536 page=64,splits=4   eager 0.2917 graph 0.2593 ms  4140 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  8 S= 65536 page=64,splits=8   eager 0.2938 graph 0.2649 ms  4053 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B=  8 S= 65536 page=64,splits=16  eager 0.2994 graph 0.2689 ms  3993 GB/s (graph)  maxdiff_vs_first=8.2e-04
+fa4 B=  8 S= 65536 page=64,splits=32  eager 0.3109 graph 0.2803 ms  3830 GB/s (graph)  maxdiff_vs_first=9.8e-04
+fa4 B=  8 S= 65536 page=128,splits=0  eager 0.2913 graph 0.2600 ms  4130 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  8 S= 65536 page=128,splits=1  eager 0.5411 graph 0.5214 ms  2059 GB/s (graph)  maxdiff_vs_first=9.5e-04
+fa4 B=  8 S= 65536 page=128,splits=2  eager 0.3165 graph 0.2860 ms  3755 GB/s (graph)  maxdiff_vs_first=7.3e-04
+fa4 B=  8 S= 65536 page=128,splits=4  eager 0.2920 graph 0.2595 ms  4138 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=  8 S= 65536 page=128,splits=8  eager 0.2941 graph 0.2648 ms  4055 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B=  8 S= 65536 page=128,splits=16 eager 0.2996 graph 0.2689 ms  3993 GB/s (graph)  maxdiff_vs_first=8.2e-04
+fa4 B=  8 S= 65536 page=128,splits=32 eager 0.3103 graph 0.2796 ms  3840 GB/s (graph)  maxdiff_vs_first=9.8e-04
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+fa4 B= 16 S= 32768 page=16,splits=0   eager 0.2900 graph 0.2607 ms  4119 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S= 32768 page=16,splits=1   eager 0.3098 graph 0.2887 ms  3719 GB/s (graph)  maxdiff_vs_first=9.8e-04
+fa4 B= 16 S= 32768 page=16,splits=2   eager 0.2897 graph 0.2606 ms  4120 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S= 32768 page=16,splits=4   eager 0.2974 graph 0.2647 ms  4057 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B= 16 S= 32768 page=16,splits=8   eager 0.2981 graph 0.2689 ms  3994 GB/s (graph)  maxdiff_vs_first=1.3e-03
+fa4 B= 16 S= 32768 page=16,splits=16  eager 0.3103 graph 0.2795 ms  3842 GB/s (graph)  maxdiff_vs_first=1.3e-03
+fa4 B= 16 S= 32768 page=16,splits=32  eager 0.3156 graph 0.2856 ms  3760 GB/s (graph)  maxdiff_vs_first=1.4e-03
+fa4 B= 16 S= 32768 page=32,splits=0   eager 0.2892 graph 0.2597 ms  4134 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S= 32768 page=32,splits=1   eager 0.3050 graph 0.2848 ms  3771 GB/s (graph)  maxdiff_vs_first=9.8e-04
+fa4 B= 16 S= 32768 page=32,splits=2   eager 0.2892 graph 0.2595 ms  4138 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S= 32768 page=32,splits=4   eager 0.2963 graph 0.2642 ms  4065 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B= 16 S= 32768 page=32,splits=8   eager 0.2979 graph 0.2685 ms  3999 GB/s (graph)  maxdiff_vs_first=1.3e-03
+fa4 B= 16 S= 32768 page=32,splits=16  eager 0.3079 graph 0.2783 ms  3858 GB/s (graph)  maxdiff_vs_first=1.3e-03
+fa4 B= 16 S= 32768 page=32,splits=32  eager 0.3147 graph 0.2839 ms  3782 GB/s (graph)  maxdiff_vs_first=1.4e-03
+fa4 B= 16 S= 32768 page=64,splits=0   eager 0.2890 graph 0.2594 ms  4139 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S= 32768 page=64,splits=1   eager 0.3108 graph 0.2871 ms  3740 GB/s (graph)  maxdiff_vs_first=9.8e-04
+fa4 B= 16 S= 32768 page=64,splits=2   eager 0.2894 graph 0.2598 ms  4133 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S= 32768 page=64,splits=4   eager 0.2963 graph 0.2652 ms  4050 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B= 16 S= 32768 page=64,splits=8   eager 0.2989 graph 0.2683 ms  4002 GB/s (graph)  maxdiff_vs_first=1.3e-03
+fa4 B= 16 S= 32768 page=64,splits=16  eager 0.3118 graph 0.3057 ms  3512 GB/s (graph)  maxdiff_vs_first=1.3e-03
+fa4 B= 16 S= 32768 page=64,splits=32  eager 0.3500 graph 0.2902 ms  3699 GB/s (graph)  maxdiff_vs_first=1.4e-03
+fa4 B= 16 S= 32768 page=128,splits=0  eager 0.2896 graph 0.2597 ms  4135 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S= 32768 page=128,splits=1  eager 0.3099 graph 0.2871 ms  3740 GB/s (graph)  maxdiff_vs_first=9.8e-04
+fa4 B= 16 S= 32768 page=128,splits=2  eager 0.2890 graph 0.2599 ms  4132 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S= 32768 page=128,splits=4  eager 0.2972 graph 0.2644 ms  4062 GB/s (graph)  maxdiff_vs_first=1.1e-03
+fa4 B= 16 S= 32768 page=128,splits=8  eager 0.3005 graph 0.2701 ms  3975 GB/s (graph)  maxdiff_vs_first=1.3e-03
+fa4 B= 16 S= 32768 page=128,splits=16 eager 0.3090 graph 0.2783 ms  3858 GB/s (graph)  maxdiff_vs_first=1.3e-03
+fa4 B= 16 S= 32768 page=128,splits=32 eager 0.3156 graph 0.2863 ms  3751 GB/s (graph)  maxdiff_vs_first=1.4e-03
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+fa4 B= 16 S=131072 page=16,splits=0   eager 1.0051 graph 1.0323 ms  4161 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S=131072 page=16,splits=1   eager 1.2834 graph 1.2002 ms  3578 GB/s (graph)  maxdiff_vs_first=5.5e-04
+fa4 B= 16 S=131072 page=16,splits=2   eager 1.0401 graph 1.0944 ms  3925 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S=131072 page=16,splits=4   eager 1.1423 graph 1.1162 ms  3848 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B= 16 S=131072 page=16,splits=8   eager 1.1429 graph 1.0882 ms  3947 GB/s (graph)  maxdiff_vs_first=6.1e-04
+fa4 B= 16 S=131072 page=16,splits=16  eager 1.1578 graph 1.1116 ms  3864 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B= 16 S=131072 page=16,splits=32  eager 1.2197 graph 1.0881 ms  3947 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B= 16 S=131072 page=32,splits=0   eager 1.0404 graph 1.0517 ms  4084 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S=131072 page=32,splits=1   eager 1.2665 graph 1.2021 ms  3573 GB/s (graph)  maxdiff_vs_first=5.5e-04
+fa4 B= 16 S=131072 page=32,splits=2   eager 1.0189 graph 1.0620 ms  4044 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S=131072 page=32,splits=4   eager 1.1303 graph 1.0683 ms  4021 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B= 16 S=131072 page=32,splits=8   eager 1.1024 graph 1.0898 ms  3941 GB/s (graph)  maxdiff_vs_first=6.1e-04
+fa4 B= 16 S=131072 page=32,splits=16  eager 1.1150 graph 1.1204 ms  3833 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B= 16 S=131072 page=32,splits=32  eager 1.1457 graph 1.0720 ms  4007 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B= 16 S=131072 page=64,splits=0   eager 1.0290 graph 1.0868 ms  3952 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S=131072 page=64,splits=1   eager 1.2796 graph 1.1932 ms  3599 GB/s (graph)  maxdiff_vs_first=5.5e-04
+fa4 B= 16 S=131072 page=64,splits=2   eager 1.0791 graph 1.0723 ms  4005 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S=131072 page=64,splits=4   eager 1.1049 graph 1.0701 ms  4014 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B= 16 S=131072 page=64,splits=8   eager 1.1005 graph 1.0897 ms  3942 GB/s (graph)  maxdiff_vs_first=6.1e-04
+fa4 B= 16 S=131072 page=64,splits=16  eager 1.1040 graph 1.0929 ms  3930 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B= 16 S=131072 page=64,splits=32  eager 1.1476 graph 1.0640 ms  4037 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B= 16 S=131072 page=128,splits=0  eager 1.0510 graph 1.0758 ms  3992 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S=131072 page=128,splits=1  eager 1.3167 graph 1.1756 ms  3653 GB/s (graph)  maxdiff_vs_first=5.5e-04
+fa4 B= 16 S=131072 page=128,splits=2  eager 1.0448 graph 1.0707 ms  4011 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 16 S=131072 page=128,splits=4  eager 1.1035 graph 1.0960 ms  3919 GB/s (graph)  maxdiff_vs_first=5.8e-04
+fa4 B= 16 S=131072 page=128,splits=8  eager 1.0970 graph 1.0879 ms  3948 GB/s (graph)  maxdiff_vs_first=6.1e-04
+fa4 B= 16 S=131072 page=128,splits=16 eager 1.1047 graph 1.0979 ms  3912 GB/s (graph)  maxdiff_vs_first=7.0e-04
+fa4 B= 16 S=131072 page=128,splits=32 eager 1.1073 graph 1.0716 ms  4008 GB/s (graph)  maxdiff_vs_first=7.0e-04
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+fa4 B= 32 S=  4096 page=16,splits=0   eager 0.1015 graph 0.0815 ms  3294 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S=  4096 page=16,splits=1   eager 0.0987 graph 0.0782 ms  3432 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S=  4096 page=16,splits=2   eager 0.1150 graph 0.0855 ms  3139 GB/s (graph)  maxdiff_vs_first=2.9e-03
+fa4 B= 32 S=  4096 page=16,splits=4   eager 0.1210 graph 0.0895 ms  3000 GB/s (graph)  maxdiff_vs_first=3.5e-03
+fa4 B= 32 S=  4096 page=16,splits=8   eager 0.1231 graph 0.0932 ms  2881 GB/s (graph)  maxdiff_vs_first=3.7e-03
+fa4 B= 32 S=  4096 page=16,splits=16  eager 0.1386 graph 0.1081 ms  2483 GB/s (graph)  maxdiff_vs_first=3.7e-03
+fa4 B= 32 S=  4096 page=16,splits=32  eager 0.1851 graph 0.1541 ms  1742 GB/s (graph)  maxdiff_vs_first=3.9e-03
+fa4 B= 32 S=  4096 page=32,splits=0   eager 0.0985 graph 0.0783 ms  3427 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S=  4096 page=32,splits=1   eager 0.0984 graph 0.0781 ms  3438 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S=  4096 page=32,splits=2   eager 0.1152 graph 0.0850 ms  3160 GB/s (graph)  maxdiff_vs_first=2.9e-03
+fa4 B= 32 S=  4096 page=32,splits=4   eager 0.1201 graph 0.0887 ms  3026 GB/s (graph)  maxdiff_vs_first=3.5e-03
+fa4 B= 32 S=  4096 page=32,splits=8   eager 0.1216 graph 0.0917 ms  2927 GB/s (graph)  maxdiff_vs_first=3.7e-03
+fa4 B= 32 S=  4096 page=32,splits=16  eager 0.1367 graph 0.1055 ms  2544 GB/s (graph)  maxdiff_vs_first=3.7e-03
+fa4 B= 32 S=  4096 page=32,splits=32  eager 0.1808 graph 0.1500 ms  1789 GB/s (graph)  maxdiff_vs_first=3.9e-03
+fa4 B= 32 S=  4096 page=64,splits=0   eager 0.0991 graph 0.0790 ms  3396 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S=  4096 page=64,splits=1   eager 0.0992 graph 0.0791 ms  3395 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S=  4096 page=64,splits=2   eager 0.1159 graph 0.0857 ms  3134 GB/s (graph)  maxdiff_vs_first=2.9e-03
+fa4 B= 32 S=  4096 page=64,splits=4   eager 0.1201 graph 0.0887 ms  3026 GB/s (graph)  maxdiff_vs_first=3.5e-03
+fa4 B= 32 S=  4096 page=64,splits=8   eager 0.1224 graph 0.0916 ms  2930 GB/s (graph)  maxdiff_vs_first=3.7e-03
+fa4 B= 32 S=  4096 page=64,splits=16  eager 0.1362 graph 0.1052 ms  2552 GB/s (graph)  maxdiff_vs_first=3.7e-03
+fa4 B= 32 S=  4096 page=64,splits=32  eager 0.1807 graph 0.1494 ms  1796 GB/s (graph)  maxdiff_vs_first=3.9e-03
+fa4 B= 32 S=  4096 page=128,splits=0  eager 0.0984 graph 0.0783 ms  3427 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S=  4096 page=128,splits=1  eager 0.0982 graph 0.0784 ms  3423 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S=  4096 page=128,splits=2  eager 0.1152 graph 0.0855 ms  3141 GB/s (graph)  maxdiff_vs_first=2.9e-03
+fa4 B= 32 S=  4096 page=128,splits=4  eager 0.1201 graph 0.0887 ms  3027 GB/s (graph)  maxdiff_vs_first=3.5e-03
+fa4 B= 32 S=  4096 page=128,splits=8  eager 0.1228 graph 0.0914 ms  2936 GB/s (graph)  maxdiff_vs_first=3.7e-03
+fa4 B= 32 S=  4096 page=128,splits=16 eager 0.1355 graph 0.1050 ms  2556 GB/s (graph)  maxdiff_vs_first=3.7e-03
+fa4 B= 32 S=  4096 page=128,splits=32 eager 0.1804 graph 0.1497 ms  1794 GB/s (graph)  maxdiff_vs_first=3.9e-03
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+fa4 B= 32 S= 16384 page=16,splits=0   eager 0.2784 graph 0.2576 ms  4169 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S= 16384 page=16,splits=1   eager 0.2774 graph 0.2574 ms  4172 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S= 16384 page=16,splits=2   eager 0.2954 graph 0.2650 ms  4052 GB/s (graph)  maxdiff_vs_first=1.6e-03
+fa4 B= 32 S= 16384 page=16,splits=4   eager 0.3035 graph 0.2706 ms  3969 GB/s (graph)  maxdiff_vs_first=1.7e-03
+fa4 B= 32 S= 16384 page=16,splits=8   eager 0.3100 graph 0.2777 ms  3867 GB/s (graph)  maxdiff_vs_first=1.9e-03
+fa4 B= 32 S= 16384 page=16,splits=16  eager 0.3155 graph 0.2847 ms  3771 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 32 S= 16384 page=16,splits=32  eager 0.3443 graph 0.3124 ms  3437 GB/s (graph)  maxdiff_vs_first=1.8e-03
+fa4 B= 32 S= 16384 page=32,splits=0   eager 0.2764 graph 0.2561 ms  4193 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S= 16384 page=32,splits=1   eager 0.2762 graph 0.2564 ms  4188 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S= 16384 page=32,splits=2   eager 0.2953 graph 0.2643 ms  4063 GB/s (graph)  maxdiff_vs_first=1.6e-03
+fa4 B= 32 S= 16384 page=32,splits=4   eager 0.3013 graph 0.2679 ms  4008 GB/s (graph)  maxdiff_vs_first=1.7e-03
+fa4 B= 32 S= 16384 page=32,splits=8   eager 0.3071 graph 0.2758 ms  3894 GB/s (graph)  maxdiff_vs_first=1.9e-03
+fa4 B= 32 S= 16384 page=32,splits=16  eager 0.3150 graph 0.2921 ms  3676 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 32 S= 16384 page=32,splits=32  eager 0.3507 graph 0.3124 ms  3437 GB/s (graph)  maxdiff_vs_first=1.8e-03
+fa4 B= 32 S= 16384 page=64,splits=0   eager 0.2760 graph 0.2558 ms  4197 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S= 16384 page=64,splits=1   eager 0.2765 graph 0.2567 ms  4182 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S= 16384 page=64,splits=2   eager 0.2944 graph 0.2651 ms  4051 GB/s (graph)  maxdiff_vs_first=1.6e-03
+fa4 B= 32 S= 16384 page=64,splits=4   eager 0.3008 graph 0.2684 ms  4000 GB/s (graph)  maxdiff_vs_first=1.7e-03
+fa4 B= 32 S= 16384 page=64,splits=8   eager 0.3081 graph 0.2770 ms  3876 GB/s (graph)  maxdiff_vs_first=1.9e-03
+fa4 B= 32 S= 16384 page=64,splits=16  eager 0.3189 graph 0.2922 ms  3674 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 32 S= 16384 page=64,splits=32  eager 0.3703 graph 0.3229 ms  3325 GB/s (graph)  maxdiff_vs_first=1.8e-03
+fa4 B= 32 S= 16384 page=128,splits=0  eager 0.2770 graph 0.2561 ms  4193 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S= 16384 page=128,splits=1  eager 0.2761 graph 0.2565 ms  4186 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 32 S= 16384 page=128,splits=2  eager 0.2987 graph 0.2652 ms  4049 GB/s (graph)  maxdiff_vs_first=1.6e-03
+fa4 B= 32 S= 16384 page=128,splits=4  eager 0.3036 graph 0.2700 ms  3977 GB/s (graph)  maxdiff_vs_first=1.7e-03
+fa4 B= 32 S= 16384 page=128,splits=8  eager 0.3080 graph 0.2788 ms  3851 GB/s (graph)  maxdiff_vs_first=1.9e-03
+fa4 B= 32 S= 16384 page=128,splits=16 eager 0.3213 graph 0.2855 ms  3761 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 32 S= 16384 page=128,splits=32 eager 0.3430 graph 0.3084 ms  3482 GB/s (graph)  maxdiff_vs_first=1.8e-03
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+fa4 B= 64 S= 16384 page=16,splits=0   eager 0.5196 graph 0.5046 ms  4255 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 64 S= 16384 page=16,splits=1   eager 0.5544 graph 0.5365 ms  4003 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 64 S= 16384 page=16,splits=2   eager 0.5672 graph 0.5276 ms  4070 GB/s (graph)  maxdiff_vs_first=1.6e-03
+fa4 B= 64 S= 16384 page=16,splits=4   eager 0.5827 graph 0.5444 ms  3945 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=16,splits=8   eager 0.5828 graph 0.5431 ms  3954 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=16,splits=16  eager 0.6133 graph 0.5660 ms  3794 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=16,splits=32  eager 0.6836 graph 0.6429 ms  3340 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=32,splits=0   eager 0.5193 graph 0.5027 ms  4272 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 64 S= 16384 page=32,splits=1   eager 0.5262 graph 0.5105 ms  4207 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 64 S= 16384 page=32,splits=2   eager 0.5721 graph 0.5197 ms  4132 GB/s (graph)  maxdiff_vs_first=1.6e-03
+fa4 B= 64 S= 16384 page=32,splits=4   eager 0.5733 graph 0.6154 ms  3490 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=32,splits=8   eager 0.6981 graph 0.6602 ms  3253 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=32,splits=16  eager 0.6497 graph 0.5786 ms  3712 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=32,splits=32  eager 0.6688 graph 0.6174 ms  3478 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=64,splits=0   eager 0.5193 graph 0.5019 ms  4279 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 64 S= 16384 page=64,splits=1   eager 0.5397 graph 0.5253 ms  4088 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 64 S= 16384 page=64,splits=2   eager 0.5770 graph 0.5328 ms  4031 GB/s (graph)  maxdiff_vs_first=1.6e-03
+fa4 B= 64 S= 16384 page=64,splits=4   eager 0.5869 graph 0.5409 ms  3970 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=64,splits=8   eager 0.5844 graph 0.5432 ms  3953 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=64,splits=16  eager 0.6083 graph 0.5655 ms  3798 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=64,splits=32  eager 0.6712 graph 0.6218 ms  3454 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=128,splits=0  eager 0.5230 graph 0.5042 ms  4260 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 64 S= 16384 page=128,splits=1  eager 0.5761 graph 0.5752 ms  3734 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B= 64 S= 16384 page=128,splits=2  eager 0.6090 graph 0.5723 ms  3752 GB/s (graph)  maxdiff_vs_first=1.6e-03
+fa4 B= 64 S= 16384 page=128,splits=4  eager 0.6010 graph 0.5615 ms  3824 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=128,splits=8  eager 0.5911 graph 0.5430 ms  3955 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=128,splits=16 eager 0.5992 graph 0.5528 ms  3885 GB/s (graph)  maxdiff_vs_first=2.0e-03
+fa4 B= 64 S= 16384 page=128,splits=32 eager 0.6716 graph 0.6183 ms  3473 GB/s (graph)  maxdiff_vs_first=2.0e-03
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+fa4 B=128 S= 16384 page=16,splits=0   eager 1.0136 graph 1.0796 ms  3978 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=128 S= 16384 page=16,splits=1   eager 1.1143 graph 1.0858 ms  3956 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=128 S= 16384 page=16,splits=2   eager 1.1027 graph 1.0884 ms  3946 GB/s (graph)  maxdiff_vs_first=1.7e-03
+fa4 B=128 S= 16384 page=16,splits=4   eager 1.1485 graph 1.0859 ms  3955 GB/s (graph)  maxdiff_vs_first=1.9e-03
+fa4 B=128 S= 16384 page=16,splits=8   eager 1.1642 graph 1.1078 ms  3877 GB/s (graph)  maxdiff_vs_first=2.1e-03
+fa4 B=128 S= 16384 page=16,splits=16  eager 1.2267 graph 1.2948 ms  3317 GB/s (graph)  maxdiff_vs_first=2.1e-03
+fa4 B=128 S= 16384 page=16,splits=32  eager 1.6560 graph 1.3451 ms  3193 GB/s (graph)  maxdiff_vs_first=2.4e-03
+fa4 B=128 S= 16384 page=32,splits=0   eager 1.0841 graph 1.0731 ms  4003 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=128 S= 16384 page=32,splits=1   eager 1.0860 graph 1.0482 ms  4097 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=128 S= 16384 page=32,splits=2   eager 1.1043 graph 1.0751 ms  3995 GB/s (graph)  maxdiff_vs_first=1.7e-03
+fa4 B=128 S= 16384 page=32,splits=4   eager 1.1253 graph 1.0695 ms  4016 GB/s (graph)  maxdiff_vs_first=1.9e-03
+fa4 B=128 S= 16384 page=32,splits=8   eager 1.1534 graph 1.1461 ms  3748 GB/s (graph)  maxdiff_vs_first=2.1e-03
+fa4 B=128 S= 16384 page=32,splits=16  eager 1.3337 graph 1.2578 ms  3415 GB/s (graph)  maxdiff_vs_first=2.1e-03
+fa4 B=128 S= 16384 page=32,splits=32  eager 1.4131 graph 1.3340 ms  3220 GB/s (graph)  maxdiff_vs_first=2.4e-03
+fa4 B=128 S= 16384 page=64,splits=0   eager 1.0735 graph 1.0617 ms  4046 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=128 S= 16384 page=64,splits=1   eager 1.0909 graph 1.0682 ms  4021 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=128 S= 16384 page=64,splits=2   eager 1.1045 graph 1.0715 ms  4008 GB/s (graph)  maxdiff_vs_first=1.7e-03
+fa4 B=128 S= 16384 page=64,splits=4   eager 1.1157 graph 1.0720 ms  4007 GB/s (graph)  maxdiff_vs_first=1.9e-03
+fa4 B=128 S= 16384 page=64,splits=8   eager 1.1771 graph 1.1634 ms  3692 GB/s (graph)  maxdiff_vs_first=2.1e-03
+fa4 B=128 S= 16384 page=64,splits=16  eager 1.2926 graph 1.2398 ms  3464 GB/s (graph)  maxdiff_vs_first=2.1e-03
+fa4 B=128 S= 16384 page=64,splits=32  eager 1.3833 graph 1.2784 ms  3360 GB/s (graph)  maxdiff_vs_first=2.4e-03
+fa4 B=128 S= 16384 page=128,splits=0  eager 1.0174 graph 1.0690 ms  4018 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=128 S= 16384 page=128,splits=1  eager 1.0948 graph 1.0594 ms  4054 GB/s (graph)  maxdiff_vs_first=0.0e+00
+fa4 B=128 S= 16384 page=128,splits=2  eager 1.1181 graph 1.0700 ms  4014 GB/s (graph)  maxdiff_vs_first=1.7e-03
+fa4 B=128 S= 16384 page=128,splits=4  eager 1.1513 graph 1.1223 ms  3827 GB/s (graph)  maxdiff_vs_first=1.9e-03
+fa4 B=128 S= 16384 page=128,splits=8  eager 1.2038 graph 1.1761 ms  3652 GB/s (graph)  maxdiff_vs_first=2.1e-03
+fa4 B=128 S= 16384 page=128,splits=16 eager 1.2629 graph 1.1988 ms  3583 GB/s (graph)  maxdiff_vs_first=2.1e-03
+fa4 B=128 S= 16384 page=128,splits=32 eager 1.3734 graph 1.3186 ms  3257 GB/s (graph)  maxdiff_vs_first=2.4e-03
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_fa4.csv
+missing /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2_ours.csv
+wrote /home/$USER/kv4-hopper/results/fa4_fp8_H200_fig2.csv
+
+[graph] FINAL (paged, plugin kernels): best config each; ratios = best FP8 time / our time
+     shape  p_nvfp4       c1       c2  c_nvfp4      xqa      fa4    best8  b8/nv  b8/c1  b8/c2 xqa/nv  c1/c2 pnv/cnv %peak(nv,c1,c2,fa4)  configs nv/c1/c2/xqa/fa4
+   1x16384    0.0214   0.0205   0.0196   0.0211   0.0274   0.0239   0.0239  1.117  1.166  1.219  1.280  1.046   1.014 18%,19%,20%,29%  splits=16/splits=16/splits=16/page=128/page=64,splits=16
+   1x65536    0.0409   0.0395   0.0381   0.0411   0.0700   0.0526   0.0526  1.286  1.332  1.381  1.711  1.037   0.995 38%,40%,41%,53%  splits=32/splits=16/splits=16/page=128/page=32,splits=16
+   1x131072   0.0619   0.0588   0.0576   0.0618   0.1243   0.0839   0.0839  1.355  1.427  1.457  2.008  1.021   1.002 51%,53%,55%,67%  splits=32/splits=32/splits=16/page=128/page=64,splits=0
+   4x32768    0.0597   0.0572   0.0565   0.0598   0.1222   0.0824   0.0824  1.380  1.441  1.458  2.047  1.012   0.998 53%,55%,56%,68%  splits=8/splits=8/splits=8/page=64/page=16,splits=0
+   8x65536    0.1857   0.1650   0.1577   0.1858   0.3435   0.2593   0.2593  1.396  1.572  1.644  1.850  1.046   0.999 68%,76%,80%,86%  splits=4/splits=4/splits=4/page=64/page=64,splits=4
+  16x32768    0.1844   0.1654   0.1587   0.1861   0.3425   0.2594   0.2594  1.407  1.568  1.635  1.857  1.042   0.991 68%,76%,79%,86%  splits=2/splits=2/splits=2/page=64/page=64,splits=0
+  16x131072   0.7041   0.6526   0.5688   0.6930   1.3320   1.0323   1.0323  1.466  1.582  1.815  1.892  1.147   1.016 71%,77%,88%,87%  splits=2/splits=32/splits=2/page=64/page=16,splits=0
+  32x4096     0.0603   0.0574   0.0561   0.0606   0.0778   0.0781   0.0778  1.290  1.355  1.387  1.290  1.023   0.995 52%,55%,56%,72%  splits=1/splits=1/splits=1/page=128/page=32,splits=1
+  32x16384    0.1860   0.1647   0.1578   0.1856   0.2553   0.2558   0.2553  1.373  1.550  1.618  1.373  1.044   1.002 68%,76%,80%,87%  splits=1/splits=1/splits=1/page=128/page=64,splits=0
+  64x16384    0.3510   0.3096   0.2969   0.3493   0.6140   0.5019   0.5019  1.430  1.621  1.690  1.749  1.043   1.005 72%,81%,85%,89%  splits=1/splits=1/splits=1/page=64/page=64,splits=0
+ 128x16384    0.6790   0.6159   0.5742   0.6895   1.0135   1.0482   1.0135  1.493  1.646  1.765  1.493  1.073   0.985 74%,82%,88%,85%  splits=1/splits=1/splits=1/page=16/page=32,splits=1
+
+[eager] FINAL (paged, plugin kernels): best config each; ratios = best FP8 time / our time
+     shape  p_nvfp4       c1       c2  c_nvfp4      xqa      fa4    best8  b8/nv  b8/c1  b8/c2 xqa/nv  c1/c2 pnv/cnv %peak(nv,c1,c2,fa4)  configs nv/c1/c2/xqa/fa4
+   1x16384    0.0222   0.0209   0.0204   0.0221   0.0274   0.0580   0.0274  1.234  1.311  1.343  1.234  1.025   1.005 18%,19%,19%,12%  splits=16/splits=16/splits=16/page=32/page=16,splits=16
+   1x65536    0.0417   0.0404   0.0389   0.0419   0.0703   0.0807   0.0703  1.686  1.740  1.807  1.686  1.039   0.995 38%,39%,40%,35%  splits=32/splits=32/splits=16/page=128/page=64,splits=0
+   1x131072   0.0633   0.0602   0.0588   0.0631   0.1243   0.1118   0.1118  1.766  1.857  1.901  1.964  1.024   1.003 50%,52%,53%,50%  splits=32/splits=32/splits=16/page=128/page=64,splits=0
+   4x32768    0.0611   0.0584   0.0577   0.0615   0.1221   0.1113   0.1113  1.822  1.906  1.929  1.998  1.012   0.993 51%,54%,55%,50%  splits=8/splits=8/splits=4/page=32/page=64,splits=8
+   8x65536    0.1868   0.1657   0.1590   0.1869   0.3439   0.2904   0.2904  1.555  1.753  1.826  1.841  1.042   0.999 67%,76%,79%,77%  splits=4/splits=4/splits=4/page=128/page=64,splits=0
+  16x32768    0.1860   0.1668   0.1595   0.1875   0.3425   0.2890   0.2890  1.554  1.733  1.812  1.841  1.046   0.992 68%,75%,79%,77%  splits=2/splits=2/splits=2/page=128/page=128,splits=2
+  16x131072   0.7055   0.6500   0.5679   0.6772   1.3321   1.0051   1.0051  1.425  1.546  1.770  1.888  1.145   1.042 71%,77%,89%,89%  splits=4/splits=2/splits=2/page=64/page=16,splits=0
+  32x4096     0.0617   0.0584   0.0574   0.0615   0.0775   0.0982   0.0775  1.256  1.327  1.350  1.256  1.017   1.003 51%,54%,55%,57%  splits=1/splits=1/splits=1/page=16/page=128,splits=1
+  32x16384    0.1870   0.1661   0.1587   0.1867   0.2551   0.2760   0.2551  1.364  1.536  1.607  1.364  1.047   1.002 67%,76%,79%,81%  splits=1/splits=1/splits=1/page=64/page=64,splits=0
+  64x16384    0.3545   0.3108   0.2975   0.3503   0.6135   0.5193   0.5193  1.465  1.671  1.746  1.731  1.045   1.012 71%,81%,85%,86%  splits=2/splits=1/splits=1/page=128/page=32,splits=0
+ 128x16384    0.6802   0.5961   0.5728   0.6712   1.0037   1.0136   1.0037  1.476  1.684  1.752  1.476  1.041   1.013 74%,84%,88%,88%  splits=1/splits=1/splits=1/page=128/page=16,splits=0
+
+[graph] best config per implementation; ratios = time / time of ours (> 1: ours faster)
+     shape    nvfp4       k8      xqa      fa4 fa4_vllm  fa4/xqa  xqa/nv best8/nv  xqa/k8 best8/k8    chg  fa4 config / xqa config
+   1x16384    0.0211      nan   0.0274   0.0239   0.0257    0.872   1.299    1.133     nan      nan -12.8%  page=64,splits=16 / page=128
+   1x65536    0.0411      nan   0.0700   0.0526   0.0542    0.751   1.703    1.280     nan      nan -24.9%  page=32,splits=16 / page=128
+   1x131072   0.0618      nan   0.1243   0.0839   0.0840    0.675   2.011    1.358     nan      nan -32.5%  page=64,splits=0 / page=128
+   4x32768    0.0598      nan   0.1222   0.0824   0.0920    0.674   2.043    1.378     nan      nan -32.6%  page=16,splits=0 / page=64
+   8x65536    0.1858      nan   0.3435   0.2593   0.2818    0.755   1.849    1.396     nan      nan -24.5%  page=64,splits=4 / page=64
+  16x32768    0.1861      nan   0.3425   0.2594   0.2856    0.757   1.840    1.394     nan      nan -24.3%  page=64,splits=0 / page=64
+  16x131072   0.6930      nan   1.3320   1.0323   1.0881    0.775   1.922    1.490     nan      nan -22.5%  page=16,splits=0 / page=64
+  32x4096     0.0606      nan   0.0778   0.0781   0.1541    1.004   1.284    1.284     nan      nan  +0.0%  page=32,splits=1 / page=128
+  32x16384    0.1856      nan   0.2553   0.2558   0.3124    1.002   1.376    1.376     nan      nan  +0.0%  page=64,splits=0 / page=128
+  64x16384    0.3493      nan   0.6140   0.5019   0.6429    0.817   1.758    1.437     nan      nan -18.3%  page=64,splits=0 / page=64
+ 128x16384    0.6895      nan   1.0135   1.0482   1.3451    1.034   1.470    1.470     nan      nan  +0.0%  page=32,splits=1 / page=16
+
+[eager] best config per implementation; ratios = time / time of ours (> 1: ours faster)
+     shape    nvfp4       k8      xqa      fa4 fa4_vllm  fa4/xqa  xqa/nv best8/nv  xqa/k8 best8/k8    chg  fa4 config / xqa config
+   1x16384    0.0221      nan   0.0274   0.0580   0.0591    2.117   1.240    1.240     nan      nan  +0.0%  page=16,splits=16 / page=32
+   1x65536    0.0419      nan   0.0703   0.0807   0.0830    1.148   1.678    1.678     nan      nan  +0.0%  page=64,splits=0 / page=128
+   1x131072   0.0631      nan   0.1243   0.1118   0.1132    0.899   1.970    1.772     nan      nan -10.1%  page=64,splits=0 / page=128
+   4x32768    0.0615      nan   0.1221   0.1113   0.1216    0.912   1.985    1.810     nan      nan  -8.8%  page=64,splits=8 / page=32
+   8x65536    0.1869      nan   0.3439   0.2904   0.3138    0.844   1.840    1.554     nan      nan -15.6%  page=64,splits=0 / page=128
+  16x32768    0.1875      nan   0.3425   0.2890   0.3156    0.844   1.827    1.541     nan      nan -15.6%  page=128,splits=2 / page=128
+  16x131072   0.6772      nan   1.3321   1.0051   1.2197    0.755   1.967    1.484     nan      nan -24.5%  page=16,splits=0 / page=64
+  32x4096     0.0615      nan   0.0775   0.0982   0.1851    1.267   1.260    1.260     nan      nan  +0.0%  page=128,splits=1 / page=16
+  32x16384    0.1867      nan   0.2551   0.2760   0.3443    1.082   1.366    1.366     nan      nan  +0.0%  page=64,splits=0 / page=64
+  64x16384    0.3503      nan   0.6135   0.5193   0.6836    0.846   1.751    1.482     nan      nan -15.4%  page=32,splits=0 / page=128
+ 128x16384    0.6712      nan   1.0037   1.0136   1.6560    1.010   1.495    1.495     nan      nan  +0.0%  page=16,splits=0 / page=128
