@@ -10,7 +10,9 @@ Hopper has no FP4 hardware, so a 4-bit KV cache has to be decoded in software, i
 seven instructions per byte read on H200. The kernels behind vLLM's 4-bit paths exceed it 2–6× and wait on serialized
 loads; this repo's kernel stays inside it. Report: *Fast 4-bit KV-Cache Decoding on Hopper GPUs Without FP4 Hardware*
 (Jian Zhang, 2026; [arXiv:2611.30027](https://arxiv.org/abs/2611.30027), version 2). The LaTeX source of version 2 is
-in `paper/v2/`, that of version 1 in `paper/`.
+in `paper/v2/`, that of version 1 in `paper/`. A shorter walk-through for vLLM users:
+[blog post](https://thomaszhang2661.github.io/2026/11/30/hopper-4bit-kv-cache/)
+([中文](https://thomaszhang2661.github.io/2026/11/30/hopper-4bit-kv-cache-zh/)).
 
 This repo contains:
 
