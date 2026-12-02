@@ -171,6 +171,11 @@ Apache-2.0 (see `NOTICE`).
 
 ## Citation
 
+If you use `kv4-hopper`, its kernels or its results, please cite the report (GitHub's "Cite this repository" button,
+from `CITATION.cff`, gives the same entry):
+
+> Jian Zhang. *Fast 4-bit KV-Cache Decoding on Hopper GPUs Without FP4 Hardware.* arXiv:2611.30027, 2026.
+
 ```bibtex
 @misc{zhang2026kv4hopper,
   title         = {Fast 4-bit {KV}-Cache Decoding on Hopper {GPUs} Without {FP4} Hardware},
@@ -179,6 +184,10 @@ Apache-2.0 (see `NOTICE`).
   eprint        = {2611.30027},
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2611.30027},
   url           = {https://arxiv.org/abs/2611.30027}
 }
 ```
+
+If you compare against these numbers, please state the report version (v2 or later) and the GPU, driver, CUDA and
+vLLM versions listed in it: kernel times on Hopper change with each of them.
