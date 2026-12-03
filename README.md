@@ -100,6 +100,10 @@ decoding. Tensor parallelism was checked for correctness only, at TP = 2. See Se
 On a Hopper GPU, with vLLM 0.33. The plugin has been tested on H200; H100 has the same architecture (sm_90a) but
 has not been tested with the plugin yet.
 
+The plugin itself is a wheel of about 3 MB. In an environment that already has vLLM 0.33.x, `pip install kv4-hopper`
+adds only that. With any other vLLM version, pip replaces vLLM and its torch with the 0.33 versions (several GB),
+so install it in a new virtual environment then.
+
 ```bash
 pip install vllm==0.33.0 kv4-hopper
 python -m kv4_vllm.check --model meta-llama/Llama-3.1-8B   # needle check against a BF16 KV cache
