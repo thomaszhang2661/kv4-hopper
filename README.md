@@ -97,15 +97,25 @@ decoding. Tensor parallelism was checked for correctness only, at TP = 2. See Se
 
 ## Quick start
 
-On an H100 or H200, with vLLM 0.33:
+On a Hopper GPU, with vLLM 0.33. The plugin has been tested on H200; H100 has the same architecture (sm_90a) but
+has not been tested with the plugin yet.
 
 ```bash
 pip install vllm==0.33.0 kv4-hopper
-vllm serve meta-llama/Llama-3.1-8B --kv-cache-dtype ultraquant_4bit --block-size 64
 python -m kv4_vllm.check --model meta-llama/Llama-3.1-8B   # needle check against a BF16 KV cache
 kv4-compare --model meta-llama/Llama-3.1-8B                # one decode step: vLLM FP8 KV vs the plugin
 kv4-bench                                                  # the report's kernel table on your GPU
 ```
+
+Each of these starts its own engine or kernels on the GPU: run them one at a time, while no `vllm serve` holds the
+GPU's memory. Then serve with the 4-bit cache:
+
+```bash
+vllm serve meta-llama/Llama-3.1-8B --kv-cache-dtype ultraquant_4bit --block-size 64
+```
+
+`meta-llama/Llama-3.1-8B` is gated on Hugging Face: accept its license on the model page and run `hf auth login`
+first. `Qwen/Qwen2.5-7B-Instruct` also has a bundled calibration file and needs no access request.
 
 The package ships the report's recipe as the default and calibration files for seven models; other models need
 `kv4-calibrate` first. Requirements, limits and options: [PyPI page](https://pypi.org/project/kv4-hopper/).
