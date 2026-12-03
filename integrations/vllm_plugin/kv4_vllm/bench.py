@@ -352,7 +352,7 @@ def kv4_nvfp4(R, timer, b, s, q, k, v, idx, ref16, rule):
     ef, em = df.ext(), mg.ext()
 
     def call_for(sp):
-        def call():
+        def call(pages=pages, bt=bt, qh=qh):  # bound here: `del`ed after the timing
             o, ml = ef.decode_fp4_paged(pages, bt, sl, qh, smul, omul, nbk, nbv, sp, False, 0, G)
             return em.merge(o, ml)
         return call
