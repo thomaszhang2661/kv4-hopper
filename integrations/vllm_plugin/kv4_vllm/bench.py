@@ -524,7 +524,7 @@ def fa2_nvfp4(R, timer, b, s, q, idx, fa2_ws):
                 R.add(b, s, "fa2_nvfp4", f"page={page},tc={int(tc)}", "failed", note=msg)
                 continue
 
-            def call(w=w, out=out):
+            def call(w=w, out=out, kc=kc, vc=vc, ksf=ksf, vsf=vsf):  # bound here: the loop `del`s them afterwards
                 w.run(qb, (kc, vc), k_scale=ksc, v_scale=vsc, out=out, kv_cache_sf=(ksf, vsf))
             _record(R, timer, b, s, "fa2_nvfp4", f"page={page},tc={int(tc)}", call, out, refs,
                     note="random codes, unit block scales")
