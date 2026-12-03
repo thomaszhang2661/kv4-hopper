@@ -29,8 +29,8 @@ import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kv4.cuda import decode_fp4 as df  # noqa: E402
-from kv4.cuda import merge as mg  # noqa: E402
+from kv4_hopper.cuda import decode_fp4 as df  # noqa: E402
+from kv4_hopper.cuda import merge as mg  # noqa: E402
 import profile_trace as pt  # noqa: E402
 import smallbatch_splits as sbs  # noqa: E402
 
@@ -129,7 +129,7 @@ def check_random(dev):
 
 def check_real(dev):
     E, M = df.ext(), mg.ext()
-    from kv4.cuda.store_fp4 import StoreNVFP4
+    from kv4_hopper.cuda.store_fp4 import StoreNVFP4
     G, lens = 4, [65536, 20000, 300]
     B, npb = len(lens), 65536 // 64
     nb = B * npb + 8

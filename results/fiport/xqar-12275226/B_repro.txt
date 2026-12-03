@@ -1,0 +1,14 @@
+NVIDIA H200 2.14.1+cu126
+/scratch/$USER/fiport_main_c15d50bc/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+B=  1 S= 16384 page= 64: min 0.0204  median 0.0204  max 0.0206 ms  (max/min 1.009, 10 calls)
+B=  8 S= 65536 page= 64: min 0.3970  median 0.3972  max 0.3974 ms  (max/min 1.001, 10 calls)
+B= 16 S=131072 page= 64: min 1.5459  median 1.5663  max 1.5677 ms  (max/min 1.014, 10 calls)
+/scratch/$USER/fiport_main_c15d50bc/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+B= 32 S= 16384 page= 16: min 0.2631  median 0.2687  max 0.3470 ms  (max/min 1.319, 10 calls)
+B= 32 S= 16384 page= 64: min 0.2652  median 0.2934  max 0.3007 ms  (max/min 1.134, 10 calls)
+B=128 S= 16384 page= 64: min 1.0166  median 1.0311  max 1.0493 ms  (max/min 1.032, 10 calls)
+/scratch/$USER/fiport_main_c15d50bc/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+B=128 S= 16384 page=128: min 0.9916  median 0.9988  max 1.1616 ms  (max/min 1.171, 10 calls)

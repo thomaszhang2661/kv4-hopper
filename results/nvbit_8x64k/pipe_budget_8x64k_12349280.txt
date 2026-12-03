@@ -1,0 +1,12 @@
+budget per pipe (instr/B at full bandwidth): alu 3.45, imad 3.48, fma 6.87, mufu 0.87, issue 6.97
+kernel              ms    BW instr/B  issue |       ALU/B    ALU util |   IMAD util |    FMA util |  MUFU |  busiest pipe | pipe cap BW | unplaced
+fi_nvfp4        0.6742 18.7%   14.76    40% |  6.17-7.34    33%-40%   |   12%-21%   |    1%-5%    |    3% |   33%-40%    |   47%-56%   |     0.2%
+               top: PRMT 19.6%, IMAD 15.7%, LOP3 8.7%, F2FP 7.9%, SHFL 6.1%, HMUL2 6.0%, LDS 4.7%, HADD2 4.5%, SHF 4.4%, HMMA 3.1%, ISETP 2.3%, IADD3 2.2%
+fi_fp8          0.4008 55.8%    5.81    47% |  2.74-2.77    44%-45%   |   16%-24%   |    2%-6%    |    4% |   44%-45%    |  100%-100%  |     0.4%
+               top: LOP3 18.4%, IMAD 17.1%, PRMT 15.1%, SHFL 10.9%, HMUL2 8.6%, LEA 4.5%, HMMA 4.4%, FMUL 2.4%, ISETP 2.3%, LDC 2.2%, IADD3 2.2%, LDSM 1.3%
+xqa_p16         0.3513 63.7%    3.67    34% |  0.65-0.67    12%-12%   |    8%-8%    |    2%-2%    |    2% |   12%-12%    |  100%-100%  |     2.6%
+               top: IMAD 12.5%, SYNCS 12.2%, BRA 9.4%, NANOSLEEP 4.0%, LOP3 3.9%, PRMT 3.6%, ULOP3 3.4%, ISETP 3.1%, UIADD3 2.8%, UMOV 2.8%, ULEA 2.7%, SHFL 2.6%
+uq_stock        1.8765  6.3%   41.94    38% | 24.61-25.14   45%-46%   |   16%-18%   |    3%-4%    |    2% |   45%-46%    |   14%-14%   |     0.2%
+               top: IMAD 21.6%, PRMT 14.9%, LOP3 9.2%, SHF 8.1%, SEL 6.7%, FMUL 6.0%, FSEL 5.1%, ISETP 4.3%, VIADD 3.7%, LDG 2.6%, SGXT 2.2%, HMUL2 2.2%
+fi_fp8_32x16k   0.3956 56.5%    5.79    47% |  2.74-2.77    45%-45%   |   16%-24%   |    2%-6%    |    4% |   45%-45%    |  100%-100%  |     0.4%
+               top: LOP3 18.4%, IMAD 17.2%, PRMT 15.1%, SHFL 10.9%, HMUL2 8.6%, LEA 4.5%, HMMA 4.5%, FMUL 2.3%, ISETP 2.3%, LDC 2.2%, IADD3 2.2%, LDSM 1.3%

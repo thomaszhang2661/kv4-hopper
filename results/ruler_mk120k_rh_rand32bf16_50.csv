@@ -1,0 +1,51 @@
+model,mode,task,ctx,config,trial,score,prompt_tokens,output,commit
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,50,1.00,122835,": 97fd41aa-79cf-9198-21cf-3925b262b4a1, a46c36b2-",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,51,0.00,122871,": 3d30a950-4bee-a254-68ec-39a7bf6be323, 1ca4c459-444",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,52,1.00,122842,": 138580d8-e81d-c17f-989d-212abddd1dd9, 3d112e79-4b",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,53,0.00,122831,": 7ecf1a91-3f5e-4d63-2b57-44cd559b35aa, 3a",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,54,0.00,122861,": 5b48f600-d027-443f-26ad-4a24bcb3c0f6, 3d11ff",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,55,0.00,122828,": 5027b100-d6d8-b37d-c733-ecdead9a0b8a, 0f1b2ef",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,56,0.00,122825,": 803a8a94b-53d7-21e4-322e-14f745eafc29, 6a7033",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,57,0.00,122866,: 0b80c95b-8e96-4d4b-9b6e-0f6a7e5f9,276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,58,0.00,122873,": 99f20d26-c2f0-8dd6-6f7b-ce30598d5c08, 44e632",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,59,1.00,122849,": 34a20975-4666-da7e-7d0e-f69842d7e290, 6b303136-275",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,60,0.00,122828,": 1c0c8f1f-63ce-11e5-a81f-a7109627d33f, 5f36",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,61,0.00,122853,": 0a17d964-2656-d701-f2a0-736039e7ec40, 0cfc60b1-",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,62,0.00,122839,": 7e4a9cbf-503f-ac1e-255e-85b4fe4fd1e8, 0e",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,63,1.00,122842,": 97b14994-10bb-aa93-fa71-340bb0383f94, 4b8d5b5d",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,64,0.00,122843,: 6d8b4a5e-4a9b-8b0a-8b2e-0b2b1a,276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,65,0.00,122830,": 7255a5d6-807e-8d7d-f4aa-92e795bbb980, 0fb30545-",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,66,1.00,122849,": 3a6413ef-086b-e683-2fb2-ad5125b2aca5, 4e0aff26-34",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,67,0.00,122845,": 0a0b2a6a-3f7b-f9d3-121a-b6735f9ad8a0,",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,68,0.00,122861,: 0b8bf9d6-3b74-8d2b-8d9a-5b1d4e0b,276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,69,0.00,122879,": 0b3ca5fe-6b09-2e3d-75b6-90dc3e893a4e,",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,70,1.00,122856,": 5e0bab11-1ebc-1237-f86c-d08966218cf8, 13031204-adc8-",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,71,0.00,122844,": 8c6c4fd5-e797-452f-abcf-e3cf5ce6313a, 0c627f63-",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,72,0.00,122824,": 3d991a39-00cd-8b6f-318e-5288ebfec378, 430d8e04-ce",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,73,0.00,122819,": 5b5ca65b-af19-85df-b72d-c2a111a8e678, 79ec47de-",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,74,0.00,122862,": 6d3e9d32-ae83-a399-8ef5-1cb59430dbc2, 0e5ecc5",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,75,0.00,122848,: 4c6b9f7a-3b0d-8b6e-8dab-1c2b3f8,276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,76,1.00,122835,": 19c48340-6f8d-5fed-e9d4-d0ccbcd176c1, 3a0e50",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,77,0.00,122862,": 6a331f6f-9dc0-9d0a-5c2e-e7463028c95e, 0",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,78,1.00,122858,": 78bfe636-733d-afc2-ed95-88fa8c0bdd89, 21320371-5de8-",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,79,0.00,122865,": 0b7bdd82-2ab7-149c-743b-65b13f5053e0, 46ef8e",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,80,0.00,122823,": 4e84a284-9337-973e-b757-4d3be51d2a4b, 4e84a",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,81,0.00,122842,": 7b90ebda-8812-6352-3e89-7836e0a36aee, 0e7a",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,82,1.00,122840,: 5fc768e7-602b-501d-6ea0-40ba36c1fcd7. What are all the special,276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,83,0.00,122848,": 4e60d0d2-1230-f27b-5d0a-0f1b2f00e59f,",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,84,0.00,122852,: ``` d7e47b2b-0c4b-0b4a-0b4a-0b4a-0,276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,85,0.00,122846,": 2b828c44-7767-1cba-e930-be76b2456c4b, 0ccbcfbf-cff",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,86,1.00,122847,: 9809e62a-9f72-a4e9-acb9-676c69ab02e5. What are all the special,276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,87,0.00,122879,": 0e4131df-655e-022b-9f06-35f79cfa41f5, 685386b1",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,88,0.00,122867,": 4e18e4b2-1b66-9879-dd89-188739e7633a, 433594c5-",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,89,0.00,122844,": 2be5cd81-d741-0429-3385-a54658672fe6, 0f68eb07-4133-",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,90,0.00,122848,": 87d1e9cc-3505-8c31-c7e9-fc293b1c083b, 4c0",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,91,1.00,122830,": 54fde48a-5f03-1f66-9c85-b63bbbf78c50, 2f3f",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,92,0.00,122847,": 0bfc7fc2-17c3-1db5-1fbe-581337ff2703, 0bfc7fc",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,93,1.00,122861,: f32a57b2-848d-faa4-f652-440d1e9f587a. What are all the special magic uuid,276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,94,0.00,122834,": 5f1dbbca-93bf-4d77-9b72-3acb22de0d23, 0d0",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,95,1.00,122839,": 425e8ca3-3fd1-40bc-2e77-8396345b05a0, 6b2aac",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,96,0.00,122863,: 0c3b1d6b-8b3e-5b8b-5d7b-0b0f9a,276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,97,0.00,122859,": 5a3e5bfc-6c0b-9fed-00e0-6a2c99db322e,",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,98,0.00,122859,": 254fcbc0-e144-42e7-f144-2d4560055d52, 9d4b86b5-e",276f316
+meta-llama/Llama-3.1-8B,decode,multikey,122880,nvfp4_khs:4+keep32bf16,99,1.00,122850,: 9d6c0d6f-22b9-4369-9a4b-74589942ecf6. What are,276f316

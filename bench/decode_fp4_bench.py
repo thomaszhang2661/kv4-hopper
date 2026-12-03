@@ -1,4 +1,4 @@
-"""Hopper NVFP4 decode kernel (kv4/cuda/decode_fp4.cu, 11-10 night): correctness, then speed against FlashInfer fa2
+"""Hopper NVFP4 decode kernel (kv4_hopper/cuda/decode_fp4.cu, 11-10 night): correctness, then speed against FlashInfer fa2
 NVFP4, FP8, BF16 and our CUDA INT4 kernel, all in the same job at the same B and S.
 
 Bytes for our NVFP4 kernel: K and V codes plus E4M3 scales = 2 x 72 per token and kv head (tensor scales ignored).
@@ -15,9 +15,9 @@ import torch
 
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
 from bench.decode_int4_bench import flashinfer_fns
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import decode_int4 as di
-from kv4.formats import quantize
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_int4 as di
+from kv4_hopper.formats import quantize
 
 HQ, HKV, D = 32, 8, 128
 SM = 1 / math.sqrt(D)

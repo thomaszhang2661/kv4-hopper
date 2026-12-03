@@ -9,8 +9,8 @@ import re
 import torch
 import triton
 
-from kv4.formats import quantize
-from kv4.kernels import decode_triton as dt
+from kv4_hopper.formats import quantize
+from kv4_hopper.kernels import decode_triton as dt
 
 print(torch.cuda.get_device_name(), "triton", triton.__version__, "torch", torch.__version__, flush=True)
 HQ, HKV, D, B, S = 32, 8, 128, 2, 4096

@@ -10,7 +10,7 @@ Two modes (`--mode`):
           prompt token attends to quantized K/V, so errors compound through the prompt; a lower bound on accuracy.
   decode  the prompt is prefilled in BF16, the whole cache is then quantized, and generation reads the quantized cache
           (new tokens are quantized as they are written); what a decode-only kernel like ours sees.
-Quantized values come from kv4.formats (the same functions behind our kernels' inputs); see accuracy_kl.py.
+Quantized values come from kv4_hopper.formats (the same functions behind our kernels' inputs); see accuracy_kl.py.
 
     python bench/needle.py --configs bf16,nvfp4_kh --lens 4096,8192 --out results/needle_x.csv
 """

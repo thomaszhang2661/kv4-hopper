@@ -1,8 +1,13 @@
 """vLLM plugin (11-12): run vLLM's `--kv-cache-dtype ultraquant_4bit` on Hopper with the kv4-hopper kernels.
 
 The ULTRAQUANT backend is overridden by a subclass whose store, decode and continuation-prefill seams use our page
-layout (kv4/cuda/store_fp4.cu, decode_fp4.cu): same bytes per token (136 at head_dim 128), same 64-token blocks.
-Needs the kv4-hopper repo on PYTHONPATH (it imports `kv4`). Set KV4_VLLM=0 to leave vLLM untouched.
+layout (kv4_hopper/cuda/store_fp4.cu, decode_fp4.cu): same bytes per token (136 at head_dim 128), same 64-token blocks.
+Imports `kv4_hopper` (installed with the package, or the repo on PYTHONPATH). Set KV4_VLLM=0 to leave vLLM untouched.
+pkg-0.1 (11-24): the paper's recipe is the default (KV4_FORMAT=nvfp4 KV4_KMEAN=1 KV4_SINKS=1, layer 0 in BF16 for
+ultraquant_4bit runs); each variable set explicitly still wins, and KV4_RECIPE=0 restores the earlier research defaults
+(MXFP4 without KV4_CALIB, vLLM's boundary layers). The calibration is KV4_CALIB or the bundled file for the served
+model, checked against the model at start-up (calib.py; no silent fallback). On a GPU other than sm_90 the plugin does
+not register (one warning line) and vLLM's own ultraquant_4bit path runs.
 KV4_NO_BOUNDARY=1: quantize the boundary layers too (needed to select ULTRAQUANT explicitly on CUDA).
 KV4_BOUNDARY (11-12): which layers stay in the native dtype. Unset: vLLM's default (first and last 2 attention
 layers); "none": none (= KV4_NO_BOUNDARY=1); otherwise a comma list of layer indices, e.g. "0" (our recipe).
@@ -18,8 +23,18 @@ KV4_SCALE_C: the MXFP4 scale constant (default 0.156, UltraQuant's; OCP rule if 
 import os
 
 
+RECIPE = {"KV4_FORMAT": "nvfp4", "KV4_KMEAN": "1", "KV4_SINKS": "1"}  # + layer 0 in BF16 (_boundary)
+_STATE = {"cache_dtype": None}
+
+
 def register():
-    _boundary()
+    active = os.environ.get("KV4_VLLM", "1") != "0" and _on_hopper()
+    recipe = active and os.environ.get("KV4_RECIPE", "1") == "1"
+    if recipe:
+        # pkg-0.1 (11-24 review): the paper's recipe is the default; an explicitly set variable still wins
+        for k, v in RECIPE.items():
+            os.environ.setdefault(k, v)
+    _boundary(recipe)
     if os.environ.get("KV4_KCENTER"):
         _kcenter(os.environ["KV4_KCENTER"])
     if os.environ.get("KV4_UQ_C"):
@@ -50,7 +65,7 @@ def register():
         # stock backend can be compared under the same setting).
         from vllm.model_executor.layers.quantization.turboquant.config import TurboQuantConfig
         TurboQuantConfig.get_boundary_skip_layers = staticmethod(lambda *a, **k: [])
-    if os.environ.get("KV4_VLLM", "1") == "0":
+    if not active:
         return
     if os.environ.get("KV4_BOUNDARY_FA3", "1") == "1":
         _boundary_fa3()
@@ -58,14 +73,64 @@ def register():
     register_backend(AttentionBackendEnum.ULTRAQUANT, "kv4_vllm.backend.KV4UltraQuantBackend")
 
 
-def _boundary():
+def _on_hopper():
+    """pkg-0.1: the kernels are sm_90a only. Asks vLLM's platform (NVML, no CUDA context in this process)."""
+    try:
+        from vllm.platforms import current_platform
+        cap = current_platform.get_device_capability() if current_platform.is_cuda() else None
+    except Exception as e:  # noqa: BLE001 - any failure means: do not take over the backend
+        cap, err = None, repr(e)
+    else:
+        err = None
+    if cap is not None and (cap.major, cap.minor) == (9, 0):
+        return True
+    import sys
+    found = err or (f"sm_{cap.major}{cap.minor}" if cap else "no CUDA GPU")
+    print(f"kv4_vllm: not registered: the kv4-hopper kernels need a Hopper GPU (sm_90), found {found}; "
+          f"--kv-cache-dtype ultraquant_4bit uses vLLM's own path", file=sys.stderr, flush=True)
+    return False
+
+
+def _boundary(recipe=False):
+    """Layers kept in the native dtype. An explicit KV4_BOUNDARY applies to every ultraquant_4bit / turboquant run,
+    as before. pkg-0.1: with the recipe default (no KV4_BOUNDARY) only ultraquant_4bit runs get layer 0, so that
+    installing the package leaves turboquant runs on vLLM's own boundary layers."""
     b = os.environ.get("KV4_BOUNDARY")
-    if b is None:
+    if b is None and not recipe:
         return
     from vllm.model_executor.layers.quantization.turboquant.config import TurboQuantConfig
-    # 11-13: "+" also separates (KV4_BOUNDARY=0+39 inside a vllm_reasoning_check dtype spec, where "," splits specs)
-    layers = [] if b.strip().lower() in ("", "none") else [x.strip() for x in b.replace("+", ",").split(",") if x.strip()]
-    TurboQuantConfig.get_boundary_skip_layers = staticmethod(lambda *a, **k: list(layers))
+    if b is not None:
+        # 11-13: "+" also separates (KV4_BOUNDARY=0+39 inside a vllm_reasoning_check dtype spec, where "," splits specs)
+        layers = [] if b.strip().lower() in ("", "none") else [x.strip() for x in b.replace("+", ",").split(",")
+                                                               if x.strip()]
+        TurboQuantConfig.get_boundary_skip_layers = staticmethod(lambda *a, **k: list(layers))
+        return
+    orig = TurboQuantConfig.get_boundary_skip_layers
+    if getattr(orig, "_kv4", False):
+        return
+
+    def skip(model_config, *a, **k):
+        if _STATE["cache_dtype"] == "ultraquant_4bit":
+            print("kv4_vllm: layers kept in the native dtype: ['0'] (recipe)", flush=True)
+            return ["0"]
+        return orig(model_config, *a, **k)
+    skip._kv4 = True
+    TurboQuantConfig.get_boundary_skip_layers = staticmethod(skip)
+    # the only caller (EngineArgs.create_engine_config, vLLM 0.33) passes no cache dtype: record it around the call
+    from vllm.engine.arg_utils import EngineArgs
+    create = EngineArgs.create_engine_config
+    if getattr(create, "_kv4", False):
+        return
+
+    def create_engine_config(self, *a, **k):
+        # an explicit ultraquant_4bit stays as is in resolve_kv_cache_dtype_string (only "auto" is resolved)
+        saved, _STATE["cache_dtype"] = _STATE["cache_dtype"], str(getattr(self, "kv_cache_dtype", ""))
+        try:
+            return create(self, *a, **k)
+        finally:
+            _STATE["cache_dtype"] = saved
+    create_engine_config._kv4 = True
+    EngineArgs.create_engine_config = create_engine_config
 
 
 def _kcenter(mode):

@@ -10,8 +10,8 @@ import math
 import torch
 import triton
 
-from kv4.formats import quantize
-from kv4.kernels import decode_triton as dt
+from kv4_hopper.formats import quantize
+from kv4_hopper.kernels import decode_triton as dt
 
 HQ, HKV, D = 32, 8, 128
 NAMES = {0: "full", 1: "loads_only", 2: "no_unpack", 3: "no_scales"}

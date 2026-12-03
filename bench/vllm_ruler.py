@@ -21,7 +21,13 @@ CONFIGS = {"auto": ("auto", {}), "fp8": ("fp8", {}),
            "nvfp4_l0": ("ultraquant_4bit", {"KV4_VLLM": "1", "KV4_FORMAT": "nvfp4", "KV4_BOUNDARY": "0"}),
            # 11-29: FP8 on the paper's FP8 baseline path (FlashInfer, XQA decode with a BF16 query) instead of the default
            # FLASH_ATTN (FA3, which also quantizes the query to FP8); "fp8" above is that default path
-           "fp8_fi": ("fp8", {"VLLM_HAS_FLASHINFER_CUBIN": "1"}, {"attention_backend": "FLASHINFER"})}
+           "fp8_fi": ("fp8", {"VLLM_HAS_FLASHINFER_CUBIN": "1"}, {"attention_backend": "FLASHINFER"}),
+           # 11-29 fi2: the same FlashInfer FP8 cache with a BF16 query in prefill too (fp8_fi quantized it to FP8 there)
+           "fp8_fi_bq": ("fp8", {"VLLM_HAS_FLASHINFER_CUBIN": "1"},
+                         {"attention_backend": "FLASHINFER", "attention_config": {"disable_flashinfer_q_quantization": True}}),
+           # 11-29 nv: vLLM's own NVFP4 KV cache as a user gets it (FlashInfer, all layers, default scales; no rotation,
+           # no mean removal, no sinks), the 4-bit counterpart of fp8_fi
+           "nvfp4_vllm": ("nvfp4", {"VLLM_HAS_FLASHINFER_CUBIN": "1"}, {"attention_backend": "FLASHINFER"})}
 
 
 def child(a):

@@ -12,7 +12,7 @@ import os
 
 import torch
 
-from kv4.formats import dequantize, quantize
+from kv4_hopper.formats import dequantize, quantize
 
 
 def rel(x, fmt, smooth):

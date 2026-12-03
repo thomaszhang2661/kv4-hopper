@@ -1,4 +1,4 @@
-"""K-side CUDA prototype (kv4/cuda/kside.cu, 11-10): correctness, then bandwidth vs splits and pipeline stages.
+"""K-side CUDA prototype (kv4_hopper/cuda/kside.cu, 11-10): correctness, then bandwidth vs splits and pipeline stages.
 
 Gate: K side above ~60% of H200 bandwidth at B=32, S=16K. Bytes = codes + fp16 scales = 66 per token row.
 
@@ -13,8 +13,8 @@ from pathlib import Path
 import torch
 
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
-from kv4.cuda import kside
-from kv4.formats import quantize
+from kv4_hopper.cuda import kside
+from kv4_hopper.formats import quantize
 
 HQ, HKV, D = 32, 8, 128
 SM = 1 / math.sqrt(D)

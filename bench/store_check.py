@@ -1,4 +1,4 @@
-"""Check the MXFP4 quantize-on-write kernel (kv4/cuda/store_fp4.cu, 11-12) against the offline packing path.
+"""Check the MXFP4 quantize-on-write kernel (kv4_hopper/cuda/store_fp4.cu, 11-12) against the offline packing path.
 
 1. Bytes: K/V written token by token, in random order, into pages pre-filled with garbage, against
    formats.quantize + decode_fp4.args_for + pack_pages (in-order pages, lengths multiple of 64 so every byte of a used
@@ -17,10 +17,10 @@ import sys
 import torch
 
 from bench.bench_decode import timeit
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import merge as mg
-from kv4.cuda.store_fp4 import StoreMXFP4
-from kv4.formats import dequantize, quantize, rotate
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import merge as mg
+from kv4_hopper.cuda.store_fp4 import StoreMXFP4
+from kv4_hopper.formats import dequantize, quantize, rotate
 
 HQ, HKV, D = 32, 8, 128
 SM = 1 / math.sqrt(D)
@@ -92,7 +92,7 @@ def main():
         t = timeit(lambda: st(kk, kk, slots, pool))
         print(f"store {n:5d} tokens x {HKV} heads: {t * 1000:.1f} us", flush=True)
     # 4. (11-12) the CUDA dequant for vLLM's continuation prefill against the torch reference, then its speed
-    from kv4.cuda.store_fp4 import dequant_pages, dequant_pages_cuda
+    from kv4_hopper.cuda.store_fp4 import dequant_pages, dequant_pages_cuda
     n = 3000                                                # not a multiple of 64: a partial last page
     ids = torch.randperm(4096, device="cuda")[: math.ceil(n / 64)].int()
     kk = (torch.randn(n, HKV, D, device="cuda") * 3 + 20 * (torch.arange(D, device="cuda") == 5)).to(torch.bfloat16)
@@ -126,7 +126,7 @@ def sink_pool_check(k, v, q, lens, mean=True, kscale=1.0):
     """6. (11-12 night) merge_sink_pool, the vLLM plugin's sinks: NVFP4 pages with K mean removal, a strong attention
     sink at token 0, BF16 sinks for sequences 0 and 1 and an invalid slot for sequence 2 (it must merge as plain 4-bit).
     Reference: FP32 attention whose first 4 keys / values are the BF16 ones (K - mu) and the rest the 4-bit values."""
-    from kv4.cuda.store_fp4 import StoreNVFP4
+    from kv4_hopper.cuda.store_fp4 import StoreNVFP4
     B, NSK = len(lens), 4
     k = k.clone()
     k[:, :, 0] = k[:, :, 0] * 4 + 20                        # a dominant sink key
@@ -187,7 +187,7 @@ def nvfp4_checks(k, v, q, lens):
     """5. (11-12 night) NVFP4 pages (StoreNVFP4, 9216 bytes per page and head): bytes against formats.quantize
     ("nvfp4" / "nvfp4_h") + pack_pages with the same tensor scales, decode through decode_fp4_paged(mx=False), and the
     NVFP4 dequant for the continuation prefill against formats.dequantize."""
-    from kv4.cuda.store_fp4 import StoreNVFP4
+    from kv4_hopper.cuda.store_fp4 import StoreNVFP4
     B = len(lens)
     ok = True
     for rot, smooth in ((False, False), (True, False), (True, True)):

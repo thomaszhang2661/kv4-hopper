@@ -145,8 +145,8 @@ def check(hq, hkv, d, page):
 def ours(b, s, hq, hkv, d, peak, rows, gpu, commit):
     """Our Triton kernels in the same job (this env runs a newer Triton than the fp4 env)."""
     from bench.bench_decode import quantize_chunked
-    from kv4.kernels import KERNELS
-    from kv4.formats import FORMATS
+    from kv4_hopper.kernels import KERNELS
+    from kv4_hopper.formats import FORMATS
     torch.manual_seed(0)
     q = torch.randn(b, hq, d, device="cuda", dtype=torch.bfloat16)
     k = torch.randn(b, hkv, s, d, device="cuda", dtype=torch.bfloat16)

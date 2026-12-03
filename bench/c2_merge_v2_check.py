@@ -30,8 +30,8 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from bench import c2_check as cc  # noqa: E402
 from bench.bench_decode import timeit  # noqa: E402
-from kv4.cuda import decode_fp4_k8 as k8  # noqa: E402
-from kv4.cuda import merge as mg  # noqa: E402
+from kv4_hopper.cuda import decode_fp4_k8 as k8  # noqa: E402
+from kv4_hopper.cuda import merge as mg  # noqa: E402
 
 D, NSK, HKV = 128, 4, 8
 SM = 1 / math.sqrt(D) * 1.4426950408889634

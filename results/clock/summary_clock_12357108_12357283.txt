@@ -1,0 +1,23 @@
+== results/clock/kv4clk-12357108.out
+host d4055 job 12357108 KV4_COMMIT=clockprobe
+NVIDIA H200, 570.86.15, 1980 MHz, 3201 MHz, 700.00 W
+TIME impl=cuda_nvfp4 B=8 S=65536 ms=0.4021 GB/s=1502 peak_frac=0.313 gpu=NVIDIA H200
+TIME impl=cuda_nvfp4 B=32 S=16384 ms=0.1829 GB/s=3303 peak_frac=0.688 gpu=NVIDIA H200
+cuda_nvfp4 LOOP_BEGIN 1796280992.457
+cuda_nvfp4 LOOP_END 1796281022.474 calls=153300 ms_per_call=0.1958
+fi_nvfp4 LOOP_BEGIN 1796281057.699
+fi_nvfp4 LOOP_END 1796281087.736 calls=45200 ms_per_call=0.6645
+cuda_nvfp4: n=282 SM MHz median 1740 min 1380 p5 1695 max 1845; mem MHz median 3201; power W median 695; temp C max 63; reasons ['0x0000000000000004']; budget at median clock 6.12 instr/B
+fi_nvfp4: n=239 SM MHz median 1980 min 1980 p5 1980 max 1980; mem MHz median 3201; power W median 516; temp C max 60; reasons ['0x0000000000000000']; budget at median clock 6.97 instr/B
+== results/clock/kv4clk2-12357283.out
+host d4054 job 12357283 KV4_COMMIT=clockprobe2
+NVIDIA H200, 570.86.15, 1980 MHz, 3201 MHz, 700.00 W
+cuda_nvfp4#1 LOOP_BEGIN 1796281499.156
+cuda_nvfp4#1 LOOP_END 1796281529.162 calls=152700 ms_per_call=0.1965
+xqa_p16#2 LOOP_BEGIN 1796281541.830
+xqa_p16#2 LOOP_END 1796281571.852 calls=100400 ms_per_call=0.2990
+cuda_nvfp4#3 LOOP_BEGIN 1796281581.106
+cuda_nvfp4#3 LOOP_END 1796281611.124 calls=152000 ms_per_call=0.1975
+cuda_nvfp4#1: n=285 SM MHz median 1725 min 1575 p5 1710 max 1845; mem MHz median 3201; power W median 695; temp C max 58; reasons ['0x0000000000000004']; budget at median clock 6.07 instr/B
+xqa_p16#2: n=284 SM MHz median 1890 min 1695 p5 1770 max 1980; mem MHz median 3201; power W median 693; temp C max 60; reasons ['0x0000000000000000', '0x0000000000000004']; budget at median clock 6.65 instr/B
+cuda_nvfp4#3: n=286 SM MHz median 1725 min 1500 p5 1680 max 1815; mem MHz median 3201; power W median 695; temp C max 62; reasons ['0x0000000000000004']; budget at median clock 6.07 instr/B

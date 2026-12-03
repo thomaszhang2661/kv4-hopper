@@ -15,5 +15,5 @@ export PYTHONPATH=$SLURM_SUBMIT_DIR TORCH_EXTENSIONS_DIR=/scratch/$USER/torch_ex
 cd "$SLURM_SUBMIT_DIR"
 for m in ${*:-decode_int4 decode_fp4 merge}; do
   echo "== $m $(date +%T)"
-  python -c "import importlib; importlib.import_module('kv4.cuda.$m').ext(); print('built $m')" 2>&1 | grep -v "^\[" | tail -5
+  python -c "import importlib; importlib.import_module('kv4_hopper.cuda.$m').ext(); print('built $m')" 2>&1 | grep -v "^\[" | tail -5
 done

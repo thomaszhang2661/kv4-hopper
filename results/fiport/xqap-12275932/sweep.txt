@@ -1,0 +1,21 @@
+NVIDIA H200 2.14.1+cu126
+SWEEP B=  8 S= 16384 nbSubSeq=2 CTAs=  128 CTAs/SM= 0.97: min 0.1092 median 0.1093 max 0.1100 ms max/min 1.008
+SWEEP B= 12 S= 16384 nbSubSeq=1 CTAs=   96 CTAs/SM= 0.73: min 0.1848 median 0.1848 max 0.1852 ms max/min 1.003
+SWEEP B= 16 S= 16384 nbSubSeq=1 CTAs=  128 CTAs/SM= 0.97: min 0.2118 median 0.2120 max 0.2121 ms max/min 1.002
+SWEEP B= 17 S= 16384 nbSubSeq=1 CTAs=  136 CTAs/SM= 1.03: min 0.2168 median 0.2172 max 0.2223 ms max/min 1.025
+SWEEP B= 20 S= 16384 nbSubSeq=1 CTAs=  160 CTAs/SM= 1.21: min 0.2468 median 0.2469 max 0.2470 ms max/min 1.001
+SWEEP B= 24 S= 16384 nbSubSeq=1 CTAs=  192 CTAs/SM= 1.45: min 0.2078 median 0.2086 max 0.2315 ms max/min 1.114
+SWEEP B= 28 S= 16384 nbSubSeq=1 CTAs=  224 CTAs/SM= 1.70: min 0.2598 median 0.2601 max 0.2622 ms max/min 1.009
+SWEEP B= 32 S= 16384 nbSubSeq=1 CTAs=  256 CTAs/SM= 1.94: min 0.2743 median 0.2909 max 0.2989 ms max/min 1.090
+SWEEP B= 33 S= 16384 nbSubSeq=1 CTAs=  264 CTAs/SM= 2.00: min 0.2782 median 0.2876 max 0.3021 ms max/min 1.086
+SWEEP B= 40 S= 16384 nbSubSeq=1 CTAs=  320 CTAs/SM= 2.42: min 0.3174 median 0.3210 max 0.3277 ms max/min 1.032
+SWEEP B= 48 S= 16384 nbSubSeq=1 CTAs=  384 CTAs/SM= 2.91: min 0.3658 median 0.3663 max 0.3673 ms max/min 1.004
+SWEEP B= 49 S= 16384 nbSubSeq=1 CTAs=  392 CTAs/SM= 2.97: min 0.3705 median 0.3710 max 0.3720 ms max/min 1.004
+SWEEP B= 50 S= 16384 nbSubSeq=1 CTAs=  400 CTAs/SM= 3.03: min 0.5120 median 0.5133 max 0.5166 ms max/min 1.009
+SWEEP B= 64 S= 16384 nbSubSeq=1 CTAs=  512 CTAs/SM= 3.88: min 0.6162 median 0.6165 max 0.6173 ms max/min 1.002
+SWEEP B= 96 S= 16384 nbSubSeq=1 CTAs=  768 CTAs/SM= 5.82: min 0.7174 median 0.7260 max 0.7308 ms max/min 1.019
+SWEEP B=128 S= 16384 nbSubSeq=1 CTAs= 1024 CTAs/SM= 7.76: min 1.0063 median 1.0247 max 1.0389 ms max/min 1.032
+SWEEP B= 32 S=  4096 nbSubSeq=1 CTAs=  256 CTAs/SM= 1.94: min 0.0710 median 0.0755 max 0.0760 ms max/min 1.071
+SWEEP B= 32 S=  8192 nbSubSeq=1 CTAs=  256 CTAs/SM= 1.94: min 0.1394 median 0.1506 max 0.1511 ms max/min 1.084
+SWEEP B= 32 S= 32768 nbSubSeq=1 CTAs=  256 CTAs/SM= 1.94: min 0.5864 median 0.5945 max 0.6137 ms max/min 1.047
+SWEEP B= 32 S= 65536 nbSubSeq=1 CTAs=  256 CTAs/SM= 1.94: min 1.1156 median 1.1724 max 1.2157 ms max/min 1.090

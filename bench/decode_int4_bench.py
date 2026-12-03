@@ -1,4 +1,4 @@
-"""Hopper INT4 decode kernel (kv4/cuda/decode_int4.cu, 11-10): correctness, then speed against FlashInfer fa2 BF16 and
+"""Hopper INT4 decode kernel (kv4_hopper/cuda/decode_int4.cu, 11-10): correctness, then speed against FlashInfer fa2 BF16 and
 FP8 (tensor cores) and our Triton int4a_tok, all in the same job at the same B and S.
 
 Bytes for the CUDA kernel: K and V codes plus (scale, zero) fp16 = 2 x 68 per token and kv head.
@@ -14,8 +14,8 @@ from pathlib import Path
 import torch
 
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
-from kv4.cuda import decode_int4 as di
-from kv4.formats import quantize
+from kv4_hopper.cuda import decode_int4 as di
+from kv4_hopper.formats import quantize
 
 HQ, HKV, D = 32, 8, 128
 SM = 1 / math.sqrt(D)
@@ -34,8 +34,8 @@ def make(b, s, fmt, seed=0):
 
 def bf16p_error(q, kq, vq, ref):
     """Error of an ordinary kernel that stores P in bf16 (as FlashAttention-style kernels do), for context."""
-    from kv4.cuda import kside
-    from kv4.formats import dequantize
+    from kv4_hopper.cuda import kside
+    from kv4_hopper.formats import dequantize
     qp, _ = kside.prep_q(q, kq.data.shape[1])
     qe = qp[:, :, :4].float() * kside.dim_factor(q.device)
     k, v = dequantize(kq).float(), dequantize(vq).float()
@@ -138,7 +138,7 @@ def main():
             except RuntimeError as ex:
                 print(f"flashinfer skipped: {str(ex).splitlines()[0][:120]}", flush=True)
             if b * s <= 32 * 16384:
-                from kv4.kernels import KERNELS
+                from kv4_hopper.kernels import KERNELS
                 seq = torch.full((b,), s, device="cuda", dtype=torch.int32)
                 kq2, vq2 = quantize_chunked(k, "int4a_tok"), quantize_chunked(v, "int4a_tok")
                 qb = q.to(torch.bfloat16)

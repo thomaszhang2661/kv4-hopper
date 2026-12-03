@@ -1,0 +1,8 @@
+# pkg-0.1: the sdist holds only the package (setuptools would otherwise add tests/test*.py; K2 12111179)
+include LICENSE NOTICE README_pypi.md
+prune tests
+prune bench
+prune docs
+prune paper
+prune results
+global-exclude __pycache__ *.py[cod] *.so

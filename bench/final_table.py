@@ -1,7 +1,7 @@
 """Final decode-attention comparison on one GPU (11-11): FlashInfer fa2 (tensor cores) BF16 / FP8 / NVFP4 against our
 CUDA kernels INT4 (asymmetric, centered), NVFP4, MXFP4, all in one job at the same B and S.
 
-Our times include the split merge kernel (kv4/cuda/merge.cu), which also produces the final (B, HQ, 128) bf16 output
+Our times include the split merge kernel (kv4_hopper/cuda/merge.cu), which also produces the final (B, HQ, 128) bf16 output
 as FlashInfer does; the best split count is chosen per shape. Bytes per token and kv head: BF16 512, FP8 256,
 NVFP4 144, MXFP4 136, INT4 (asym) 136.
 
@@ -18,9 +18,9 @@ import torch
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
 from bench.decode_fp4_bench import flashinfer_nvfp4
 from bench.decode_int4_bench import flashinfer_fns
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import decode_int4 as di
-from kv4.cuda import merge as mg
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_int4 as di
+from kv4_hopper.cuda import merge as mg
 
 HQ, HKV, D = 32, 8, 128
 SM = 1 / math.sqrt(D)

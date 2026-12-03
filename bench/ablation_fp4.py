@@ -21,9 +21,9 @@ from pathlib import Path
 import torch
 
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import decode_int4 as di
-from kv4.cuda import merge as mg
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_int4 as di
+from kv4_hopper.cuda import merge as mg
 
 HQ, HKV, D = 32, 8, 128
 SM = 1 / math.sqrt(D)

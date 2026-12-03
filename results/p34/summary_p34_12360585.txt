@@ -1,0 +1,29 @@
+host d4052 job 12360585 KV4_COMMIT=p34 04:04:17
+NVIDIA H200, 570.86.15
+TIME impl=ref_read B=32 S=16384 ms=0.1650 GB/s=3661 peak_frac=0.763 gpu=NVIDIA H200
+KINETO impl=ref_read B=32 S=16384 kernel=void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::fun grid=[1, 2304, 1] block=[512, 1, 1] registers_per_thread=32 shared_memory=2064 blocks_per_SM=17.454545974731445 warps_per_SM=279.2727355957031 est._achieved_occupancy_%=100
+TIME impl=cuda_nvfp4 B=32 S=16384 ms=0.1835 GB/s=3292 peak_frac=0.686 gpu=NVIDIA H200
+KINETO impl=cuda_nvfp4 B=32 S=16384 kernel=void (anonymous namespace)::decode_nvfp4_kernel<2, false, false, 0, false, 4, 7>(unsigned  grid=[1, 8, 32] block=[288, 1, 1] registers_per_thread=96 shared_memory=80416 blocks_per_SM=1.9393939971923828 warps_per_SM=17.454545974731445 est._achieved_occupancy_%=0
+TIME impl=fi_nvfp4 B=32 S=16384 ms=0.6755 GB/s=894 peak_frac=0.186 gpu=NVIDIA H200
+KINETO impl=fi_nvfp4 B=32 S=16384 kernel=void flashinfer::BatchPrefillWithPagedKVCacheKernel<true, flashinfer::KernelTraits<(flashi grid=[32, 1, 8] block=[32, 1, 4] registers_per_thread=255 shared_memory=73728 blocks_per_SM=1.9393939971923828 warps_per_SM=7.757575988769531 est._achieved_occupancy_%=0
+KINETO impl=fi_nvfp4 B=32 S=16384 kernel=void at::native::vectorized_elementwise_kernel<8, at::native::AUnaryFunctor<c10::BFloat16, grid=[128, 1, 1] block=[128, 1, 1] registers_per_thread=32 shared_memory=0 blocks_per_SM=0.9696969985961914 warps_per_SM=3.8787879943847656 est._achieved_occupancy_%=6
+TIME impl=fi_fp8 B=32 S=16384 ms=0.3996 GB/s=2687 peak_frac=0.560 gpu=NVIDIA H200
+KINETO impl=fi_fp8 B=32 S=16384 kernel=void flashinfer::BatchPrefillWithPagedKVCacheKernel<true, flashinfer::KernelTraits<(flashi grid=[32, 1, 8] block=[32, 1, 4] registers_per_thread=255 shared_memory=69632 blocks_per_SM=1.9393939971923828 warps_per_SM=7.757575988769531 est._achieved_occupancy_%=0
+KINETO impl=fi_fp8 B=32 S=16384 kernel=void at::native::vectorized_elementwise_kernel<8, at::native::AUnaryFunctor<c10::BFloat16, grid=[128, 1, 1] block=[128, 1, 1] registers_per_thread=32 shared_memory=0 blocks_per_SM=0.9696969985961914 warps_per_SM=3.8787879943847656 est._achieved_occupancy_%=6
+TIME impl=xqa_p16 B=32 S=16384 ms=0.2560 GB/s=4194 peak_frac=0.874 gpu=NVIDIA H200
+KINETO impl=xqa_p16 B=32 S=16384 kernel=kernel_mha(unsigned int, float, float const*, Vec<__nv_bfloat16, 128u>*, Vec<__nv_bfloat16 grid=[1, 1, 256] block=[128, 1, 3] registers_per_thread=44 shared_memory=35456 blocks_per_SM=1.9393939971923828 warps_per_SM=23.272727966308594 est._achieved_occupancy_%=36
+TIME impl=bd_int4 B=32 S=16384 ms=0.4685 GB/s=1217 peak_frac=0.254 gpu=NVIDIA H200
+KINETO impl=bd_int4 B=32 S=16384 kernel=void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::Col grid=[1, 16, 32] block=[256, 1, 1] registers_per_thread=255 shared_memory=87040 blocks_per_SM=3.8787879943847656 warps_per_SM=31.030303955078125 est._achieved_occupancy_%=0
+KINETO impl=bd_int4 B=32 S=16384 kernel=void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128 grid=[128, 1, 1] block=[256, 1, 1] registers_per_thread=46 shared_memory=17536 blocks_per_SM=0.9696969985961914 warps_per_SM=7.757575988769531 est._achieved_occupancy_%=12
+TIME impl=ours_nvfp4 B=32 S=16384 ms=0.7199 GB/s=839 peak_frac=0.175 gpu=NVIDIA H200
+KINETO impl=ours_nvfp4 B=32 S=16384 kernel=void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::Tenso grid=[256, 1, 1] block=[128, 1, 1] registers_per_thread=32 shared_memory=0 blocks_per_SM=1.9393939971923828 warps_per_SM=7.757575988769531 est._achieved_occupancy_%=12
+KINETO impl=ours_nvfp4 B=32 S=16384 kernel=_partial_4bit grid=[32, 8, 3] block=[128, 1, 1] registers_per_thread=187 shared_memory=57344 blocks_per_SM=5.818181991577148 warps_per_SM=23.272727966308594 est._achieved_occupancy_%=0
+KINETO impl=ours_nvfp4 B=32 S=16384 kernel=_combine grid=[1024, 1, 1] block=[128, 1, 1] registers_per_thread=22 shared_memory=2048 blocks_per_SM=7.757575988769531 warps_per_SM=31.030303955078125 est._achieved_occupancy_%=48
+uq sanity: relative L2 error 2.169e-03, max |out - ref| 1.412e-04, ref max 5.094e-02: ok
+TIME impl=uq_stock B=32 S=16384 ms=1.4565 GB/s=392 peak_frac=0.082 gpu=NVIDIA H200
+uq sanity: relative L2 error 2.169e-03, max |out - ref| 1.412e-04, ref max 5.094e-02: ok
+KINETO impl=uq_stock B=32 S=16384 kernel=void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::Tenso grid=[256, 1, 1] block=[128, 1, 1] registers_per_thread=32 shared_memory=0 blocks_per_SM=1.9393939971923828 warps_per_SM=7.757575988769531 est._achieved_occupancy_%=12
+KINETO impl=uq_stock B=32 S=16384 kernel=sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_al grid=[32, 4, 1] block=[64, 1, 1] registers_per_thread=80 shared_memory=6528 blocks_per_SM=0.9696969985961914 warps_per_SM=1.9393939971923828 est._achieved_occupancy_%=3
+KINETO impl=uq_stock B=32 S=16384 kernel=void at::native::vectorized_elementwise_kernel<8, at::native::ConvertToFloat8E4M3fnOp<floa grid=[128, 1, 1] block=[128, 1, 1] registers_per_thread=32 shared_memory=0 blocks_per_SM=0.9696969985961914 warps_per_SM=3.8787879943847656 est._achieved_occupancy_%=6
+KINETO impl=uq_stock B=32 S=16384 kernel=kernel_ultraquant_unified_attention_3d grid=[40, 8, 16] block=[64, 1, 1] registers_per_thread=166 shared_memory=8704 blocks_per_SM=38.787879943847656 warps_per_SM=77.57575988769531 est._achieved_occupancy_%=19
+KINETO impl=uq_stock B=32 S=16384 kernel=reduce_segments grid=[32, 32, 1] block=[128, 1, 1] registers_per_thread=32 shared_memory=2048 blocks_per_SM=7.757575988769531 warps_per_SM=31.030303955078125 est._achieved_occupancy_%=48

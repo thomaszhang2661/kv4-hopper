@@ -46,7 +46,7 @@ def child(name, shapes, out_dir):
     dt, _ = CONFIGS[name]
     seen = set()
     if dt == "ultraquant_4bit":
-        from kv4.cuda import decode_fp4 as df
+        from kv4_hopper.cuda import decode_fp4 as df
         real = df.ext()
 
         class Proxy:

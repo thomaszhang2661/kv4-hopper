@@ -25,8 +25,8 @@ from pathlib import Path
 
 import torch
 
-from kv4.formats import FORMATS, quantize
-from kv4.kernels import decode_triton as dt
+from kv4_hopper.formats import FORMATS, quantize
+from kv4_hopper.kernels import decode_triton as dt
 
 BUDGET = 132 * 4 * 32 * 1.98e9 / 4.8e12  # ~6.97 thread instructions per byte on H200
 INSTR = re.compile(r"/\*[0-9a-f]{4,}\*/\s+(@!?U?P\w+\s+)?([A-Z0-9_]+)(\.[A-Z0-9_.]+)?\s*([^;]*);")

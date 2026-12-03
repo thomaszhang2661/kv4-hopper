@@ -82,9 +82,10 @@ decoding. Tensor parallelism was checked for correctness only, at TP = 2. See Se
 
 | Path | Contents |
 |---|---|
-| `kv4/cuda/` | CUDA kernels and their PyTorch wrappers (JIT-built): `decode_fp4.cu`, `decode_int4.cu`, `store_fp4.cu` (cache write), `merge.cu` (split and sink merge), `kside.cu`, and the FP8-tensor-core variants (C1, C2) |
-| `kv4/formats.py`, `kv4/reference.py` | storage formats with reference dequantization; float32 reference attention |
-| `kv4/kernels/` | Triton baselines (BF16 and 4-bit) |
+| `kv4_hopper/cuda/` | CUDA kernels and their PyTorch wrappers (JIT-built): `decode_fp4.cu`, `decode_int4.cu`, `store_fp4.cu` (cache write), `merge.cu` (split and sink merge), `kside.cu`, and the FP8-tensor-core variants (C1, C2) |
+| `kv4_hopper/formats.py`, `kv4_hopper/reference.py` | storage formats with reference dequantization; float32 reference attention |
+| `kv4_hopper/kernels/` | Triton baselines (BF16 and 4-bit) |
+| `kv4_hopper/calib/` | calibration files bundled with the pip package (seven models) |
 | `integrations/vllm_plugin/` | the vLLM plugin (`kv4_vllm`) |
 | `baselines/` | bindings for baselines that are not pip packages (BitDecoding, vLLM PR #53060) |
 | `bench/` | kernel benchmarks, vLLM benchmarks, accuracy evaluations, analysis scripts |
@@ -95,6 +96,21 @@ decoding. Tensor parallelism was checked for correctness only, at TP = 2. See Se
 | `paper/` | LaTeX source of version 1, bibliography and figure script |
 
 ## Quick start
+
+On an H100 or H200, with vLLM 0.33:
+
+```bash
+pip install vllm==0.33.0 kv4-hopper
+vllm serve meta-llama/Llama-3.1-8B --kv-cache-dtype ultraquant_4bit --block-size 64
+python -m kv4_vllm.check --model meta-llama/Llama-3.1-8B   # needle check against a BF16 KV cache
+kv4-compare --model meta-llama/Llama-3.1-8B                # one decode step: vLLM FP8 KV vs the plugin
+kv4-bench                                                  # the report's kernel table on your GPU
+```
+
+The package ships the report's recipe as the default and calibration files for seven models; other models need
+`kv4-calibrate` first. Requirements, limits and options: [PyPI page](https://pypi.org/project/kv4-hopper/).
+
+### From the source tree
 
 ```bash
 python -m pytest -q tests/test_formats.py        # CPU: formats against the reference

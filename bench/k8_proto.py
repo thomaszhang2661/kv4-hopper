@@ -1,4 +1,4 @@
-"""11-21: C1 prototype (kv4/cuda/decode_fp4_k8.cu, K on FP8 tensor cores) against the current NVFP4 kernel.
+"""11-21: C1 prototype (kv4_hopper/cuda/decode_fp4_k8.cu, K on FP8 tensor cores) against the current NVFP4 kernel.
 
 1. Correctness: max abs error of each kernel against its FP32 reference (bench/real_kv_check.py style tolerance:
    ~2.5e-4 on random data), and for k8 also the error that q in E4M3 adds (reference with q exact vs q rounded).
@@ -16,10 +16,10 @@ from pathlib import Path
 import torch
 
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import decode_fp4_k8 as k8
-from kv4.cuda import merge as mg
-from kv4.formats import quantize
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_fp4_k8 as k8
+from kv4_hopper.cuda import merge as mg
+from kv4_hopper.formats import quantize
 
 HQ, HKV, D = 32, 8, 128
 SM = 1 / math.sqrt(D)

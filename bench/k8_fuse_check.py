@@ -16,9 +16,9 @@ import os
 
 import torch
 
-from kv4.cuda import decode_fp4_k8 as k8
-from kv4.cuda import merge as mg
-from kv4.formats import quantize
+from kv4_hopper.cuda import decode_fp4_k8 as k8
+from kv4_hopper.cuda import merge as mg
+from kv4_hopper.formats import quantize
 
 D = 128
 SM = 1 / math.sqrt(D)

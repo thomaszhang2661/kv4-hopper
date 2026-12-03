@@ -1,3 +1,56 @@
+# pkg-0.1: the PyPI package `kv4-hopper` (docs/drafts/pip_package_plan_11-24.md). The research code (bench/, slurm/,
+# tests/) runs from the checkout with the repo on PYTHONPATH as before; only kv4_hopper (kernels, formats, bundled
+# calibrations) and kv4_vllm (the plugin) go into the package. Kernels: prebuilt into the wheel when KV4_BUILD_EXT=1
+# (setup.py), otherwise JIT-built at first use from the shipped .cu sources (sdist).
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kv4-hopper"
+version = "0.2.0"
+description = "Fast 4-bit (NVFP4) KV-cache decoding for vLLM on Hopper GPUs (H100 / H200)"
+readme = "README_pypi.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Jian Zhang" }]
+requires-python = ">=3.11,<3.15"   # 11-30: as vllm==0.33.0 (Requires-Python >=3.11,<3.15)
+dependencies = ["vllm>=0.33.0,<0.34"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+calib = ["transformers", "datasets"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2611.30027"
+Source = "https://github.com/thomaszhang2661/kv4-hopper"
+Issues = "https://github.com/thomaszhang2661/kv4-hopper/issues"
+
+[project.scripts]
+kv4-calibrate = "kv4_vllm.calibrate:main"
+kv4-compare = "kv4_vllm.compare:main"
+kv4-bench = "kv4_vllm.bench:main"   # 0.2.0: the paper's kernel table (tab:fa4) on this GPU
+
+[project.entry-points."vllm.general_plugins"]
+kv4_hopper = "kv4_vllm:register"
+
+[tool.setuptools]
+packages = ["kv4_hopper", "kv4_hopper.cuda", "kv4_hopper.calib", "kv4_vllm"]
+package-dir = { "kv4_hopper" = "kv4_hopper", "kv4_vllm" = "integrations/vllm_plugin/kv4_vllm" }
+include-package-data = false
+
+[tool.setuptools.package-data]
+"kv4_hopper.cuda" = ["decode_fp4.cu", "store_fp4.cu", "merge.cu", "decode_fp4_k8.cu", "common.cuh"]
+"kv4_hopper.calib" = ["*.pt", "manifest.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "integrations/vllm_plugin"]

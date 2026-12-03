@@ -16,11 +16,11 @@ if [ "$ENV" = vllm ]; then
   module load cuda/13.2.0 2>/dev/null || true
   source /scratch/$USER/envs/vllm/bin/activate
   export TORCH_EXTENSIONS_DIR=/scratch/$USER/torch_ext_vllm$([ "$(basename $SLURM_SUBMIT_DIR)" = kv4-hopper ] || echo _$(basename $SLURM_SUBMIT_DIR))
-  exts="kv4.cuda.store_fp4 kv4.cuda.decode_fp4 kv4.cuda.merge"
+  exts="kv4_hopper.cuda.store_fp4 kv4_hopper.cuda.decode_fp4 kv4_hopper.cuda.merge"
 else
   module load cuda/12.8.0 2>/dev/null || true
   source /scratch/$USER/envs/kv4base/bin/activate
-  exts="kv4.cuda.store_fp4 kv4.cuda.decode_fp4 kv4.cuda.merge kv4.cuda.decode_int4 pr53060"
+  exts="kv4_hopper.cuda.store_fp4 kv4_hopper.cuda.decode_fp4 kv4_hopper.cuda.merge kv4_hopper.cuda.decode_int4 pr53060"
 fi
 export PYTHONPATH=$SLURM_SUBMIT_DIR TORCH_CUDA_ARCH_LIST=9.0a MAX_JOBS=16
 echo "KV4_COMMIT=${KV4_COMMIT:-unset} env $ENV nvcc $(nvcc --version | tail -1)"

@@ -3,9 +3,9 @@ import math
 import pytest
 import torch
 
-from kv4.formats import (E2M1_GRID, FORMATS, dequantize, e2m1_decode, e2m1_encode, hadamard_matrix, pack_nibbles,
+from kv4_hopper.formats import (E2M1_GRID, FORMATS, dequantize, e2m1_decode, e2m1_encode, hadamard_matrix, pack_nibbles,
                          quantize, rotate, unpack_nibbles)
-from kv4.reference import decode_attention_ref
+from kv4_hopper.reference import decode_attention_ref
 
 
 def test_e2m1_codes_round_trip():
@@ -138,7 +138,7 @@ def test_asymmetric_int4_hits_both_ends_of_the_range():
 def test_mx_c_family_matches_uq_and_ocp():
     """s = 2^round(log2(c amax)): c = 0.156 is UltraQuant's rule exactly; c = 0.177 is OCP's floor(log2 amax) - 2
     except where frac(log2 amax) falls in [0.498, 0.5) (0.177 vs the exact 1 / (4 sqrt 2))."""
-    from kv4.formats import quantize
+    from kv4_hopper.formats import quantize
     x = torch.randn(64, 1024, 128) * torch.rand(64, 1024, 1) * 3
     assert torch.equal(quantize(x, "mxfp4_c0.156").scales, quantize(x, "mxfp4_uq").scales)
     assert torch.equal(quantize(x, "mxfp4_c0.156_h").data, quantize(x, "mxfp4_uq_h").data)

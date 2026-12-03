@@ -5,7 +5,7 @@ fallback:
 
 | Part | Stock UltraQuant on NVIDIA | This plugin |
 |---|---|---|
-| cache write | Triton | `kv4/cuda/store_fp4.cu`, a per-(page, head) layout for the tensor cores |
+| cache write | Triton | `kv4_hopper/cuda/store_fp4.cu`, a per-(page, head) layout for the tensor cores |
 | decode | Triton unified attention | `decode_fp4_paged` (wgmma, TMA) + split merge (with the BF16 sinks) |
 | prefill | FlashAttention-2 | FlashAttention-3 in BF16 |
 | continued prefill | Triton / dequantization + FlashAttention | dequantization of our pages + FlashAttention |

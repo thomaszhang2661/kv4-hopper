@@ -1,0 +1,9 @@
+impl            kernels inst/value  inst/B static budget    BW issue util issue cap  top opcodes per value
+fi_nvfp4              2       8.29   14.74    nan   211%  nan%       nan%       47%  PRMT 1.63, IMAD 1.30, LOP3 0.73, F2FP 0.66, SHFL 0.51, HMUL2 0.50, LDS 0.39, HADD2 0.38, SHF 0.36, HMMA 0.26
+                   14.73 inst/B     256 blocks  void flashinfer::BatchPrefillWithPagedKVCacheKernel<true, flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16
+                    0.00 inst/B     128 blocks  void at::native::vectorized_elementwise_kernel<8, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10:
+fi_fp8                2       5.79    5.79    nan    83%  nan%       nan%      100%  LOP3 1.07, IMAD 0.99, PRMT 0.88, SHFL 0.63, HMUL2 0.50, LEA 0.26, HMMA 0.26, FMUL 0.14, ISETP 0.13, LDC 0.13
+                    5.79 inst/B     256 blocks  void flashinfer::BatchPrefillWithPagedKVCacheKernel<true, flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16
+                    0.00 inst/B     128 blocks  void at::native::vectorized_elementwise_kernel<8, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10:
+fi_bf16               1       2.64    1.32    nan    19%  nan%       nan%      100%  IMAD 0.42, FMUL 0.27, HMMA 0.26, IADD3 0.23, LOP3 0.16, LDC 0.16, LDSM 0.16, SHF 0.15, LDGSTS 0.13, ISETP 0.12
+                    1.32 inst/B     256 blocks  void flashinfer::BatchPrefillWithPagedKVCacheKernel<true, flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16

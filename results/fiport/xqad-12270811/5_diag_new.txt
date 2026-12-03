@@ -1,0 +1,34 @@
+== xqa_diag tree=b2ba4f87 torch=2.14.1+cu126
+-- fresh
+fresh r0                     32x16384 p16  0.2607 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r0                     32x16384 p32  0.2952 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r0                     32x16384 p64  0.3023 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r0                     32x16384 p128 0.3022 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r0 ctl                 128x16384 p128 0.9925 ms  k=0x14ac40000000 v=0x14abc0000000 k%2M=0x0 v%2M=0x0
+fresh r0 ctl                 8x65536 p64  0.4013 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r1                     32x16384 p16  0.2846 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r1                     32x16384 p32  0.2816 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r1                     32x16384 p64  0.2978 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r1                     32x16384 p128 0.2976 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r1 ctl                 128x16384 p128 1.0002 ms  k=0x14ac40000000 v=0x14abc0000000 k%2M=0x0 v%2M=0x0
+fresh r1 ctl                 8x65536 p64  0.3994 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r2                     32x16384 p16  0.2964 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r2                     32x16384 p32  0.2959 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r2                     32x16384 p64  0.2967 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r2                     32x16384 p128 0.3025 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+fresh r2 ctl                 128x16384 p128 0.9964 ms  k=0x14ac40000000 v=0x14abc0000000 k%2M=0x0 v%2M=0x0
+fresh r2 ctl                 8x65536 p64  0.4024 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+-- placement (pad allocated before the cache, kept during timing)
+pad 0 MiB                    32x16384 p16  0.2921 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+pad 1 MiB                    32x16384 p16  0.2899 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+pad 2 MiB                    32x16384 p16  0.2922 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+pad 3 MiB                    32x16384 p16  0.2777 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+pad 64 MiB                   32x16384 p16  0.2644 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+pad 1024 MiB                 32x16384 p16  0.2991 ms  k=0x14ad20000000 v=0x14ad00000000 k%2M=0x0 v%2M=0x0
+pad 4096 MiB                 32x16384 p16  0.2890 ms  k=0x14ac60000000 v=0x14ac40000000 k%2M=0x0 v%2M=0x0
+pad 16384 MiB                32x16384 p16  0.2762 ms  k=0x14a960000000 v=0x14a940000000 k%2M=0x0 v%2M=0x0
+-- workspace allocated after the cache
+ws-after r0                  32x16384 p16  0.2748 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+ws-after r1                  32x16384 p16  0.2847 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+ws-after r2                  32x16384 p16  0.2710 ms  k=0x14ad60000000 v=0x14ad40000000 k%2M=0x0 v%2M=0x0
+== xqa_diag done

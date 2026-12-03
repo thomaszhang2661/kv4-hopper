@@ -17,9 +17,9 @@ import torch
 from bench.bench_decode import quantize_chunked, timeit
 from bench.decode_fp4_bench import flashinfer_nvfp4  # noqa: F401  (kept importable together)
 from bench.decode_int4_bench import flashinfer_fns
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import merge as mg
-from kv4.formats import rotate
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import merge as mg
+from kv4_hopper.formats import rotate
 
 H, HQ, HKV, D, FF, V, LAYERS, NS = 4096, 32, 8, 128, 14336, 128256, 32, 4
 SM = 1 / math.sqrt(D)

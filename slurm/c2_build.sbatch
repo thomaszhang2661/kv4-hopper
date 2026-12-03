@@ -33,9 +33,9 @@ if [ "$ENV" = kv4base ]; then
     obj=/tmp/c2_${USER}_${SLURM_JOB_ID}_k8_$v.o
     echo "==== ptxas decode_fp4_k8.cu C2V=$v"
     nvcc -std=c++20 -O3 --expt-relaxed-constexpr -gencode=arch=compute_90a,code=sm_90a --use_fast_math -lineinfo \
-      -Xptxas=-v,-warn-spills,-warn-lmem-usage -Ikv4/cuda $INC -DC2V=$v \
+      -Xptxas=-v,-warn-spills,-warn-lmem-usage -Ikv4_hopper/cuda $INC -DC2V=$v \
       -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ \
-      -DTORCH_EXTENSION_NAME=probe -D_GLIBCXX_USE_CXX11_ABI=1 -c kv4/cuda/decode_fp4_k8.cu -o $obj 2>&1 \
+      -DTORCH_EXTENSION_NAME=probe -D_GLIBCXX_USE_CXX11_ABI=1 -c kv4_hopper/cuda/decode_fp4_k8.cu -o $obj 2>&1 \
       | grep -i -E "Compiling entry|registers|spill|lmem|serializ|Performance|error|warning" | grep -v "^$" | demangle
     if [ -f $obj ]; then
       out=logs/sass-$SLURM_JOB_ID-c2v$v; mkdir -p $out
@@ -48,14 +48,14 @@ if [ "$ENV" = kv4base ]; then
     fi
   done
   echo "==== ptxas store_fp4.cu"
-  nvcc -std=c++20 -O3 -gencode=arch=compute_90a,code=sm_90a -Xptxas=-v,-warn-spills -Ikv4/cuda $INC \
-    -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -DTORCH_EXTENSION_NAME=probe -D_GLIBCXX_USE_CXX11_ABI=1 -c kv4/cuda/store_fp4.cu \
+  nvcc -std=c++20 -O3 -gencode=arch=compute_90a,code=sm_90a -Xptxas=-v,-warn-spills -Ikv4_hopper/cuda $INC \
+    -U__CUDA_NO_BFLOAT16_CONVERSIONS__ -DTORCH_EXTENSION_NAME=probe -D_GLIBCXX_USE_CXX11_ABI=1 -c kv4_hopper/cuda/store_fp4.cu \
     -o /tmp/c2_${USER}_${SLURM_JOB_ID}_st.o 2>&1 | grep -i -E "Compiling entry|registers|spill|error|warning" | demangle
   rm -f /tmp/c2_${USER}_${SLURM_JOB_ID}_st.o
 fi
 echo "==== prebuild JIT extensions into $TORCH_EXTENSIONS_DIR"
 export PYTHONPATH=$SLURM_SUBMIT_DIR TORCH_CUDA_ARCH_LIST=9.0a MAX_JOBS=16
-for e in kv4.cuda.decode_fp4_k8 kv4.cuda.store_fp4 kv4.cuda.decode_fp4 kv4.cuda.merge; do
+for e in kv4_hopper.cuda.decode_fp4_k8 kv4_hopper.cuda.store_fp4 kv4_hopper.cuda.decode_fp4 kv4_hopper.cuda.merge; do
   python -c "import importlib; importlib.import_module('$e').ext()" > /dev/null 2>logs/c2build-$SLURM_JOB_ID-$e.err \
     && echo "BUILD $e ok" || { echo "BUILD $e: import failed (expected on a CPU node if the build itself passed)"; grep -E "error|Error" logs/c2build-$SLURM_JOB_ID-$e.err | head -8; }
 done

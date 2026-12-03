@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 *.pt
 !results/calib/*.pt
+!kv4_hopper/calib/*.pt
 results/*_text.jsonl
 # raw vllm bench serve request logs (up to 180 MB each) are not committed; only the summary tables are
 results/vllm_serve/*.json

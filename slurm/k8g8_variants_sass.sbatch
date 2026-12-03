@@ -17,9 +17,9 @@ VARIANTS=${VARIANTS:-0 1 2 3 7}
 for v in $VARIANTS; do
   ( obj=/tmp/g8v_${USER}_${SLURM_JOB_ID}_$v.o
     nvcc -std=c++20 -O3 --expt-relaxed-constexpr -gencode=arch=compute_90a,code=sm_90a --use_fast_math -lineinfo \
-      -DK8V=$v -Xptxas=-v,-warn-spills -Ikv4/cuda $INC \
+      -DK8V=$v -Xptxas=-v,-warn-spills -Ikv4_hopper/cuda $INC \
       -U__CUDA_NO_HALF_OPERATORS__ -U__CUDA_NO_HALF_CONVERSIONS__ -U__CUDA_NO_HALF2_OPERATORS__ \
-      -DTORCH_EXTENSION_NAME=probe -D_GLIBCXX_USE_CXX11_ABI=1 -c kv4/cuda/decode_fp4_k8.cu -o $obj > logs/g8v-$SLURM_JOB_ID-$v.ptxas 2>&1
+      -DTORCH_EXTENSION_NAME=probe -D_GLIBCXX_USE_CXX11_ABI=1 -c kv4_hopper/cuda/decode_fp4_k8.cu -o $obj > logs/g8v-$SLURM_JOB_ID-$v.ptxas 2>&1
     out=logs/sass-$SLURM_JOB_ID-v$v; mkdir -p $out
     cuobjdump -sass $obj | awk -v d=$out '
       /Function : / { n++; f = d "/" n ".sass"; print n, $3 >> (d "/index.txt") }

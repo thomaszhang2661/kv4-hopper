@@ -1,0 +1,32 @@
+== results/sm_scale/kv4sms-12357696.out
+host d4054 job 12357696 KV4_COMMIT=smscale 02:28:28
+NVIDIA H200, 570.86.15, 1980 MHz, 700.00 W
+TIME impl=ref_read B=32 S=16384 sms=all ms=0.1650 GB/s=3661 peak_frac=0.763 gpu=NVIDIA H200
+TIME impl=ref_read B=32 S=16384 sms=128 ms=0.1648 GB/s=3666 peak_frac=0.764 gpu=NVIDIA H200
+TIME impl=ref_read B=32 S=16384 sms=96 ms=0.1749 GB/s=3452 peak_frac=0.719 gpu=NVIDIA H200
+TIME impl=ref_read B=32 S=16384 sms=64 ms=0.1982 GB/s=3047 peak_frac=0.635 gpu=NVIDIA H200
+TIME impl=ref_read B=32 S=16384 sms=32 ms=0.3305 GB/s=1827 peak_frac=0.381 gpu=NVIDIA H200
+TIME impl=cuda_nvfp4 B=32 S=16384 sms=all ms=0.1835 GB/s=3292 peak_frac=0.686 gpu=NVIDIA H200
+TIME impl=cuda_nvfp4 B=32 S=16384 sms=128 ms=0.1839 GB/s=3284 peak_frac=0.684 gpu=NVIDIA H200
+TIME impl=cuda_nvfp4 B=32 S=16384 sms=96 ms=0.2652 GB/s=2278 peak_frac=0.474 gpu=NVIDIA H200
+TIME impl=cuda_nvfp4 B=32 S=16384 sms=64 ms=0.3332 GB/s=1812 peak_frac=0.378 gpu=NVIDIA H200
+TIME impl=cuda_nvfp4 B=32 S=16384 sms=32 ms=0.6495 GB/s=930 peak_frac=0.194 gpu=NVIDIA H200
+TIME impl=fi_nvfp4 B=32 S=16384 sms=all ms=0.6745 GB/s=895 peak_frac=0.187 gpu=NVIDIA H200
+TIME impl=xqa_p16 B=32 S=16384 sms=all ms=0.2559 GB/s=4196 peak_frac=0.874 gpu=NVIDIA H200
+TIME impl=xqa_p16 B=32 S=16384 sms=128 ms=0.2570 GB/s=4179 peak_frac=0.871 gpu=NVIDIA H200
+TIME impl=xqa_p16 B=32 S=16384 sms=96 ms=0.2757 GB/s=3894 peak_frac=0.811 gpu=NVIDIA H200
+TIME impl=xqa_p16 B=32 S=16384 sms=64 ms=0.4069 GB/s=2639 peak_frac=0.550 gpu=NVIDIA H200
+TIME impl=xqa_p16 B=32 S=16384 sms=32 ms=0.6930 GB/s=1549 peak_frac=0.323 gpu=NVIDIA H200
+ref_read:
+fi_nvfp4:
+xqa_p16:
+cuda_nvfp4:
+== results/sm_scale/kv4sms2-12357918.out
+host d4054 job 12357918 KV4_COMMIT=smscale2 02:48:04
+NVIDIA H200, 570.86.15, 1980 MHz, 700.00 W
+TIME impl=fi_nvfp4 B=32 S=16384 sms=all ms=0.6717 GB/s=899 peak_frac=0.187 gpu=NVIDIA H200
+TIME impl=fi_nvfp4 B=32 S=16384 sms=128 ms=0.6674 GB/s=905 peak_frac=0.189 gpu=NVIDIA H200
+TIME impl=fi_nvfp4 B=32 S=16384 sms=96 ms=1.1371 GB/s=531 peak_frac=0.111 gpu=NVIDIA H200
+TIME impl=fi_nvfp4 B=32 S=16384 sms=64 ms=1.2731 GB/s=474 peak_frac=0.099 gpu=NVIDIA H200
+TIME impl=fi_nvfp4 B=32 S=16384 sms=32 ms=2.5202 GB/s=240 peak_frac=0.050 gpu=NVIDIA H200
+fi_nvfp4:  all 0.6717 ms (S 1.00)  32 2.5202 ms (S 3.75)  64 1.2731 ms (S 1.90)  96 1.1371 ms (S 1.69)  128 0.6674 ms (S 0.99)

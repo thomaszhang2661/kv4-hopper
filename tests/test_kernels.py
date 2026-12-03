@@ -1,4 +1,4 @@
-"""Every kernel in kv4.kernels.KERNELS against the float32 reference (GPU only)."""
+"""Every kernel in kv4_hopper.kernels.KERNELS against the float32 reference (GPU only)."""
 
 import math
 
@@ -7,9 +7,9 @@ import torch
 
 pytest.importorskip("triton")  # the Triton kernels; CPU-only machines (CI, laptops) skip this file
 
-from kv4.formats import quantize  # noqa: E402
-from kv4.kernels import KERNELS  # noqa: E402
-from kv4.reference import decode_attention_ref
+from kv4_hopper.formats import quantize  # noqa: E402
+from kv4_hopper.kernels import KERNELS  # noqa: E402
+from kv4_hopper.reference import decode_attention_ref
 
 cuda = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
 

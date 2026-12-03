@@ -1,0 +1,39 @@
+NVIDIA H200, 570.86.15, 143771 MiB
+NVIDIA H200
+test Z Hq=1 Hkv=1: 0 of 1 query heads exact (right head, 128/128 tokens)
+   q head 0: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 1.21e-02, sum p 1.0000
+test Z Hq=8 Hkv=8: 0 of 8 query heads exact (right head, 128/128 tokens)
+   q head 0: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 1.21e-02, sum p 1.0000
+   q head 1: kv head 1, params from head 0 (slope 0.281), 2/128 tokens map to themselves, first 16 [46, 46, 46, 46, 47, 47, 47, 48, 48, 48, 48, 49, 49, 49, 50, 50], max residual 1.54e-02, sum p 1.0000
+   q head 2: kv head 2, params from head 0 (slope 0.313), 2/128 tokens map to themselves, first 16 [44, 44, 44, 45, 45, 45, 46, 46, 46, 46, 47, 47, 47, 48, 48, 48], max residual 1.48e-02, sum p 1.0000
+   q head 3: kv head 3, params from head 0 (slope 0.344), 2/128 tokens map to themselves, first 16 [42, 42, 42, 43, 43, 43, 44, 44, 44, 45, 45, 45, 46, 46, 46, 47], max residual 1.54e-02, sum p 0.9999
+test Z Hq=32 Hkv=8: 0 of 32 query heads exact (right head, 128/128 tokens)
+   q head 0: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 1.21e-02, sum p 1.0000
+   q head 1: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 1.21e-02, sum p 1.0000
+   q head 2: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 1.21e-02, sum p 1.0000
+   q head 3: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 1.21e-02, sum p 1.0000
+test Z Hq=8 Hkv=8 block 2: 0 of 8 query heads exact (right head, 128/128 tokens)
+   q head 0: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 1.21e-02, sum p 0.9857
+   q head 1: kv head 1, params from head 0 (slope 0.281), 2/128 tokens map to themselves, first 16 [46, 46, 46, 46, 47, 47, 47, 48, 48, 48, 48, 49, 49, 49, 50, 50], max residual 1.53e-02, sum p 0.9863
+   q head 2: kv head 2, params from head 0 (slope 0.313), 2/128 tokens map to themselves, first 16 [44, 44, 44, 45, 45, 45, 46, 46, 46, 46, 47, 47, 47, 48, 48, 48], max residual 1.49e-02, sum p 0.9868
+   q head 3: kv head 3, params from head 0 (slope 0.344), 2/128 tokens map to themselves, first 16 [42, 42, 42, 43, 43, 43, 44, 44, 44, 45, 45, 45, 46, 46, 46, 47], max residual 1.54e-02, sum p 0.9875
+test S Hq=1 Hkv=1: 0 of 1 query heads exact (right head, 128/128 tokens)
+   q head 0: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 3.15e-03, sum p 1.0000
+test S Hq=8 Hkv=8: 0 of 8 query heads exact (right head, 128/128 tokens)
+   q head 0: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 3.15e-03, sum p 1.0000
+   q head 1: kv head 1, params from head 0 (slope 0.281), 2/128 tokens map to themselves, first 16 [46, 46, 46, 46, 47, 47, 47, 48, 48, 48, 48, 49, 49, 49, 50, 50], max residual 3.88e-03, sum p 1.0000
+   q head 2: kv head 2, params from head 0 (slope 0.313), 2/128 tokens map to themselves, first 16 [44, 44, 44, 45, 45, 45, 45, 46, 46, 46, 47, 47, 47, 48, 48, 48], max residual 3.89e-03, sum p 1.0000
+   q head 3: kv head 3, params from head 0 (slope 0.344), 2/128 tokens map to themselves, first 16 [42, 42, 42, 43, 43, 43, 44, 44, 44, 45, 45, 45, 46, 46, 46, 47], max residual 3.86e-03, sum p 1.0000
+test S Hq=32 Hkv=8: 0 of 32 query heads exact (right head, 128/128 tokens)
+   q head 0: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 3.15e-03, sum p 1.0000
+   q head 1: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 3.15e-03, sum p 1.0000
+   q head 2: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 3.15e-03, sum p 1.0000
+   q head 3: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 3.15e-03, sum p 1.0000
+test S Hq=8 Hkv=8 block 2: 0 of 8 query heads exact (right head, 128/128 tokens)
+   q head 0: kv head 0, params from head 0 (slope 0.250), 2/128 tokens map to themselves, first 16 [48, 48, 48, 48, 49, 49, 49, 49, 50, 50, 50, 50, 51, 51, 51, 51], max residual 3.20e-03, sum p 0.6599
+   q head 1: kv head 1, params from head 0 (slope 0.281), 2/128 tokens map to themselves, first 16 [46, 46, 46, 46, 47, 47, 47, 48, 48, 48, 48, 49, 49, 49, 50, 50], max residual 3.89e-03, sum p 0.6792
+   q head 2: kv head 2, params from head 0 (slope 0.313), 2/128 tokens map to themselves, first 16 [44, 44, 44, 45, 45, 45, 46, 46, 46, 46, 47, 47, 47, 48, 48, 48], max residual 3.85e-03, sum p 0.6981
+   q head 3: kv head 3, params from head 0 (slope 0.344), 2/128 tokens map to themselves, first 16 [42, 42, 42, 43, 43, 43, 44, 44, 44, 45, 45, 45, 46, 46, 46, 47], max residual 3.88e-03, sum p 0.7164
+random K/V reference, Hq=8 Hkv=8, S=1024: err mean 1.233e-01, |ref| mean 4.181e-02
+random K/V reference, Hq=32 Hkv=8, S=1024: err mean 1.609e-01, |ref| mean 4.062e-02
+LAYOUT TEST DONE

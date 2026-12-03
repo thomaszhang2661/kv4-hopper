@@ -1,0 +1,14 @@
+NVIDIA H200 2.14.1+cu126
+/scratch/$USER/envs/kv4base/lib/python3.11/site-packages/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+B=  1 S= 16384 page= 64: min 0.0204  median 0.0204  max 0.0206 ms  (max/min 1.009, 10 calls)
+B=  8 S= 65536 page= 64: min 0.3971  median 0.3973  max 0.3974 ms  (max/min 1.001, 10 calls)
+B= 16 S=131072 page= 64: min 1.5467  median 1.5652  max 1.5691 ms  (max/min 1.014, 10 calls)
+/scratch/$USER/envs/kv4base/lib/python3.11/site-packages/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+B= 32 S= 16384 page= 16: min 0.2664  median 0.2851  max 0.3425 ms  (max/min 1.285, 10 calls)
+B= 32 S= 16384 page= 64: min 0.2824  median 0.2914  max 0.3023 ms  (max/min 1.070, 10 calls)
+B=128 S= 16384 page= 64: min 1.0203  median 1.0336  max 1.0497 ms  (max/min 1.029, 10 calls)
+/scratch/$USER/envs/kv4base/lib/python3.11/site-packages/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+B=128 S= 16384 page=128: min 0.9935  median 0.9991  max 1.0745 ms  (max/min 1.082, 10 calls)

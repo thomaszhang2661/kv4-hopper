@@ -103,7 +103,9 @@ def make_trial(task, tok, L, rng, wiki):
     raise ValueError(task)
 
 
-def generate(model, x, kf, vf, mode, new, Cache, sink=0):
+def generate(model, x, kf, vf, mode, new, Cache, sink=0, keep=None):
+    """keep (11-29): {layer: (kv head list, "bf16" | "fp8")}: those heads' K stay BF16 (or FP8, one scale per layer
+    over the kept heads) while every other head gets `kf`; decode mode only."""
     with torch.no_grad():
         if mode == "all":
             cache = Cache(kf, vf, sink)
@@ -117,8 +119,13 @@ def generate(model, x, kf, vf, mode, new, Cache, sink=0):
                 if kf is not None and kf.endswith("~s"):  # K mean over the prompt (after the sink), kept for decode
                     mu = layer.keys[:, :, sink:].float().mean(2, keepdim=True)
                     cache.kmu[li] = mu
+                k0 = layer.keys
                 layer.keys, layer.values = fake(layer.keys, kf, sink, mu), fake(layer.values, vf, sink)
+                if keep and li in keep and kf is not None:
+                    hs, kfm = keep[li]
+                    layer.keys[:, hs] = k0[:, hs] if kfm == "bf16" else fake(k0[:, hs], "fp8", sink)
             cache.kfmt, cache.vfmt = kf, vf
+            cache.keep = keep
         gen = []
         nxt = out.logits[:, -1].argmax(-1, keepdim=True)
         for _ in range(new):
@@ -139,6 +146,8 @@ def main():
     p.add_argument("--trials", type=int, default=20)
     p.add_argument("--first", type=int, default=0, help="index of the first trial (to extend an earlier run)")
     p.add_argument("--out", required=True)
+    p.add_argument("--keep-heads", default=None, help="11-29: file of 'layer kv_head' lines whose K stays high precision")
+    p.add_argument("--keep-fmt", choices=["bf16", "fp8"], default="bf16")
     p.add_argument("--yarn", type=float, default=0.0,
                    help="YaRN factor over the native window (Qwen3: 4 -> 131072 positions, as its model card says)")
     p.add_argument("--yarn-native", type=int, default=32768)
@@ -163,6 +172,16 @@ def main():
     from datasets import load_dataset
     wiki = tok("\n\n".join(load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")["text"]),
                add_special_tokens=False).input_ids
+    keep, ktag = None, ""
+    if args.keep_heads:  # 11-29: "layer kv_head" per line (# comments allowed)
+        keep = {}
+        for ln in open(args.keep_heads):
+            ln = ln.split("#")[0].split()
+            if len(ln) == 2:
+                keep.setdefault(int(ln[0]), []).append(int(ln[1]))
+        keep = {li: (sorted(hs), args.keep_fmt) for li, hs in keep.items()}
+        ktag = f"+keep{sum(len(h) for h, _ in keep.values())}{args.keep_fmt}"
+        print(f"keep {ktag[5:]}: {sum(len(h) for h, _ in keep.values())} KV heads in {len(keep)} layers, from {args.keep_heads}", flush=True)
     Cache = make_cache_cls()
     lens = [int(x) for x in args.lens.split(",")]
     print(f"{args.model} RULER-lite, mode {args.mode}, tasks {args.tasks}, lens {lens}, {args.trials} trials, "
@@ -181,13 +200,13 @@ def main():
                 score = 0.0
                 for i, (ids, refs) in zip(idx, trials):
                     x = torch.tensor([ids], device="cuda")
-                    text = tok.decode(generate(model, x, kf, vf, args.mode, NEW[task], Cache, int(sk or 0)))
+                    text = tok.decode(generate(model, x, kf, vf, args.mode, NEW[task], Cache, int(sk or 0), keep))
                     s = sum(r.lower() in text.lower() for r in refs) / len(refs)
                     score += s
-                    rows.append(dict(model=args.model, mode=args.mode, task=task, ctx=L, config=name, trial=i,
+                    rows.append(dict(model=args.model, mode=args.mode, task=task, ctx=L, config=name + ktag, trial=i,
                                      score=f"{s:.2f}", prompt_tokens=len(ids),
                                      output=text.strip().replace("\n", " ")[:80], commit=commit))
-                print(f"{task:10s} ctx {L:6d} {name:12s} mode {args.mode:6s}: {score / len(trials):6.1%} "
+                print(f"{task:10s} ctx {L:6d} {name + ktag:12s} mode {args.mode:6s}: {score / len(trials):6.1%} "
                       f"({time.time() - t0:.0f} s)", flush=True)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", newline="") as f:

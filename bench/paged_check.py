@@ -1,4 +1,4 @@
-"""Paged, variable-length NVFP4 / MXFP4 decode (kv4/cuda/decode_fp4.cu PAGED, 11-11): correctness with ragged
+"""Paged, variable-length NVFP4 / MXFP4 decode (kv4_hopper/cuda/decode_fp4.cu PAGED, 11-11): correctness with ragged
 lengths, shuffled 64-token pages and poisoned tail bytes; speed against the dense kernel.
 
     python bench/paged_check.py
@@ -10,9 +10,9 @@ import sys
 import torch
 
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import decode_int4 as di
-from kv4.formats import dequantize, quantize
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_int4 as di
+from kv4_hopper.formats import dequantize, quantize
 
 HQ, HKV, D = 32, 8, 128
 SM = 1 / math.sqrt(D)

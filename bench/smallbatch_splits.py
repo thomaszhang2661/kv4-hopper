@@ -30,9 +30,9 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bench.bench_decode import timeit  # noqa: E402
-from kv4.cuda import decode_fp4 as df  # noqa: E402
-from kv4.cuda import merge as mg  # noqa: E402
-from kv4.cuda.store_fp4 import StoreNVFP4  # noqa: E402
+from kv4_hopper.cuda import decode_fp4 as df  # noqa: E402
+from kv4_hopper.cuda import merge as mg  # noqa: E402
+from kv4_hopper.cuda.store_fp4 import StoreNVFP4  # noqa: E402
 import profile_trace as pt  # noqa: E402
 
 HQ, HKV, D, G, L, NSK = 32, 8, 128, 4, 32, 4

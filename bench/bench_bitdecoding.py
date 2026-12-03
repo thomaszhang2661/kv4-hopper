@@ -26,8 +26,8 @@ import torch
 
 from baselines.bitdecoding.build import BITDECODING_COMMIT, load
 from bench.bench_decode import quantize_chunked, timeit
-from kv4.formats import FORMATS
-from kv4.kernels import KERNELS
+from kv4_hopper.formats import FORMATS
+from kv4_hopper.kernels import KERNELS
 
 PEAK_GBS = {"H200": 4800, "H100": 3350}
 BYTES_PER_ROW = 68  # 128 4-bit codes + one fp16 (scale, zero) pair

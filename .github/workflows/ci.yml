@@ -30,7 +30,7 @@ jobs:
         # library code: syntax errors and undefined names; the bench scripts only syntax (their timing loops `del` a
         # tensor after a lambda used it, which F821 reports although the lambda has run by then)
         run: |
-          ruff check --select E9,F63,F7,F82 --output-format=github kv4 tests tools integrations paper
+          ruff check --select E9,F63,F7,F82 --output-format=github kv4_hopper tests tools integrations paper
           ruff check --select E9,F63,F7 --output-format=github bench
       - name: Tests
         run: python -m pytest -q -rs

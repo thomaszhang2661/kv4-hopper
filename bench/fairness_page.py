@@ -9,7 +9,7 @@ import torch
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
 from bench.decode_fp4_bench import flashinfer_nvfp4
 from bench.decode_int4_bench import flashinfer_fns
-from kv4.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_fp4 as df
 
 HQ, HKV, D = 32, 8, 128
 SM = 1.0 / D ** 0.5

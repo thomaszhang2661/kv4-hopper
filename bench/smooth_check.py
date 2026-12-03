@@ -13,9 +13,9 @@ import os
 
 import torch
 
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import merge as mg
-from kv4.formats import FORMATS, quantize, rotate
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import merge as mg
+from kv4_hopper.formats import FORMATS, quantize, rotate
 
 HQ, HKV, D, GQA, NS = 32, 8, 128, 4, 4
 SM = 1 / math.sqrt(D)

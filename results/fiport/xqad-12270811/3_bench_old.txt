@@ -1,0 +1,104 @@
+/scratch/$USER/fiport_diag_4d5bebd7/benchmarks/bench_sm90_nvfp4_decode.py:73: ExperimentalWarning: 'SM90 NVFP4 paged decode (permuted page layout)' is an experimental FlashInfer API: it provides no compatibility guarantees and may change or be removed without deprecation.
+  sm90_nvfp4_quantize_append_paged_kv_cache_with_slot_mapping(k, v, slots, cache, SCALE, SCALE)
+2026-11-30 22:18:24,115 - INFO - core.py:638 - flashinfer.jit: Building JIT module sm90_nvfp4_decode; this can take several minutes on first use.
+NVIDIA H200 | timing: CUDA graph replay + CUPTI
+   B       S |        nvfp4 default |           nvfp4 best |       xqa fp8 best |           fa2 fp8 best |         fa2 nvfp4 best | ours (default) vs xqa / fa2 fp8 / fa2 nvfp4
+/scratch/$USER/fiport_diag_4d5bebd7/benchmarks/bench_sm90_nvfp4_decode.py:81: ExperimentalWarning: 'SM90 NVFP4 paged decode (permuted page layout)' is an experimental FlashInfer API: it provides no compatibility guarantees and may change or be removed without deprecation.
+  sm90_nvfp4_batch_decode_with_kv_cache(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cuda module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.driver module instead.
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+2026-11-30 22:18:39,845 - INFO - core.py:638 - flashinfer.jit: Building JIT module batch_decode_with_kv_cache_dtype_q_bf16_dtype_kv_e4m3_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False; this can take several minutes on first use.
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+2026-11-30 22:18:52,420 - INFO - core.py:638 - flashinfer.jit: Building JIT module batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_e4m3_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False_kv_stride_equal; this can take several minutes on first use.
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+2026-11-30 22:19:24,130 - INFO - core.py:638 - flashinfer.jit: Building JIT module batch_decode_with_kv_cache_dtype_q_bf16_dtype_kv_fp4x2_e2m1_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False; this can take several minutes on first use.
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+2026-11-30 22:19:45,820 - INFO - core.py:638 - flashinfer.jit: Building JIT module batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_fp4x2_e2m1_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False_kv_stride_equal; this can take several minutes on first use.
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_diag_4d5bebd7/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+   1   16384 |     0.0174 ms (sp 16) |     0.0174 ms (sp 16) |    0.0203 ms (p128) |    0.0237 ms (p 64,tc1) |    0.0300 ms (p 64,tc1) |  1.17x  1.36x  1.72x
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+   1  131072 |     0.0649 ms (sp 16) |     0.0614 ms (sp 32) |    0.1223 ms (p128) |    0.1070 ms (p 16,tc1) |    0.1764 ms (p 16,tc1) |  1.88x  1.65x  2.72x
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+   8   65536 |     0.1870 ms (sp  4) |     0.1870 ms (sp  4) |    0.3971 ms (p128) |    0.3877 ms (p 16,tc1) |    0.6520 ms (p 16,tc1) |  2.12x  2.07x  3.49x
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  32   16384 |     0.1862 ms (sp  1) |     0.1862 ms (sp  1) |    0.2650 ms (p 32) |    0.3854 ms (p 16,tc1) |    0.6559 ms (p 16,tc1) |  1.42x  2.07x  3.52x
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  16  131072 |     0.7350 ms (sp  2) |     0.7350 ms (sp  2) |    1.5449 ms (p 64) |    1.5219 ms (p 64,tc1) |    2.5560 ms (p 16,tc1) |  2.10x  2.07x  3.48x
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+ 128   16384 |     0.7287 ms (sp  1) |     0.7287 ms (sp  1) |    0.9924 ms (p 64) |    1.4946 ms (p 64,tc1) |    2.5385 ms (p 64,tc1) |  1.36x  2.05x  3.48x
+
+detail (graph ms / cupti kernel ms):
+  1x16384 nvfp4 sp1=0.1043/0.1043 sp2=0.0573/0.0573 sp4=0.0325/0.0325 sp8=0.0208/0.0208 sp16=0.0174/0.0174 sp32=0.0218/0.0218
+  1x16384 xqa   p16=0.0207/0.0207 p32=0.0204/0.0204 p64=0.0204/0.0204 p128=0.0203/0.0203
+  1x16384 fa2 fp8   p16,tc0=0.0402/0.0402 p16,tc1=0.0241/0.0241 p64,tc0=0.0431/0.0431 p64,tc1=0.0237/0.0237
+  1x16384 fa2 nvfp4 p16,tc1=0.0306/0.0306 p64,tc1=0.0300/0.0300
+  1x131072 nvfp4 sp1=0.8247/0.8245 sp2=0.4223/0.4223 sp4=0.2155/0.2155 sp8=0.1134/0.1135 sp16=0.0649/0.0654 sp32=0.0614/0.0612
+  1x131072 xqa   p16=0.1278/0.1279 p32=0.1233/0.1234 p64=0.1224/0.1223 p128=0.1223/0.1224
+  1x131072 fa2 fp8   p16,tc0=0.2389/0.2391 p16,tc1=0.1070/0.1067 p64,tc0=0.2377/0.2378 p64,tc1=0.1124/0.1119
+  1x131072 fa2 nvfp4 p16,tc1=0.1764/0.1763 p64,tc1=0.1799/0.1799
+  8x65536 nvfp4 sp1=0.4206/0.4217 sp2=0.2170/0.2173 sp4=0.1870/0.1873 sp8=0.1892/0.1916 sp16=0.2227/0.2086 sp32=0.2123/0.2092
+  8x65536 xqa   p16=0.4176/0.4152 p32=0.4020/0.4024 p64=0.3972/0.3971 p128=0.3971/0.3972
+  8x65536 fa2 fp8   p16,tc0=0.9268/0.9278 p16,tc1=0.3877/0.3867 p64,tc0=0.9383/0.9380 p64,tc1=0.3926/0.3885
+  8x65536 fa2 nvfp4 p16,tc1=0.6520/0.6531 p64,tc1=0.6634/0.6645
+  32x16384 nvfp4 sp1=0.1862/0.1862
+  32x16384 xqa   p16=0.2827/0.2963 p32=0.2650/0.3122 p64=0.2831/0.3030 p128=0.2967/0.2952
+  32x16384 fa2 fp8   p16,tc0=1.0862/1.0809 p16,tc1=0.3854/0.3871 p64,tc0=1.0901/1.0861 p64,tc1=0.3951/0.4009
+  32x16384 fa2 nvfp4 p16,tc1=0.6559/0.6562 p64,tc1=0.6676/0.6656
+  16x131072 nvfp4 sp2=0.7350/0.7324
+  16x131072 xqa   p16=1.6478/1.6410 p32=1.5865/1.5877 p64=1.5449/1.5662 p128=1.5672/1.5673
+  16x131072 fa2 fp8   p16,tc0=3.6694/3.6815 p16,tc1=1.5265/1.5174 p64,tc0=3.6819/3.6557 p64,tc1=1.5219/1.5208
+  16x131072 fa2 nvfp4 p16,tc1=2.5560/2.5415 p64,tc1=2.5689/2.5654
+  128x16384 nvfp4 sp1=0.7287/0.7214
+  128x16384 xqa   p16=1.0049/1.0084 p32=1.0578/1.0301 p64=0.9924/0.9988 p128=0.9929/1.0319
+  128x16384 fa2 fp8   p16,tc0=3.6787/3.6534 p16,tc1=1.5273/1.5280 p64,tc0=3.6406/3.6271 p64,tc1=1.4946/1.4991
+  128x16384 fa2 nvfp4 p16,tc1=2.5629/2.5444 p64,tc1=2.5385/2.5451

@@ -1,5 +1,5 @@
 #!/bin/bash
-# 11-21: C1 prototype (K on FP8 tensor cores, kv4/cuda/decode_fp4_k8.cu) vs the current NVFP4 kernel (bench/k8_proto.py).
+# 11-21: C1 prototype (K on FP8 tensor cores, kv4_hopper/cuda/decode_fp4_k8.cu) vs the current NVFP4 kernel (bench/k8_proto.py).
 #   sbatch -J kv4k8 -p gpu-short --gres=gpu:h200:1 --exclude=d4077 --export=ALL,KV4_COMMIT=<hash> slurm/k8_proto.sbatch --tag v1
 #SBATCH -p gpu
 #SBATCH --gres=gpu:1

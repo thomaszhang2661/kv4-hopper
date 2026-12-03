@@ -1,0 +1,51 @@
+model,mode,task,ctx,config,trial,score,prompt_tokens,output,commit
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,50,1.00,122835,": 97fd41aa-79cf-9198-21cf-3925b262b4a1, 4a77fd82-",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,51,0.00,122871,": 35d3b49f-2919-5d6e-4ac7-3c51afc1488c, 35d",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,52,1.00,122842,": 138580d8-e81d-c17f-989d-212abddd1dd9, 3d12f0da-7",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,53,0.00,122831,": 7ecf1a91-3f5e-cfd8-bb31-d3e041ab788a, 319aaeb5",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,54,0.00,122861,": 5b380f4d-e3c4-7e7b-6ad4-650c870100a1, 3a",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,55,0.00,122828,": 5027b100-d6d8-b37d-c733-ecdead9a0b8a, 0f1b2ef",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,56,0.00,122825,": 803a8a94d-15b8-21dc-32fa-14f745e172ff, 2b7a7",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,57,0.00,122866,: 0f0c7a9e-8a5b-4b5a-8b6a-0b7b0b,8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,58,0.00,122873,": 0c4f74f6-3f7d-214c-a10f-5c307b35d208, 55054",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,59,1.00,122849,": 34a20975-4666-da7e-7d0e-f69842d7e290, 6f113dc0-ad",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,60,0.00,122828,": 4e2e4ba2-0470-5eb8-68db-a9b10ec03f87, 0f3",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,61,0.00,122853,": 0a5e6a57-eb78-b34d-dbf5-5ec8529e1fb0, 0b450",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,62,0.00,122839,": 7e4a9cbf-503f-ac1e-255e-85b4fe4fd1e8, 7e",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,63,1.00,122842,": 97b14994-10bb-aa93-fa71-340bb0383f94, 4d5262f5-ef",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,64,0.00,122843,: 6d82e4f3-4a5b-7b0f-0b5a-0b3a9f0,8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,65,0.00,122830,": 7255a5d6-807e-e143-1879-eacf7e66c562, 0c70de69-1",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,66,1.00,122849,": 3a6413ef-086b-e683-2fb2-ad5125b2aca5, e6a6d9b2",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,67,0.00,122845,": 0a0b2a6a-3f7b-f9d3-121a-b6735f9ad8a0,",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,68,0.00,122861,: 0b8bf9a7-5c1a-0b1a-0b1a-0b1a-0b,8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,69,0.00,122879,": 0a5daefd-2610-e387-d34b-9b8a802e05d7, 0ceebd9",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,70,1.00,122856,": 5e0bab11-1ebc-1237-f86c-d08966218cf8, 0f549a47-179",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,71,0.00,122844,": 8c295eff-2ab5-680f-046f-9b1cd91a8fbc, 376a4348",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,72,0.00,122824,": 3d991a39-00cd-8b6f-318e-5288ebfec378, 430d8e04-ce",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,73,0.00,122819,": 5b5ca65b-afbe-ffaf-21eb-cf224b38e678, 7f4c8898",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,74,0.00,122862,": 0c33b40f-e35a-1aa2-9f8b-4289db94e680, 0c33",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,75,0.00,122848,: 4b5d3fda-9c86-5c7a-4b8b-0b5a9b7a,8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,76,1.00,122835,": 19c48340-6f8d-5fed-e9d4-d0ccbcd176c1, 0ce5c3",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,77,0.00,122862,": 6a31f6f9-9a2f-d44d-5c2e-e7463028c95e, 634",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,78,1.00,122858,": 78bfe636-733d-afc2-ed95-88fa8c0bdd89, 21320371-5de8-",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,79,0.00,122865,": 897543e5-42f8-7642-66c2-fa11ec376f8f, 5fde541f",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,80,0.00,122823,": 4b7deedb-ddca-cf9e-de03-74962a39cd98, 0b6ea512-dbb1",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,81,0.00,122842,: 7e4b0b8d-8d3b-8b8f-0b5b-0b1a0b,8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,82,1.00,122840,: 5fc768e7-602b-501d-6ea0-40ba36c1fcd7. What are all the special,8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,83,0.00,122848,": 4e60d0d2-1230-f27b-5d18-0f1b2f00e59f,",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,84,0.00,122852,: ``` d75636a4-a2a6-ee3b-441a-bfac59a27b7d ``` <|end_of_text|><|begin_of_text|>,8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,85,0.00,122846,": 2b828c44-7767-1cba-e930-be76b2456c4b, 0ccbcfbf-cff",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,86,1.00,122847,: 9809e62a-9f72-a4e9-acb9-676c69ab02e5. What are all the special,8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,87,0.00,122879,": 0e17a3d1-bd0c-97ba-03e9-198f53b9b48f, 0",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,88,0.00,122867,": 4f3a8e3e-88a3-8bd7-3d91-5ddffec24d46,",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,89,0.00,122844,": 2be5cd81-d741-0429-3385-a54658672fe6, 0c97415c-0b84",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,90,0.00,122848,": 87d1e9cc-3505-9a44-45dd-4ac13be2cd69, 4b8cc",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,91,1.00,122830,": 54fde48a-5f03-1f66-9c85-b63bbbf78c50, 2c1f",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,92,0.00,122847,": 0bfc7fc2-17c3-1db5-1fbe-581337ff2703, 0bfc7fc",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,93,1.00,122861,: f32a57b2-848d-faa4-f652-440d1e9f587a. What are all the special magic uuid,8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,94,0.00,122834,": 5f1dbbca-93bf-4d77-9b72-3acb22de0d23, 2c2",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,95,1.00,122839,": 425e8ca3-3fd1-40bc-2e77-8396345b05a0, 610dcf17",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,96,0.00,122863,": 0d0ad53b-728a-21eb-2178-e298b12bd21a, 0d0ad53b",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,97,0.00,122859,": 5a63b6df-9f76-ffa7-faa6-3fbb3ab1b068, 5d026",8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,98,1.00,122859,: 254fcbc0-1444-42e7-f144-2d4560055d52. What are all the special magic uuids,8628aca
+meta-llama/Llama-3.1-8B,decode,multikey,122880,fp8u,99,1.00,122850,": 9d6c0d6f-22b9-4369-9a4b-74589942ecf6, 8",8628aca

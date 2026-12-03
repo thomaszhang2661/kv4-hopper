@@ -5,7 +5,7 @@ import torch
 pytest.importorskip("transformers")  # 11-29: FakeQuantCache subclasses transformers.DynamicCache; the CPU CI job has no transformers
 
 from bench.accuracy_kl import make_cache_cls
-from kv4.formats import dequantize, quantize
+from kv4_hopper.formats import dequantize, quantize
 
 
 def _cache(B, Hk, S, D, seed=0):

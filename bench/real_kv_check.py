@@ -12,9 +12,9 @@ import math
 
 import torch
 
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import decode_int4 as di
-from kv4.formats import dequantize, quantize, rotate
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_int4 as di
+from kv4_hopper.formats import dequantize, quantize, rotate
 
 D = 128
 SM = 1 / math.sqrt(D)

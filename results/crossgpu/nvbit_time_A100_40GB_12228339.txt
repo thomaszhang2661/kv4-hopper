@@ -1,0 +1,9 @@
+# FlashInfer 0.7.3 fa2 decode, B = 32, S = 16K: timing (bench/ncu_target.py --time) and NVBit counts (bench/nvbit_summary.py); job 12228339
+NVIDIA A100-SXM4-40GB, 570.86.15
+TIME impl=fi_bf16 B=32 S=16384 ms=1.7746 GB/s=1210 peak_frac=nan gpu=NVIDIA A100-SXM4-40GB
+TIME impl=fi_fp8 B=32 S=16384 ms=1.1971 GB/s=897 peak_frac=nan gpu=NVIDIA A100-SXM4-40GB
+TIME impl=fi_nvfp4 B=32 S=16384 ms=2.1934 GB/s=275 peak_frac=nan gpu=NVIDIA A100-SXM4-40GB
+impl            kernels inst/value  inst/B static budget    BW issue util issue cap  top opcodes per value
+fi_bf16               1       2.49    1.25    nan    18%   90%        16%      100%  IMAD 0.42, IADD3 0.31, FMUL 0.27, HMMA 0.26, LOP3 0.16, LDSM 0.16, SHF 0.15, LDGSTS 0.13, ISETP 0.12, MOV 0.10
+fi_fp8                2       5.76    5.76    nan    83%   56%        46%      100%  LOP3 1.07, IMAD 1.00, PRMT 0.88, SHFL 0.63, HFMA2 0.50, HMMA 0.26, LEA 0.25, IADD3 0.23, LDSM 0.14, FMUL 0.14
+fi_nvfp4              2       8.86   15.75    nan   226%   19%        43%       44%  PRMT 2.13, IMAD 1.56, LOP3 1.22, HFMA2 0.75, SHFL 0.51, LDS 0.39, SHF 0.36, IADD3 0.34, HMMA 0.26, LEA 0.25

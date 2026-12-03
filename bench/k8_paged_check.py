@@ -23,11 +23,11 @@ from pathlib import Path
 import torch
 
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import decode_fp4_k8 as k8
-from kv4.cuda import merge as mg
-from kv4.cuda.store_fp4 import StoreK8, StoreNVFP4
-from kv4.formats import dequantize, quantize
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_fp4_k8 as k8
+from kv4_hopper.cuda import merge as mg
+from kv4_hopper.cuda.store_fp4 import StoreK8, StoreNVFP4
+from kv4_hopper.formats import dequantize, quantize
 
 HKV, D = 8, 128
 SM = 1 / math.sqrt(D)

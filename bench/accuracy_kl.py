@@ -3,7 +3,7 @@ perplexity, on wikitext-2 test (runs in an env with transformers, e.g. the fp4 c
 
 How the cache is quantized: a DynamicCache subclass quantizes and dequantizes K and V in `update()`, i.e. after RoPE,
 exactly what the cache stores; attention then uses those values for every query. The values come from
-kv4.formats.quantize / dequantize, the same functions that produce the inputs of our CUDA kernels (the kernels match
+kv4_hopper.formats.quantize / dequantize, the same functions that produce the inputs of our CUDA kernels (the kernels match
 an FP32 reference over these values within 2.5e-4 on random data and 1.7e-4 on real Llama KV, bench/real_kv_check.py),
 so the formats measured here are the formats the kernels decode. Dequantized values are cast to BF16 for the model's
 attention (relative rounding 2^-9, far below the 4-bit quantization error).
@@ -23,7 +23,7 @@ import time
 
 import torch
 
-from kv4.formats import dequantize, quantize
+from kv4_hopper.formats import dequantize, quantize
 
 # name -> (K format, V format); "_kh" = Hadamard rotation on K only (SAW-INT4; also vLLM UltraQuant for MXFP4)
 CONFIGS = {
@@ -47,7 +47,7 @@ CONFIGS = {
     "mx_uqK_ocpV_kh": ("mxfp4_uq_h", "mxfp4"),
     "mx_ocpK_uqV_kh": ("mxfp4_h", "mxfp4_uq"),
 }
-from kv4.formats import MX_C_SWEEP  # noqa: E402
+from kv4_hopper.formats import MX_C_SWEEP  # noqa: E402
 
 # 11-11 night: Qwen3 (rotation hurts block-scaled FP4 10x there): unrotated MX with c = 0.2, and K smoothing (~s)
 CONFIGS.update({
@@ -64,6 +64,8 @@ CONFIGS.update({
     "fp8_ks": ("fp8~s", "fp8"),
     # 11-29: which side loses at 120K (FP8 on one side only; the other stays BF16)
     "fp8_k": ("fp8", None), "fp8_v": (None, "fp8"),
+    # 11-30 fi3: FP8 at scale 1.0 (vLLM's default), K and V, K only, V only
+    "fp8u": ("fp8u", "fp8u"), "fp8u_k": ("fp8u", None), "fp8u_v": (None, "fp8u"),
     # 11-29 E1r: the recipe split into its K and V halves (use with ":4" for the 4 BF16 sink tokens, as nvfp4_khs:4)
     "rec_k": ("nvfp4_h~s", None), "rec_v": (None, "nvfp4"),
     # 11-14: per-position bias centering (`~b`, see fake()); models with a k_proj bias only
@@ -114,6 +116,10 @@ def fake(x, fmt, sink, mu=None, pb=None):
     covers positions 0..S-1."""
     if fmt is None:
         return x
+    if fmt == "fp8u":  # 11-30: FP8 E4M3 at vLLM's default scale 1.0 (no calibration): saturate at 448, keep subnormals
+        y = x.clone()
+        y[:, :, sink:] = x[:, :, sink:].float().clamp(-448.0, 448.0).to(torch.float8_e4m3fn).to(x.dtype)
+        return y
     if fmt is not None and fmt.endswith("~B"):  # 11-14: `~b` with the add-back rounded to BF16 (nvfp4_khbr)
         y = fake(x, fmt[:-2] + "~b", sink, mu, pb)
         if pb is not None:
@@ -219,6 +225,11 @@ def make_cache_cls():
                 kq = fake(key_states, kf[:-2] + "~s", self.sink, self.kmu.get(layer_idx))
             else:
                 kq = fake(key_states, kf, self.sink, self.kmu.get(layer_idx), self.pb.get(layer_idx))
+            keep = getattr(self, "keep", None)  # 11-29 retrieval-head K precision: {layer: (kv heads, "bf16"|"fp8")}
+            if keep and layer_idx in keep and self.kfmt is not None:
+                hs, kfm = keep[layer_idx]
+                kq = kq.clone()
+                kq[:, hs] = key_states[:, hs] if kfm == "bf16" else fake(key_states[:, hs], "fp8", self.sink)
             vq = fake(value_states, self.vfmt, self.sink)
             if self.kfmt is not None:
                 kd, vd = key_states.float(), value_states.float()

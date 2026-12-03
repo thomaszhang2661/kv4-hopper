@@ -1,6 +1,6 @@
 """11-22 P2: cumulative ablation of the dense NVFP4 decode kernel (docs/plan_EN.md "P2"), one job.
 
-The variants are compile-time switches (ABL) of the shipped kernel (kv4/cuda/decode_fp4.cu, see tile_off there):
+The variants are compile-time switches (ABL) of the shipped kernel (kv4_hopper/cuda/decode_fp4.cu, see tile_off there):
   L0  abl 0  pipeline only: TMA producer warp + mbarrier double buffer + two compute warpgroups (as shipped), cache in
              the quantizer's natural layout, decoded K / V^T stored to a shared-memory tile (wgmma reads A from shared
              memory; V^T through wgmma's transpose), generic decode (16-entry PRMT table)
@@ -24,10 +24,10 @@ from pathlib import Path
 import torch
 
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import decode_int4 as di
-from kv4.cuda import merge as mg
-from kv4.formats import quantize
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_int4 as di
+from kv4_hopper.cuda import merge as mg
+from kv4_hopper.formats import quantize
 
 HQ, HKV, D = 32, 8, 128
 SM = 1 / math.sqrt(D)

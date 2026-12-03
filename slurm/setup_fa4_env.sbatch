@@ -92,6 +92,6 @@ except Exception as ex:  # noqa: BLE001
 PY
     done )
 }
-prebuild kv4base /scratch/$USER/torch_ext_kv4-fa4 cuda/12.8.0 kv4.cuda.decode_fp4 kv4.cuda.decode_fp4_k8 kv4.cuda.merge
-prebuild vllm /scratch/$USER/torch_ext_vllm_$(basename $SLURM_SUBMIT_DIR) cuda/13.2.0 kv4.cuda.store_fp4 kv4.cuda.decode_fp4 kv4.cuda.merge
+prebuild kv4base /scratch/$USER/torch_ext_kv4-fa4 cuda/12.8.0 kv4_hopper.cuda.decode_fp4 kv4_hopper.cuda.decode_fp4_k8 kv4_hopper.cuda.merge
+prebuild vllm /scratch/$USER/torch_ext_vllm_$(basename $SLURM_SUBMIT_DIR) cuda/13.2.0 kv4_hopper.cuda.store_fp4 kv4_hopper.cuda.decode_fp4 kv4_hopper.cuda.merge
 echo "SETUP DONE"

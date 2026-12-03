@@ -40,11 +40,11 @@ from pathlib import Path
 import torch
 
 from bench.bench_decode import PEAK_GBS, quantize_chunked, timeit
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import decode_fp4_k8 as k8
-from kv4.cuda import merge as mg
-from kv4.cuda.store_fp4 import StoreC2, tables_c2
-from kv4.formats import dequantize, e2m1_decode, e2m1_encode, quantize, unpack_nibbles
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_fp4_k8 as k8
+from kv4_hopper.cuda import merge as mg
+from kv4_hopper.cuda.store_fp4 import StoreC2, tables_c2
+from kv4_hopper.formats import dequantize, e2m1_decode, e2m1_encode, quantize, unpack_nibbles
 
 HKV, D = 8, 128
 SM = 1 / math.sqrt(D)
@@ -682,7 +682,7 @@ def small_mode(args):
     piece of the plugin's decode step separately (us): the decode kernel + plain merge; the decode kernel with the
     sink lookup (timing mode: every sequence mapped) + the sink merge (merge.cu merge_sink_pool for K8,
     merge_sink_pool_c2 for C2); the store of one new token per sequence at group offset 31 and 0 (pages prefilled)."""
-    from kv4.cuda.store_fp4 import StoreK8
+    from kv4_hopper.cuda.store_fp4 import StoreK8
     print(torch.cuda.get_device_name(), "commit", os.environ.get("KV4_COMMIT", "unset"), flush=True)
     s, G = 16384, 4
     em = mg.ext()

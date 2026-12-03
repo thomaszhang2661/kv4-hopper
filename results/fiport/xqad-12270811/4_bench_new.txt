@@ -1,0 +1,219 @@
+/scratch/$USER/fiport_rb_b2ba4f87/benchmarks/bench_sm90_nvfp4_decode.py:94: ExperimentalWarning: 'SM90 NVFP4 paged decode (permuted page layout)' is an experimental FlashInfer API: it provides no compatibility guarantees and may change or be removed without deprecation.
+  sm90_nvfp4_batch_decode_with_kv_cache(
+NVIDIA H200 | timing: CUDA graph replay + CUPTI
+   B       S |        nvfp4 default |           nvfp4 best |       xqa fp8 best |           fa2 fp8 best |         fa2 nvfp4 best | ours (default) vs xqa / fa2 fp8 / fa2 nvfp4
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cuda module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.driver module instead.
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1694: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1680: UserWarning: CUPTI needs to be >= 13.0.0. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+/scratch/$USER/fiport_rb_b2ba4f87/flashinfer/testing/utils.py:1085: UserWarning: cold_l2_cache=True but no GPU tensors found in input_args/input_kwargs. Cold L2 benchmarking disabled.
+  return bench_gpu_time_with_cudagraph(
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+   1   16384 |     0.0172 ms (sp 16) |     0.0172 ms (sp 16) |    0.0204 ms (p128) |    0.0240 ms (p 64,tc1) |    0.0303 ms (p 64,tc1) |  1.19x  1.39x  1.76x
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+   1  131072 |     0.0654 ms (sp 16) |     0.0607 ms (sp 32) |    0.1215 ms (p 64) |    0.1061 ms (p 16,tc1) |    0.1794 ms (p 16,tc1) |  1.86x  1.62x  2.75x
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+   8   65536 |     0.1838 ms (sp  4) |     0.1838 ms (sp  4) |    0.3967 ms (p 64) |    0.3863 ms (p 16,tc1) |    0.6528 ms (p 64,tc1) |  2.16x  2.10x  3.55x
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  32   16384 |     0.1823 ms (sp  1) |     0.1823 ms (sp  1) |    0.2892 ms (p 32) |    0.3872 ms (p 16,tc1) |    0.6512 ms (p 64,tc1) |  1.59x  2.12x  3.57x
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  16  131072 |     0.7226 ms (sp  2) |     0.7226 ms (sp  2) |    1.5650 ms (p 64) |    1.5211 ms (p 16,tc1) |    2.5272 ms (p 16,tc1) |  2.17x  2.10x  3.50x
+  fa2 nvfp4 p16 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+  fa2 nvfp4 p64 tc=0: RuntimeError: Check failed: head_dim_qk == head_dim_vo (128 vs. 64) : CUDA cores template only supports equal head dim for QK and VO, please use tensor cores template for dif
+ 128   16384 |     0.7158 ms (sp  1) |     0.7158 ms (sp  1) |    0.9957 ms (p128) |    1.5008 ms (p 64,tc1) |    2.5228 ms (p 64,tc1) |  1.39x  2.10x  3.52x
+
+detail (median over 4 rounds, graph ms / cupti kernel ms):
+  1x16384 nvfp4 sp1=0.1054/0.1054 sp2=0.0575/0.0575 sp4=0.0324/0.0324 sp8=0.0209/0.0209 sp16=0.0172/0.0172 sp32=0.0214/0.0214
+  1x16384 xqa   p16=0.0208/0.0208 p32=0.0205/0.0205 p64=0.0204/0.0204 p128=0.0204/0.0204
+  1x16384 fa2 fp8   p16,tc0=0.0402/0.0403 p16,tc1=0.0241/0.0240 p64,tc0=0.0432/0.0432 p64,tc1=0.0240/0.0240
+  1x16384 fa2 nvfp4 p16,tc1=0.0306/0.0306 p64,tc1=0.0303/0.0303
+  1x131072 nvfp4 sp1=0.8252/0.8309 sp2=0.4259/0.4259 sp4=0.2172/0.2172 sp8=0.1142/0.1142 sp16=0.0654/0.0654 sp32=0.0607/0.0606
+  1x131072 xqa   p16=0.1270/0.1271 p32=0.1226/0.1226 p64=0.1215/0.1216 p128=0.1216/0.1217
+  1x131072 fa2 fp8   p16,tc0=0.2393/0.2394 p16,tc1=0.1061/0.1060 p64,tc0=0.2379/0.2385 p64,tc1=0.1129/0.1132
+  1x131072 fa2 nvfp4 p16,tc1=0.1794/0.1793 p64,tc1=0.1794/0.1791
+  8x65536 nvfp4 sp1=0.4205/0.4207 sp2=0.2171/0.2171 sp4=0.1838/0.1832 sp8=0.1866/0.1867 sp16=0.2208/0.2084 sp32=0.2132/0.2086
+  8x65536 xqa   p16=0.4185/0.4143 p32=0.4017/0.4019 p64=0.3967/0.3971 p128=0.3968/0.3970
+  8x65536 fa2 fp8   p16,tc0=0.9284/0.9277 p16,tc1=0.3863/0.3862 p64,tc0=0.9393/0.9389 p64,tc1=0.3930/0.3929
+  8x65536 fa2 nvfp4 p16,tc1=0.6563/0.6564 p64,tc1=0.6528/0.6529
+  32x16384 nvfp4 sp1=0.1823/0.1817
+  32x16384 xqa   p16=0.2905/0.2962 p32=0.2892/0.3037 p64=0.2900/0.3012 p128=0.2976/0.2987
+  32x16384 fa2 fp8   p16,tc0=1.0851/1.0806 p16,tc1=0.3872/0.3878 p64,tc0=1.0896/1.0868 p64,tc1=0.3970/0.3955
+  32x16384 fa2 nvfp4 p16,tc1=0.6561/0.6556 p64,tc1=0.6512/0.6506
+  16x131072 nvfp4 sp2=0.7226/0.7193
+  16x131072 xqa   p16=1.6480/1.6354 p32=1.5882/1.5885 p64=1.5650/1.5648 p128=1.5672/1.5659
+  16x131072 fa2 fp8   p16,tc0=3.6735/3.6691 p16,tc1=1.5211/1.5216 p64,tc0=3.6869/3.6613 p64,tc1=1.5262/1.5248
+  16x131072 fa2 nvfp4 p16,tc1=2.5272/2.5191 p64,tc1=2.5522/2.5489
+  128x16384 nvfp4 sp1=0.7158/0.7154
+  128x16384 xqa   p16=1.0088/1.0113 p32=1.0276/1.0357 p64=1.0054/1.0045 p128=0.9957/1.0165
+  128x16384 fa2 fp8   p16,tc0=3.6781/3.6453 p16,tc1=1.5353/1.5369 p64,tc0=3.6601/3.6295 p64,tc1=1.5008/1.5028
+  128x16384 fa2 nvfp4 p16,tc1=2.5273/2.5067 p64,tc1=2.5228/2.5196
+
+rounds (executed order; per round, graph ms of each config):
+  1x16384 round 0: nvfp4 > xqa > fa2 fp8 > fa2 nvfp4
+    nvfp4     1=0.1043 2=0.0573 4=0.0323 8=0.0208 16=0.0174 32=0.0214
+    xqa       16=0.0208 32=0.0204 64=0.0204 128=0.0204
+    fa2 fp8   (16, False)=0.0397 (16, True)=0.0240 (64, False)=0.0431 (64, True)=0.0238
+    fa2 nvfp4 (16, True)=0.0307 (64, True)=0.0303
+  1x16384 round 1: xqa > fa2 fp8 > fa2 nvfp4 > nvfp4
+    xqa       16=0.0208 32=0.0205 64=0.0204 128=0.0204
+    fa2 fp8   (16, False)=0.0403 (16, True)=0.0242 (64, False)=0.0432 (64, True)=0.0241
+    fa2 nvfp4 (16, True)=0.0306 (64, True)=0.0302
+    nvfp4     1=0.1054 2=0.0573 4=0.0324 8=0.0207 16=0.0169 32=0.0216
+  1x16384 round 2: fa2 fp8 > fa2 nvfp4 > nvfp4 > xqa
+    fa2 fp8   (16, False)=0.0402 (16, True)=0.0241 (64, False)=0.0432 (64, True)=0.0239
+    fa2 nvfp4 (16, True)=0.0305 (64, True)=0.0304
+    nvfp4     1=0.1054 2=0.0578 4=0.0325 8=0.0209 16=0.0172 32=0.0214
+    xqa       16=0.0209 32=0.0206 64=0.0205 128=0.0204
+  1x16384 round 3: fa2 nvfp4 > nvfp4 > xqa > fa2 fp8
+    fa2 nvfp4 (16, True)=0.0305 (64, True)=0.0304
+    nvfp4     1=0.1054 2=0.0578 4=0.0326 8=0.0209 16=0.0173 32=0.0213
+    xqa       16=0.0209 32=0.0205 64=0.0205 128=0.0205
+    fa2 fp8   (16, False)=0.0402 (16, True)=0.0240 (64, False)=0.0433 (64, True)=0.0240
+  1x131072 round 0: nvfp4 > xqa > fa2 fp8 > fa2 nvfp4
+    nvfp4     1=0.8306 2=0.4256 4=0.2172 8=0.1141 16=0.0653 32=0.0604
+    xqa       16=0.1270 32=0.1225 64=0.1216 128=0.1216
+    fa2 fp8   (16, False)=0.2388 (16, True)=0.1059 (64, False)=0.2378 (64, True)=0.1142
+    fa2 nvfp4 (16, True)=0.1797 (64, True)=0.1797
+  1x131072 round 1: xqa > fa2 fp8 > fa2 nvfp4 > nvfp4
+    xqa       16=0.1270 32=0.1226 64=0.1215 128=0.1216
+    fa2 fp8   (16, False)=0.2393 (16, True)=0.1061 (64, False)=0.2379 (64, True)=0.1109
+    fa2 nvfp4 (16, True)=0.1794 (64, True)=0.1796
+    nvfp4     1=0.8251 2=0.4259 4=0.2172 8=0.1142 16=0.0654 32=0.0608
+  1x131072 round 2: fa2 fp8 > fa2 nvfp4 > nvfp4 > xqa
+    fa2 fp8   (16, False)=0.2393 (16, True)=0.1061 (64, False)=0.2379 (64, True)=0.1125
+    fa2 nvfp4 (16, True)=0.1787 (64, True)=0.1790
+    nvfp4     1=0.8252 2=0.4258 4=0.2172 8=0.1142 16=0.0653 32=0.0609
+    xqa       16=0.1270 32=0.1226 64=0.1218 128=0.1217
+  1x131072 round 3: fa2 nvfp4 > nvfp4 > xqa > fa2 fp8
+    fa2 nvfp4 (16, True)=0.1794 (64, True)=0.1793
+    nvfp4     1=0.8241 2=0.4260 4=0.2172 8=0.1142 16=0.0654 32=0.0607
+    xqa       16=0.1271 32=0.1226 64=0.1215 128=0.1217
+    fa2 fp8   (16, False)=0.2393 (16, True)=0.1065 (64, False)=0.2379 (64, True)=0.1134
+  8x65536 round 0: nvfp4 > xqa > fa2 fp8 > fa2 nvfp4
+    nvfp4     1=0.4205 2=0.2172 4=0.1850 8=0.1864 16=0.2183 32=0.2135
+    xqa       16=0.4183 32=0.4015 64=0.3968 128=0.3966
+    fa2 fp8   (16, False)=0.9289 (16, True)=0.3831 (64, False)=0.9401 (64, True)=0.3982
+    fa2 nvfp4 (16, True)=0.6536 (64, True)=0.6510
+  8x65536 round 1: xqa > fa2 fp8 > fa2 nvfp4 > nvfp4
+    xqa       16=0.4155 32=0.4025 64=0.3978 128=0.3969
+    fa2 fp8   (16, False)=0.9280 (16, True)=0.3881 (64, False)=0.9403 (64, True)=0.3904
+    fa2 nvfp4 (16, True)=0.6596 (64, True)=0.6533
+    nvfp4     1=0.4204 2=0.2167 4=0.1839 8=0.1865 16=0.2208 32=0.2126
+  8x65536 round 2: fa2 fp8 > fa2 nvfp4 > nvfp4 > xqa
+    fa2 fp8   (16, False)=0.9337 (16, True)=0.3850 (64, False)=0.9384 (64, True)=0.3950
+    fa2 nvfp4 (16, True)=0.6590 (64, True)=0.6627
+    nvfp4     1=0.4205 2=0.2170 4=0.1831 8=0.1870 16=0.2209 32=0.2129
+    xqa       16=0.4188 32=0.4018 64=0.3963 128=0.3972
+  8x65536 round 3: fa2 nvfp4 > nvfp4 > xqa > fa2 fp8
+    fa2 nvfp4 (16, True)=0.6512 (64, True)=0.6522
+    nvfp4     1=0.4208 2=0.2172 4=0.1836 8=0.1867 16=0.2212 32=0.2145
+    xqa       16=0.4187 32=0.3963 64=0.3966 128=0.3965
+    fa2 fp8   (16, False)=0.9270 (16, True)=0.3875 (64, False)=0.9385 (64, True)=0.3909
+  32x16384 round 0: nvfp4 > xqa > fa2 fp8 > fa2 nvfp4
+    nvfp4     1=0.1816
+    xqa       16=0.2875 32=0.2846 64=0.2953 128=0.2973
+    fa2 fp8   (16, False)=1.0814 (16, True)=0.3862 (64, False)=1.0935 (64, True)=0.3969
+    fa2 nvfp4 (16, True)=0.6550 (64, True)=0.6522
+  32x16384 round 1: xqa > fa2 fp8 > fa2 nvfp4 > nvfp4
+    xqa       16=0.2840 32=0.3032 64=0.2979 128=0.2843
+    fa2 fp8   (16, False)=1.0964 (16, True)=0.3843 (64, False)=1.0875 (64, True)=0.3937
+    fa2 nvfp4 (16, True)=0.6611 (64, True)=0.6502
+    nvfp4     1=0.1804
+  32x16384 round 2: fa2 fp8 > fa2 nvfp4 > nvfp4 > xqa
+    fa2 fp8   (16, False)=1.0883 (16, True)=0.3881 (64, False)=1.0891 (64, True)=0.3991
+    fa2 nvfp4 (16, True)=0.6571 (64, True)=0.6499
+    nvfp4     1=0.1834
+    xqa       16=0.3000 32=0.2937 64=0.2847 128=0.2980
+  32x16384 round 3: fa2 nvfp4 > nvfp4 > xqa > fa2 fp8
+    fa2 nvfp4 (16, True)=0.6519 (64, True)=0.6631
+    nvfp4     1=0.1831
+    xqa       16=0.2934 32=0.2723 64=0.2788 128=0.3010
+    fa2 fp8   (16, False)=1.0819 (16, True)=0.3923 (64, False)=1.0902 (64, True)=0.3970
+  16x131072 round 0: nvfp4 > xqa > fa2 fp8 > fa2 nvfp4
+    nvfp4     2=0.7236
+    xqa       16=1.6490 32=1.5885 64=1.5649 128=1.5666
+    fa2 fp8   (16, False)=3.6675 (16, True)=1.5178 (64, False)=3.6880 (64, True)=1.5181
+    fa2 nvfp4 (16, True)=2.5739 (64, True)=2.5456
+  16x131072 round 1: xqa > fa2 fp8 > fa2 nvfp4 > nvfp4
+    xqa       16=1.6365 32=1.5879 64=1.5650 128=1.5673
+    fa2 fp8   (16, False)=3.6724 (16, True)=1.5228 (64, False)=3.6862 (64, True)=1.5619
+    fa2 nvfp4 (16, True)=2.5283 (64, True)=2.5585
+    nvfp4     2=0.7225
+  16x131072 round 2: fa2 fp8 > fa2 nvfp4 > nvfp4 > xqa
+    fa2 fp8   (16, False)=3.7039 (16, True)=1.5193 (64, False)=3.6812 (64, True)=1.5191
+    fa2 nvfp4 (16, True)=2.5262 (64, True)=2.5523
+    nvfp4     2=0.7171
+    xqa       16=1.6486 32=1.5857 64=1.5640 128=1.5694
+  16x131072 round 3: fa2 nvfp4 > nvfp4 > xqa > fa2 fp8
+    fa2 nvfp4 (16, True)=2.5222 (64, True)=2.5522
+    nvfp4     2=0.7228
+    xqa       16=1.6474 32=1.5913 64=1.5655 128=1.5671
+    fa2 fp8   (16, False)=3.6745 (16, True)=1.5256 (64, False)=3.6877 (64, True)=1.5332
+  128x16384 round 0: nvfp4 > xqa > fa2 fp8 > fa2 nvfp4
+    nvfp4     1=0.7132
+    xqa       16=1.0257 32=1.0006 64=1.0119 128=1.0319
+    fa2 fp8   (16, False)=3.6797 (16, True)=1.5327 (64, False)=3.6599 (64, True)=1.5049
+    fa2 nvfp4 (16, True)=2.5256 (64, True)=2.5234
+  128x16384 round 1: xqa > fa2 fp8 > fa2 nvfp4 > nvfp4
+    xqa       16=1.0088 32=0.9997 64=1.0867 128=0.9968
+    fa2 fp8   (16, False)=3.6773 (16, True)=1.5358 (64, False)=3.6604 (64, True)=1.4981
+    fa2 nvfp4 (16, True)=2.5295 (64, True)=2.5163
+    nvfp4     1=0.7146
+  128x16384 round 2: fa2 fp8 > fa2 nvfp4 > nvfp4 > xqa
+    fa2 fp8   (16, False)=3.6723 (16, True)=1.5379 (64, False)=3.6620 (64, True)=1.5010
+    fa2 nvfp4 (16, True)=2.5290 (64, True)=2.5233
+    nvfp4     1=0.7191
+    xqa       16=1.0077 32=1.0669 64=0.9953 128=0.9947
+  128x16384 round 3: fa2 nvfp4 > nvfp4 > xqa > fa2 fp8
+    fa2 nvfp4 (16, True)=2.5257 (64, True)=2.5223
+    nvfp4     1=0.7170
+    xqa       16=1.0088 32=1.0545 64=0.9989 128=0.9921
+    fa2 fp8   (16, False)=3.6789 (16, True)=1.5347 (64, False)=3.6566 (64, True)=1.5005

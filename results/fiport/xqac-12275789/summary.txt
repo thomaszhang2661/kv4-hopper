@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "$HOME/flashinfer-port/.kv4port/xqa_cause.py", line 144, in <module>
+    main()
+  File "$HOME/flashinfer-port/.kv4port/xqa_cause.py", line 132, in main
+    summarize(p)
+  File "$HOME/flashinfer-port/.kv4port/xqa_cause.py", line 83, in summarize
+    hdr = next(i for i, r in enumerate(rows) if "gpu__time_duration.sum" in r)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+Traceback (most recent call last):
+  File "$HOME/flashinfer-port/.kv4port/xqa_cause.py", line 144, in <module>
+    main()
+  File "$HOME/flashinfer-port/.kv4port/xqa_cause.py", line 132, in main
+    summarize(p)
+  File "$HOME/flashinfer-port/.kv4port/xqa_cause.py", line 83, in summarize
+    hdr = next(i for i, r in enumerate(rows) if "gpu__time_duration.sum" in r)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+Traceback (most recent call last):
+  File "$HOME/flashinfer-port/.kv4port/xqa_cause.py", line 144, in <module>
+    main()
+  File "$HOME/flashinfer-port/.kv4port/xqa_cause.py", line 132, in main
+    summarize(p)
+  File "$HOME/flashinfer-port/.kv4port/xqa_cause.py", line 83, in summarize
+    hdr = next(i for i, r in enumerate(rows) if "gpu__time_duration.sum" in r)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

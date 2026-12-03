@@ -8,7 +8,7 @@ post-RoPE K of that layer: s_h(p) = q_h . k_p / sqrt(d). The needle is the inser
 for <key> is: <val>." (tokenized on its own, so it appears verbatim in the prompt); distractors are all other tokens of
 the haystack (between the prompt's preamble and its question). Per head:
     margin_h = max over needle tokens of s - max over distractor tokens of s
-in three variants of K: bf16; fp8 (one scale per tensor, as kv4.formats "fp8"); recipe (NVFP4 with K rotation and the
+in three variants of K: bf16; fp8 (one scale per tensor, as kv4_hopper.formats "fp8"); recipe (NVFP4 with K rotation and the
 prompt's K mean, 4 BF16 sink tokens, layer 0 in BF16: config nvfp4_khs:4 with layer 0 skipped). V is not involved.
 Also, per head, the score noise: std over distractors of (s_variant - s_bf16).
 
@@ -72,7 +72,9 @@ def main():
             hs = kwargs.get("hidden_states", args[0] if args else None)
             pe = kwargs.get("position_embeddings", args[1] if len(args) > 1 else None)
             cos, sin = pe
-            grab[li] = (hs[:, -1:].detach(), cos[:, -1:].detach(), sin[:, -1:].detach())
+            # 11-29: clone, so only the last token is kept; a sliced view kept each layer's whole (1, S, 4096) hidden state
+            # alive (32 x ~1 GB at 120K), and kv4e3m0 12244084 ran out of memory on an 80 GB A100
+            grab[li] = (hs[:, -1:].detach().clone(), cos[:, -1:].detach().clone(), sin[:, -1:].detach().clone())
         return f
 
     for li, layer in enumerate(layers):

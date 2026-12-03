@@ -15,7 +15,7 @@ from pathlib import Path
 
 import torch
 
-from kv4.formats import rotate
+from kv4_hopper.formats import rotate
 
 HEADROOM = 2.0
 

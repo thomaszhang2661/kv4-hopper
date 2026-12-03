@@ -73,6 +73,9 @@ for cfg in $CONFIGS; do
   case $cfg in
     recipe) envs="KV4_VLLM=1 KV4_CALIB=$CALIB KV4_FORMAT=nvfp4 KV4_KMEAN=1 KV4_SINKS=1 KV4_BOUNDARY=0"
             args="--kv-cache-dtype ultraquant_4bit --block-size 64" ;;
+    recipe_cap) envs="KV4_VLLM=1 KV4_CALIB=$CALIB KV4_FORMAT=nvfp4 KV4_KMEAN=1 KV4_SINKS=1 KV4_BOUNDARY=0"  # 12-03 P6
+            # the recipe with its cache capped at FP8's token capacity (Qwen3-32B: 505,856 tokens = 7,904 pages of 64)
+            args="--kv-cache-dtype ultraquant_4bit --block-size 64 --num-gpu-blocks-override ${KVCAP_BLOCKS:-7904}" ;;
     recipe_k8) envs="KV4_VLLM=1 KV4_CALIB=$CALIB KV4_FORMAT=nvfp4 KV4_KMEAN=1 KV4_SINKS=1 KV4_BOUNDARY=0 KV4_K8=1"  # 11-22: C1
             args="--kv-cache-dtype ultraquant_4bit --block-size 64" ;;
     fp8_fi) envs="KV4_VLLM=0"; args="--kv-cache-dtype fp8 --attention-backend FLASHINFER" ;;
@@ -116,6 +119,12 @@ for cfg in $CONFIGS; do
   done
   if [ $ok != 1 ]; then echo "RESULT $cfg: server not healthy after 2 attempts"; continue; fi
   grep -E "KV cache size|Maximum concurrency|kv4-hopper" logs/serve-$SLURM_JOB_ID-$cfg.log | head -5
+  # 12-03 P6: KV_EXPECT (digits, e.g. 505856; no comma, --export splits on commas) = the token capacity this run must
+  # have; otherwise it is invalid and not measured
+  kvtok=$(grep -oE "GPU KV cache size: [0-9,]+ tokens" logs/serve-$SLURM_JOB_ID-$cfg.log | head -1 | grep -oE "[0-9,]+" | tr -d ,)
+  if [ -n "${KV_EXPECT:-}" ] && [ "$kvtok" != "$KV_EXPECT" ]; then
+    echo "RESULT $cfg: KV cache size is not $KV_EXPECT tokens: run invalid, not measured"; kill -9 -- -$srv 2>/dev/null; sleep 10; continue
+  fi
   echo "RESULT $cfg: backend $(grep -oE "decode_backend=[a-z_-]+, kv_cache_dtype=[a-z0-9_.]+" logs/serve-$SLURM_JOB_ID-$cfg.log | sort -u | tr '\n' ' ')"  # 11-18
   echo "RESULT $cfg: env ${KV4_ENV:-vllm033}, FA $(grep -oE "upgrading FlashAttention [0-9] -> [0-9]|FlashAttention version [0-9]|kv4-hopper: ultraquant_4bit[^,]*" logs/serve-$SLURM_JOB_ID-$cfg.log | sort -u | tr '\n' ';')"  # 11-22
   rv=RATES_$cfg  # 11-22: per-config rates (e.g. RATES_fp8_fa4="1.25 1.3"), default RATES

@@ -10,8 +10,8 @@ import torch
 import triton
 import triton.language as tl
 
-from kv4.formats import quantize
-from kv4.kernels.decode_triton import _plan_splits
+from kv4_hopper.formats import quantize
+from kv4_hopper.kernels.decode_triton import _plan_splits
 
 PEAK_GBS = {"H200": 4800, "H100": 3350, "A100": 2039}
 

@@ -1,0 +1,9 @@
+# top 8 KV heads by copy score (max over query heads), 32768, 20 prompts, 73ebc22
+15 7  # 0.372
+16 5  # 0.314
+8 0  # 0.295
+16 0  # 0.279
+15 0  # 0.269
+20 3  # 0.265
+27 1  # 0.205
+24 6  # 0.181

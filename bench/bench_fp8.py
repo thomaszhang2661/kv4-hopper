@@ -8,8 +8,8 @@ import math
 import torch
 import triton
 
-from kv4.formats import quantize
-from kv4.kernels.decode_triton import decode_attention
+from kv4_hopper.formats import quantize
+from kv4_hopper.kernels.decode_triton import decode_attention
 
 HQ, HKV, D = 32, 8, 128
 for b, s in [(32, 16384), (64, 65536)]:

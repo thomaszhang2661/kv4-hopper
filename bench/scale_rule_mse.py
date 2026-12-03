@@ -14,7 +14,7 @@ import os
 
 import torch
 
-from kv4.formats import e2m1_decode, e2m1_encode, rotate
+from kv4_hopper.formats import e2m1_decode, e2m1_encode, rotate
 
 CS = (0.125, 0.14, 0.15, 0.156, 0.166, 0.177, 0.19, 0.2, 0.21, 0.22, 0.25)
 

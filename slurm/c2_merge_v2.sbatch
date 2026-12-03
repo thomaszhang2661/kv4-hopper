@@ -31,7 +31,7 @@ if has build; then
       fi
       export PYTHONPATH=$SLURM_SUBMIT_DIR TORCH_CUDA_ARCH_LIST=9.0a MAX_JOBS=16
       for e in decode_fp4_k8 merge store_fp4 decode_fp4; do
-        python -c "import importlib; importlib.import_module('kv4.cuda.$e').ext()" > logs/c2m2build-$SLURM_JOB_ID-$envn-$e.log 2>&1
+        python -c "import importlib; importlib.import_module('kv4_hopper.cuda.$e').ext()" > logs/c2m2build-$SLURM_JOB_ID-$envn-$e.log 2>&1
         if grep -q -E "error:|Error building" logs/c2m2build-$SLURM_JOB_ID-$envn-$e.log; then echo "BUILD $envn $e FAILED"; grep -m5 -E "error" logs/c2m2build-$SLURM_JOB_ID-$envn-$e.log; exit 1; fi
         echo "BUILD $envn $e ok (import: $(tail -1 logs/c2m2build-$SLURM_JOB_ID-$envn-$e.log | cut -c1-120))"
       done

@@ -10,9 +10,9 @@ import math
 import torch
 import triton
 
-from kv4.formats import quantize
-from kv4.kernels.decode_triton import decode_attention
-from kv4.reference import decode_attention_ref
+from kv4_hopper.formats import quantize
+from kv4_hopper.kernels.decode_triton import decode_attention
+from kv4_hopper.reference import decode_attention_ref
 
 HQ, HKV, D = 32, 8, 128
 print(torch.cuda.get_device_name(), flush=True)

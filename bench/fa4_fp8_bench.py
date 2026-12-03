@@ -9,6 +9,7 @@ docs/fa4_baseline_log.md has the setup and the prediction. One GPU job runs thre
                 cu_seqlens_q, seqused_k, causal, max_seqlen_q 1; best of pages 16/32/64/128 x num_splits in
                 {0 = FA4's heuristic, 1, 2, 4, 8, 16, 32}; "fa4_vllm" = page 16, num_splits 32 (vLLM's default block
                 size and its cap for CUDA-graph decode)
+  --part fa3    (12-02, H100 driver 545) upstream FlashAttention-3 3.0.1 FP8 (cu126 wheel) with vLLM 0.33's FP8 arguments
   --merge       writes results/fa4_fp8_H200_<tag>.csv and prints the ratio table
 
 Every implementation is timed with bench.bench_decode.timeit, eagerly (as the paper's tables) and as a CUDA-graph replay
@@ -29,6 +30,13 @@ HQ, HKV, D = 32, 8, 128
 SM = 1 / math.sqrt(D)
 SHAPES = "1x16384,1x65536,1x131072,4x32768,8x65536,16x32768,16x131072,32x4096,32x16384,64x16384,128x16384"
 PAGES = (16, 32, 64, 128)
+
+
+def plugin_rule_splits(b, sms=132):
+    """The split count kv4_vllm.backend picks with its defaults (recipe: v2 sink merge): min(cap, 2 * SMs // (B * H_kv)),
+    cap 33 at B = 1 (_MAX_SPLITS_B1, also C2's) and 16 otherwise (_MAX_SPLITS). Fixed per batch size: vLLM captures
+    decode as CUDA graphs per batch size, so the plugin cannot follow the context length."""
+    return max(1, min(33 if b == 1 else 16, 2 * sms // (b * HKV)))
 FA4_SPLITS = (0, 1, 2, 4, 8, 16, 32)
 FIELDS = ["gpu", "commit", "tag", "impl", "config", "timing", "batch", "ctx", "ms", "gbs", "peak_frac", "note"]
 ROOT = Path(__file__).resolve().parent.parent
@@ -98,9 +106,9 @@ def part_ours(a, R):
     from bench.xqa_compare import paged
     from flashinfer.decode import xqa_batch_decode_with_kv_cache
     import flashinfer
-    from kv4.cuda import decode_fp4 as df
-    from kv4.cuda import decode_fp4_k8 as k8
-    from kv4.cuda import merge as mg
+    from kv4_hopper.cuda import decode_fp4 as df
+    from kv4_hopper.cuda import decode_fp4_k8 as k8
+    from kv4_hopper.cuda import merge as mg
     print("flashinfer", flashinfer.__version__, "torch", torch.__version__, flush=True)
     ws = torch.zeros(512 * 2**20, dtype=torch.uint8, device="cuda")  # XQA workspace
     ef, ek, em = df.ext(), k8.ext(), mg.ext()
@@ -160,8 +168,8 @@ def part_paged(a, R):
     from flashinfer.decode import xqa_batch_decode_with_kv_cache
     import flashinfer
     from bench.bench_decode import quantize_chunked
-    from kv4.cuda import decode_fp4 as df
-    from kv4.cuda import merge as mg
+    from kv4_hopper.cuda import decode_fp4 as df
+    from kv4_hopper.cuda import merge as mg
     print("flashinfer", flashinfer.__version__, "torch", torch.__version__, "KV4_K8V", os.environ.get("KV4_K8V", "(.cu default)"),
           flush=True)
     ws = torch.zeros(512 * 2**20, dtype=torch.uint8, device="cuda")
@@ -170,11 +178,20 @@ def part_paged(a, R):
         b, s = map(int, shape.split("x"))
         splits_list = [sp for sp in (1, 2, 4, 8, 16, 32, 64) if s % (sp * 256) == 0 and sp * HKV * b <= 32768]
         fns, _ = make_impls(b, s, 4)
+        rsp = plugin_rule_splits(b)
         for impl, fn in fns.items():
             for sp in splits_list:
                 e, g = time_both(lambda: fn(sp))
                 R.add(impl, f"splits={sp}", "eager", b, s, e, b * HKV * s * 144)
                 R.add(impl, f"splits={sp}", "graph", b, s, g, b * HKV * s * 144)
+            # 12-02 (external review): the split the plugin's fixed rule picks, timed in the same process, so the table
+            # can show ours without per-shape tuning (it may not divide s; the plugin's kernels handle that)
+            try:
+                e, g = time_both(lambda: fn(rsp))
+                R.add(impl, f"rule={rsp}", "eager", b, s, e, b * HKV * s * 144)
+                R.add(impl, f"rule={rsp}", "graph", b, s, g, b * HKV * s * 144)
+            except Exception as ex:
+                print(f"{impl} B={b} S={s} rule split {rsp}: FAILED {str(ex).splitlines()[0][:200]}", flush=True)
         del fns
         torch.cuda.empty_cache()
         q, k, v = inputs(b, s)
@@ -350,6 +367,141 @@ def part_fa4(a, R):
         R.write()
 
 
+def part_fa3(a, R):
+    """12-02 (outside review B: FServe footing; plan_EN 12-02 "H100 budget test"): FlashAttention-3 FP8 decode on
+    H100 (d4041, driver 545), where vLLM's CUDA 13 wheels (and their vllm_flash_attn FA3) cannot run. Upstream FA3
+    3.0.1 from PyTorch's cu126 wheel index (abi3, /scratch/$USER/pylibs/fa3_cu126 on PYTHONPATH; kv4base untouched),
+    called with the arguments vLLM 0.33's FlashAttentionImpl passes on an FP8 KV cache: E4M3 query (q_scale 1.0), NHD
+    paged K / V, cu_seqlens_q = arange(B + 1), max_seqlen_q 1, per-sequence cache lengths, causal, (seq, kv head)
+    descales expanded from one scale. Configurations: pages 16/32/64/128 x num_splits {0 = FA3's heuristic, 1, ..., 32};
+    "fa3_vllm" = page 16 with vLLM's CUDA-graph setting (scheduler metadata from get_scheduler_metadata, num_splits
+    32, vLLM's default cap flash_attn_max_num_splits_for_cuda_graph). Not vLLM's fork of FA3 (vllm-flash-attn): same
+    kernel family, not the same build. Eager and CUDA-graph timed with this script's timer."""
+    import importlib.metadata as md
+    import inspect
+    import flash_attn_interface as fai
+    print("flash_attn_3", md.version("flash_attn_3") if _has(md, "flash_attn_3") else "?", "from", fai.__file__,
+          "torch", torch.__version__, flush=True)
+    sig = inspect.signature(fai.flash_attn_with_kvcache)
+    print("flash_attn_with_kvcache", sig, flush=True)
+    gsm = getattr(fai, "get_scheduler_metadata", None)
+    one = torch.ones(1, 1, dtype=torch.float32, device="cuda")
+
+    def make(q8, kp, vp, bt, b, s, ns, meta=None, mode=("varlen", False)):
+        """mode = (q layout, contiguous descales). varlen: q (B, HQ, D) + cu_seqlens_q, as vLLM; batch: q (B, 1, HQ, D)."""
+        varlen, contig = mode[0] == "varlen", mode[1]
+        cu = torch.arange(b + 1, dtype=torch.int32, device="cuda")
+        sl = torch.full((b,), s, dtype=torch.int32, device="cuda")
+        d = torch.ones(b, HKV, dtype=torch.float32, device="cuda") if contig else one.expand(b, HKV)
+        kw = dict(cache_seqlens=sl, page_table=bt, q_descale=d, k_descale=d, v_descale=d, softmax_scale=SM,
+                  causal=True, num_splits=ns)
+        if varlen:
+            kw.update(cu_seqlens_q=cu, max_seqlen_q=1)
+        if meta is not None:
+            kw["scheduler_metadata"] = meta
+        qq = q8 if varlen else q8.reshape(b, 1, HQ, D)
+
+        def fn():  # returns the output (no copy inside the timed call)
+            o = fai.flash_attn_with_kvcache(qq, kp, vp, **kw)
+            return o[0] if isinstance(o, tuple) else o
+        return fn
+
+    def vllm_meta(b, s, page, ns, mode):
+        if gsm is None:
+            return None
+        cu = torch.arange(b + 1, dtype=torch.int32, device="cuda")
+        sl = torch.full((b,), s, dtype=torch.int32, device="cuda")
+        kw = dict(cu_seqlens_q=cu) if mode[0] == "varlen" else {}
+        return gsm(batch_size=b, max_seqlen_q=1, max_seqlen_k=s, num_heads_q=HQ, num_heads_kv=HKV, headdim=D,
+                   cache_seqlens=sl, qkv_dtype=torch.float8_e4m3fn, page_size=page, causal=True, num_splits=ns, **kw)
+
+    def setup(k, v, b, s, page):
+        kp = paged_nhd(k.to(torch.float8_e4m3fn), b, s, page)
+        vp = paged_nhd(v.to(torch.float8_e4m3fn), b, s, page)
+        bt = torch.arange(b * (s // page), dtype=torch.int32, device="cuda").reshape(b, s // page)
+        return kp, vp, bt
+
+    # call form: vLLM's (varlen q, stride-0 expanded descales) first; the first form this FA3 build accepts is used
+    # for every timing (printed). Then correctness against an FP32 reference on the same E4M3 q / K / V.
+    mode = None
+    for b, s in ((2, 4096), (1, 16384)):
+        q, k, v = inputs(b, s)
+        q8 = q.to(torch.float8_e4m3fn)
+        k8, v8 = k.to(torch.float8_e4m3fn), v.to(torch.float8_e4m3fn)
+        r8 = ref_attn(q8, k8, v8)
+        rx = ref_attn(q, k8, v8)
+        for page in (16, 64):
+            kp, vp, bt = setup(k, v, b, s, page)
+            for ns in (0, 4, 32):
+                try:
+                    if mode is None:
+                        for m in (("varlen", False), ("varlen", True), ("batch", False), ("batch", True)):
+                            try:
+                                out = make(q8, kp, vp, bt, b, s, ns, mode=m)()
+                                torch.cuda.synchronize()
+                                mode = m
+                                print(f"fa3 call form: q {m[0]}, descales {'contiguous' if m[1] else 'expanded'}",
+                                      flush=True)
+                                break
+                            except Exception as ex:  # noqa: BLE001
+                                print(f"fa3 call form {m} rejected: {str(ex).splitlines()[0][:160]}", flush=True)
+                        if mode is None:
+                            raise SystemExit("fa3: no call form works")
+                    else:
+                        out = make(q8, kp, vp, bt, b, s, ns, mode=mode)()
+                    torch.cuda.synchronize()
+                    print(f"fa3 B={b} S={s} page={page} splits={ns}: max|fa3 - ref(q e4m3)| "
+                          f"{(out.float().reshape(r8.shape) - r8).abs().max().item():.2e}, max|ref(q e4m3) - ref(q exact)| "
+                          f"{(r8 - rx).abs().max().item():.2e}, max|ref| {r8.abs().max().item():.2e}", flush=True)
+                except SystemExit:
+                    raise
+                except Exception as ex:  # noqa: BLE001
+                    print(f"fa3 B={b} S={s} page={page} splits={ns}: FAILED {str(ex).splitlines()[0][:200]}", flush=True)
+            del kp, vp, bt
+        del q, k, v, k8, v8
+    torch.cuda.empty_cache()
+
+    for shape in a.shapes.split(","):
+        b, s = map(int, shape.split("x"))
+        q, k, v = inputs(b, s)
+        q8 = q.to(torch.float8_e4m3fn)
+        nb = b * HKV * s * 256
+        first = None
+        for page in PAGES:
+            kp, vp, bt = setup(k, v, b, s, page)
+            cfgs = [(ns, None) for ns in FA4_SPLITS]
+            if page == 16:
+                try:
+                    cfgs.append((32, vllm_meta(b, s, page, 32, mode)))
+                except Exception as ex:  # noqa: BLE001
+                    print(f"fa3 B={b} S={s}: get_scheduler_metadata FAILED {str(ex).splitlines()[0][:200]}", flush=True)
+            for ns, meta in cfgs:
+                fn = make(q8, kp, vp, bt, b, s, ns, meta=meta, mode=mode)
+                try:
+                    out = fn().reshape(b, HQ, D)
+                    torch.cuda.synchronize()
+                except Exception as ex:  # noqa: BLE001
+                    print(f"fa3 B={b} S={s} page={page} splits={ns} meta={meta is not None}: FAILED "
+                          f"{str(ex).splitlines()[0][:200]}", flush=True)
+                    continue
+                if first is None:
+                    first = out.clone()
+                diff = (out.float() - first.float()).abs().max().item()
+                e, g = time_both(fn)
+                cfg = f"page={page},splits={ns}" + (",meta" if meta is not None else "")
+                note = f"maxdiff_vs_first={diff:.1e},q_{mode[0]}" + (",contig_descale" if mode[1] else "")
+                impl = "fa3_vllm" if meta is not None else "fa3_fp8"
+                R.add(impl, cfg, "eager", b, s, e, nb, note)
+                R.add(impl, cfg, "graph", b, s, g, nb, note)
+                print(f"{impl} B={b:3d} S={s:6d} {cfg:24s} eager {e:.4f} graph {g:.4f} ms  "
+                      f"{nb / g / 1e6:.0f} GB/s (graph)  {note}", flush=True)
+                del out, fn
+            del kp, vp, bt
+        del q, k, v, q8, first
+        torch.cuda.empty_cache()
+        R.write()
+
+
 def _has(md, p):
     try:
         md.version(p)
@@ -359,9 +511,10 @@ def _has(md, p):
 
 
 def merge(a):
-    gtag = "H200"
+    gtag = a.gpu_tag  # 12-02: H100 runs (default H200, as before)
+    peak = PEAK_GBS[gtag]
     rows = []
-    for part in ("ours", "paged", "fa4", "bitdecoding"):
+    for part in ("ours", "paged", "fa4", "bitdecoding", "fa3"):
         p = ROOT / "results" / f"fa4_fp8_{gtag}_{a.tag}_{part}.csv"
         if p.exists():
             rows += list(csv.DictReader(open(p)))
@@ -390,11 +543,43 @@ def merge(a):
                 nv, c1, c2, cn, xq, f4 = (best(i, t, b, s) for i in ("paged_nvfp4", "paged_k8", "paged_c2", "cuda_nvfp4",
                                                                       "xqa_fp8", "fa4_fp8"))
                 b8 = min(xq[0], f4[0])
-                pk = lambda ms, nb: nb * b * HKV * s / ms / 1e6 / 4800
+                pk = lambda ms, nb: nb * b * HKV * s / ms / 1e6 / peak
                 print(f"{b:4d}x{s:<6d} {nv[0]:8.4f} {c1[0]:8.4f} {c2[0]:8.4f} {cn[0]:8.4f} {xq[0]:8.4f} {f4[0]:8.4f} "
                       f"{b8:8.4f} {b8 / nv[0]:6.3f} {b8 / c1[0]:6.3f} {b8 / c2[0]:6.3f} {xq[0] / nv[0]:6.3f} "
                       f"{c1[0] / c2[0]:6.3f} {nv[0] / cn[0]:7.3f} {pk(nv[0], 144):.0%},{pk(c1[0], 144):.0%},"
                       f"{pk(c2[0], 144):.0%},{pk(f4[0], 256):.0%}  {nv[1]}/{c1[1]}/{c2[1]}/{xq[1]}/{f4[1]}", flush=True)
+    if any(r["impl"].startswith("fa3") for r in rows):  # 12-02: FA3 FP8 (H100 job; plan_EN 12-02 "H100 budget test")
+        for t in ("graph", "eager"):
+            print(f"\n[{t}] FA3 FP8 vs XQA FP8 vs ours (paged); ratios = FP8 time / our time (> 1: ours faster)")
+            print(f"{'shape':>10} {'p_nvfp4':>8} {'c2':>8} {'xqa':>8} {'fa3':>8} {'fa3_vllm':>8} {'fa3/nv':>7} "
+                  f"{'fa3v/nv':>7} {'xqa/nv':>7} {'fa3/c2':>7} {'fa3/xqa':>7} %peak(nv,c2,xqa,fa3,fa3v)  fa3 config")
+            for shape in a.shapes.split(","):
+                b, s = map(int, shape.split("x"))
+                nv, c2, xq, f3, f3v = (best(i, t, b, s) for i in ("paged_nvfp4", "paged_c2", "xqa_fp8", "fa3_fp8",
+                                                                   "fa3_vllm"))
+                pk = lambda ms, nb: nb * b * HKV * s / ms / 1e6 / peak
+                print(f"{b:4d}x{s:<6d} {nv[0]:8.4f} {c2[0]:8.4f} {xq[0]:8.4f} {f3[0]:8.4f} {f3v[0]:8.4f} "
+                      f"{f3[0] / nv[0]:7.3f} {f3v[0] / nv[0]:7.3f} {xq[0] / nv[0]:7.3f} {f3[0] / c2[0]:7.3f} "
+                      f"{f3[0] / xq[0]:7.3f} {pk(nv[0], 144):.0%},{pk(c2[0], 144):.0%},{pk(xq[0], 256):.0%},"
+                      f"{pk(f3[0], 256):.0%},{pk(f3v[0], 256):.0%}  {f3[1]}", flush=True)
+    if any(r["impl"] == "paged_nvfp4" and r["config"].startswith("rule=") for r in rows):
+        # 12-02: ours at the split the plugin's fixed rule picks (no per-shape tuning) against the best FP8 kernel
+        def at(impl, t, b, s, cfg):
+            c = [float(r["ms"]) for r in rows if r["impl"] == impl and r["timing"] == t and r["config"] == cfg
+                 and int(r["batch"]) == b and int(r["ctx"]) == s and r["ms"] != "nan"]
+            return min(c) if c else float("nan")
+        for t in ("graph", "eager"):
+            print(f"\n[{t}] PLUGIN RULE (paged): ours at the plugin's split, ratios = best FP8 time / our time")
+            print(f"{'shape':>10} {'rule':>5} {'nv_rule':>8} {'nv_best':>8} {'c1_rule':>8} {'c2_rule':>8} {'best8':>8} "
+                  f"{'b8/nv_r':>7} {'b8/c1_r':>7} {'b8/c2_r':>7} {'r/b nv':>6}")
+            for shape in a.shapes.split(","):
+                b, s = map(int, shape.split("x"))
+                cfg = f"rule={plugin_rule_splits(b)}"
+                nr, c1r, c2r = (at(i, t, b, s, cfg) for i in ("paged_nvfp4", "paged_k8", "paged_c2"))
+                nb = best("paged_nvfp4", t, b, s)[0]
+                b8 = min(best("xqa_fp8", t, b, s)[0], best("fa4_fp8", t, b, s)[0])
+                print(f"{b:4d}x{s:<6d} {plugin_rule_splits(b):5d} {nr:8.4f} {nb:8.4f} {c1r:8.4f} {c2r:8.4f} {b8:8.4f} "
+                      f"{b8 / nr:7.3f} {b8 / c1r:7.3f} {b8 / c2r:7.3f} {nr / nb:6.3f}", flush=True)
     if any(r["impl"] == "bitdecoding" for r in rows):  # 11-28: BitDecoding Hopper INT4 against the plugin's kernels
         for t in ("graph", "eager"):
             print(f"\n[{t}] BitDecoding INT4 (68 B/row) vs paged NVFP4 (72 B/row), C2 and best FP8; ratios = its time / ours")
@@ -408,7 +593,7 @@ def merge(a):
                           and r["ms"] != "nan"] or [(float("nan"), "")])
                 nv, c2 = best("paged_nvfp4", t, b, s), best("paged_c2", t, b, s)
                 b8 = min(best("xqa_fp8", t, b, s)[0], best("fa4_fp8", t, b, s)[0])
-                pk = lambda ms, nb: nb * b * HKV * s / ms / 1e6 / 4800
+                pk = lambda ms, nb: nb * b * HKV * s / ms / 1e6 / peak
                 print(f"{b:4d}x{s:<6d} {bd[0]:8.4f} {ba[0]:8.4f} {nv[0]:8.4f} {c2[0]:8.4f} {b8:8.4f} {bd[0] / nv[0]:6.3f} "
                       f"{bd[0] / c2[0]:6.3f} {bd[0] / b8:6.3f} {pk(bd[0], 136):.0%},{pk(nv[0], 144):.0%}  {bd[1]}", flush=True)
     for t in ("graph", "eager"):
@@ -427,10 +612,11 @@ def merge(a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--part", choices=("ours", "paged", "fa4", "bitdecoding"))
+    p.add_argument("--part", choices=("ours", "paged", "fa4", "bitdecoding", "fa3"))
     p.add_argument("--merge", action="store_true")
     p.add_argument("--tag", default="v1")
     p.add_argument("--shapes", default=SHAPES)
+    p.add_argument("--gpu-tag", default="H200", help="merge: which GPU's part files (12-02: H100)")
     a = p.parse_args()
     if a.merge:
         return merge(a)
@@ -438,9 +624,11 @@ def main():
     commit = os.environ.get("KV4_COMMIT", "unset")
     print(gpu, "commit", commit, "part", a.part, flush=True)
     R = Rows(a.tag, gpu, commit)
-    R.path = ROOT / "results" / f"fa4_fp8_H200_{a.tag}_{a.part}.csv"
+    gtag = next((k for k in PEAK_GBS if k in gpu), "H200")  # 12-02: H100 runs get their own name (H200 as before)
+    R.path = ROOT / "results" / f"fa4_fp8_{gtag}_{a.tag}_{a.part}.csv"
     try:
-        {"ours": part_ours, "paged": part_paged, "fa4": part_fa4, "bitdecoding": part_bitdecoding}[a.part](a, R)
+        {"ours": part_ours, "paged": part_paged, "fa4": part_fa4, "bitdecoding": part_bitdecoding,
+         "fa3": part_fa3}[a.part](a, R)
     finally:
         R.write()
 

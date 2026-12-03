@@ -1,0 +1,9 @@
+# FlashInfer 0.7.3 fa2 decode, B = 32, S = 16K: timing (bench/ncu_target.py --time) and NVBit counts (bench/nvbit_summary.py); job 12228584
+NVIDIA L40S, 570.86.15
+TIME impl=fi_bf16 B=32 S=16384 ms=2.9532 GB/s=727 peak_frac=nan gpu=NVIDIA L40S
+TIME impl=fi_fp8 B=32 S=16384 ms=1.5390 GB/s=698 peak_frac=nan gpu=NVIDIA L40S
+TIME impl=fi_nvfp4 B=32 S=16384 ms=0.9380 GB/s=644 peak_frac=nan gpu=NVIDIA L40S
+impl            kernels inst/value  inst/B static budget    BW issue util issue cap  top opcodes per value
+fi_bf16               1       3.23    1.61    nan    23%   90%        21%      100%  FMUL 0.53, IMAD 0.36, IADD3 0.35, HMMA 0.26, LOP3 0.24, SHF 0.20, LDSM 0.19, MOV 0.17, ISETP 0.15, LDGSTS 0.13
+fi_fp8                2       6.13    6.13    nan    88%   56%        49%      100%  LOP3 1.14, IMAD 1.04, PRMT 0.88, SHFL 0.64, HFMA2 0.50, FMUL 0.27, HMMA 0.26, LEA 0.25, IADD3 0.25, LDSM 0.16
+fi_nvfp4              2       9.02   16.04    nan   230%   19%        44%       43%  PRMT 2.13, IMAD 1.59, LOP3 1.29, HFMA2 0.75, SHFL 0.52, LDS 0.40, SHF 0.36, IADD3 0.32, FMUL 0.27, HMMA 0.26

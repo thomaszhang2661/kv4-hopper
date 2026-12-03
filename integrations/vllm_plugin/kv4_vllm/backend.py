@@ -10,7 +10,7 @@ slots, found through the sequence's first block id) and swapped in for their 4-b
 splits); a sequence whose slot was reused falls back to plain 4-bit. The recipe is
 KV4_CALIB=... KV4_KMEAN=1 KV4_SINKS=1 KV4_BOUNDARY=0.
 KV4_K8=1 (11-21, C1, default off; with KV4_FORMAT=nvfp4): K is stored with one E4M3 scale per 32 dims in the layout of
-kv4/cuda/decode_fp4_k8.cu and QK^T runs on FP8 tensor cores (q in E4M3 with one scale per sequence and kv head); V,
+kv4_hopper/cuda/decode_fp4_k8.cu and QK^T runs on FP8 tensor cores (q in E4M3 with one scale per sequence and kv head); V,
 the page size (9216) and everything else as the recipe. docs/c1_plugin_log.md.
 KV4_K8=2 (11-22, C2, default off): C1 plus P V on FP8 tensor cores: V stored with one E4M3 scale per (channel, 32
 tokens of a page) (StoreC2), P rounded to E4M3 in the kernel (decode_fp4_k8.cu C2). Same 9216-byte pages. With sinks,
@@ -27,7 +27,10 @@ import torch
 from vllm.logger import init_logger
 from vllm.v1.attention.backends.ultraquant_attn import UltraQuantAttentionBackend, UltraQuantAttentionImpl
 
-logger = init_logger(__name__)
+# 11-30: under "vllm." so vLLM's handler prints it. vLLM configures only the "vllm" logger (propagate off); a plain
+# "kv4_vllm.backend" logger fell through to Python's last-resort handler (WARNING and up), so every INFO line here
+# (calibration file, slot format, sinks) was silently dropped, and the package test's log checks failed (12240253).
+logger = init_logger(f"vllm.{__name__}")
 NUM_SMS = 132
 NSK = 4             # sink tokens
 MAP_SIZE = 1 << 18  # block ids covered by the sink map (16.7M tokens at 64 per block)
@@ -95,13 +98,23 @@ def _fmt():
 _CALIB = None
 
 
-def _calib():
+def _calib(impl=None):
+    """pkg-0.1: the calibration for the served model, found and checked once (kv4_vllm/calib.py): KV4_CALIB or the
+    bundled file for the model; a missing or mismatched file raises CalibrationError at model construction (the first
+    call comes from KV4UltraQuantImpl.__init__, inside vLLM's model init where the vLLM config is current)."""
     global _CALIB
     if _CALIB is None:
-        path = os.environ.get("KV4_CALIB")
-        assert path, "KV4_FORMAT=nvfp4 needs KV4_CALIB (per-layer tensor scales, bench/calib_kv.py)"
-        _CALIB = torch.load(path, map_location="cpu")
-        logger.info("kv4-hopper: calibration %s (%s, %d layers)", path, _CALIB.get("model"), len(_CALIB["layers"]))
+        from vllm.config import get_current_vllm_config
+        from kv4_vllm import calib as C
+        mc = get_current_vllm_config().model_config
+        served = mc.model
+        path, src = C.resolve(served)
+        cal = torch.load(path, map_location="cpu", weights_only=True)
+        hs = impl.head_size if impl is not None else mc.get_head_size()
+        C.check(cal, path, served, mc.get_total_num_hidden_layers(), mc.get_total_num_kv_heads(), hs)
+        _CALIB = cal
+        logger.info("kv4-hopper: calibration %s (%s; made for %s, %d layers) for %s", path, src, cal.get("model"),
+                    len(cal["layers"]), served)
     return _CALIB
 
 
@@ -123,6 +136,13 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
     _kv4_layer = None
     _kv4_mu = None
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # pkg-0.1: find and check the calibration while the model is being built, so that a missing or mismatched
+        # file stops the engine at start-up with a clear message instead of at the first forward
+        if _fmt() == "nvfp4":
+            _calib(self)
+
     def _kv4_set_layer(self, layer):
         if self._kv4_layer is None and layer is not None:
             m = re.search(r"layers\.(\d+)\.", getattr(layer, "layer_name", "") or "")
@@ -132,7 +152,7 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
     def _kv4(self, device, layer=None):
         self._kv4_set_layer(layer)
         if self._kv4_store is None:
-            from kv4.cuda.store_fp4 import StoreC2, StoreK8, StoreMXFP4, StoreNVFP4
+            from kv4_hopper.cuda.store_fp4 import StoreC2, StoreK8, StoreMXFP4, StoreNVFP4
             assert self.head_size == 128 and self.num_heads % self.num_kv_heads == 0 and \
                 1 <= self.num_heads // self.num_kv_heads <= 8, "kv4 kernels: head_dim 128, 1..8 query heads per kv head"
             self._kv4_nv = _fmt() == "nvfp4"
@@ -202,7 +222,7 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
         if self._kv4_nv:
             k4, v4 = st.dequant_raw(pages, bt0.int(), n * 64)
         else:
-            from kv4.cuda.store_fp4 import dequant_pages_cuda
+            from kv4_hopper.cuda.store_fp4 import dequant_pages_cuda
             k4, v4 = dequant_pages_cuda(pages, bt0.int(), n * 64, st.tabs, rot_k=False)
         hk = self.num_kv_heads
         k4 = k4.view(n, 64, hk, -1)[:, :NSK]
@@ -244,8 +264,8 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
            self._kv4_mu)
 
     def _decode_attention(self, query, kv_cache, attn_metadata, Pi, centroids, PiT=None, layer=None):
-        from kv4.cuda import decode_fp4 as df
-        from kv4.cuda import merge as mg
+        from kv4_hopper.cuda import decode_fp4 as df
+        from kv4_hopper.cuda import merge as mg
         self._kv4(query.device, layer)
         b = query.shape[0]
         # 11-13: KV4_MAX_SPLITS (default 16); with few KV heads (Qwen3-30B-A3B: 4) B=1 gave only 64 CTAs on 132 SMs
@@ -260,7 +280,7 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
         hk, g = self.num_kv_heads, self.num_heads // self.num_kv_heads
         gk = 4 if g <= 4 else 8  # 11-12: the kernel runs 4 or 8 heads per kv head; q is zero-padded to that
         if getattr(self, "_kv4_c2", False):  # 11-22 C2: q prep as C1; the kernel masks valid sinks, the merge adds them
-            from kv4.cuda import decode_fp4_k8 as k8
+            from kv4_hopper.cuda import decode_fp4_k8 as k8
             q8, qs, _ = mg.prep_q_rot8(query, hk, True)
             pages = self._kv4_pages(kv_cache)
             if self._kv4_sinks:
@@ -280,7 +300,7 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
                 out = out.view(b, hk, gk, -1)[:, :, :g].reshape(b, hk * g, -1)
             return out.to(query.dtype)
         if getattr(self, "_kv4_k8", False):  # 11-21 C1: q in E4M3 per (sequence, kv head); the sink merge below must
-            from kv4.cuda import decode_fp4_k8 as k8  # use the q the kernel used (qd) so the 4-bit sink copies cancel
+            from kv4_hopper.cuda import decode_fp4_k8 as k8  # use the q the kernel used (qd) so the 4-bit sink copies cancel
             if _K8_PREP_TWO:  # the 11-21 two-launch prep (prep_q_rot, then prep_q8), kept for timing comparisons
                 qh = mg.prep_q_rot(query, hk, True)
                 o, ml, qh = k8.decode_paged(self._kv4_pages(kv_cache), attn_metadata.block_table,
@@ -360,7 +380,7 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
             self._kv4_capture_sinks(key, value, self._kv4_pages(kv_cache), attn_metadata, qsl, lens)
         if all(lens[i] == qsl[i + 1] - qsl[i] for i in range(len(qsl) - 1)):
             return super()._prefill_attention(query, key, value, kv_cache, attn_metadata, Pi, centroids, PiT, layer)
-        from kv4.cuda.store_fp4 import dequant_pages, dequant_pages_cuda
+        from kv4_hopper.cuda.store_fp4 import dequant_pages, dequant_pages_cuda
         deq = dequant_pages if os.environ.get("KV4_TORCH_DEQUANT") == "1" else dequant_pages_cuda
         st = self._kv4(query.device, layer)
         pages = self._kv4_pages(kv_cache)
@@ -370,7 +390,7 @@ class KV4UltraQuantImpl(UltraQuantAttentionImpl):
             out[qsl[-1]:].zero_()  # padding rows
         # 11-13: all cu_seqlens in one non-blocking copy (two torch.tensor(..., device) per request synchronized)
         cus = _h2d([x for i in range(len(qsl) - 1) for x in (0, qsl[i + 1] - qsl[i], 0, lens[i])], torch.int32, dev)
-        from kv4.cuda.store_fp4 import ext as store_ext
+        from kv4_hopper.cuda.store_fp4 import ext as store_ext
         nv = self._kv4_nv
         ts = (st.ts_k, st.ts_v) if nv else (1.0, 1.0)
         for i in range(len(qsl) - 1):

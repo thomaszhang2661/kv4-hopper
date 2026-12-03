@@ -1,4 +1,4 @@
-"""The CUDA kernels (kv4/cuda, sm_90a) against FP32 references: every correctness check of the bench/*_check.py
+"""The CUDA kernels (kv4_hopper/cuda, sm_90a) against FP32 references: every correctness check of the bench/*_check.py
 scripts, run with KV4_CHECK_ONLY=1 (skips their timing sections; exit status = result). Needs a Hopper GPU and
 nvcc (the kernels JIT-build on first use). Run: slurm/gpu_tests.sbatch, or `python -m pytest tests/gpu` on an H100/H200.
 

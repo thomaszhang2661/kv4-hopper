@@ -1,0 +1,109 @@
+[graph] FINAL (paged, plugin kernels): best config each; ratios = best FP8 time / our time
+     shape  p_nvfp4       c1       c2  c_nvfp4      xqa      fa4    best8  b8/nv  b8/c1  b8/c2 xqa/nv  c1/c2 pnv/cnv %peak(nv,c1,c2,fa4)  configs nv/c1/c2/xqa/fa4
+   8x65536    0.2188   0.2174   0.2149   0.2228   0.3812      nan   0.3812  1.742  1.753  1.774  1.742  1.012   0.982 82%,83%,84%,nan%  rule=4/splits=4/splits=2/page=16/
+  16x32768    0.2189   0.2176   0.2143   0.2227   0.3783      nan   0.3783  1.728  1.739  1.765  1.728  1.015   0.983 82%,83%,84%,nan%  rule=2/rule=2/splits=1/page=128/
+  16x131072   0.7977   0.7936   0.7866   0.8390   1.4484      nan   1.4484  1.816  1.825  1.841  1.816  1.009   0.951 90%,91%,92%,nan%  splits=4/splits=4/splits=8/page=32/
+  32x4096     0.0740   0.0724   0.0707   0.0747   0.1021      nan   0.1021  1.380  1.410  1.444  1.380  1.024   0.991 61%,62%,64%,nan%  splits=1/rule=1/splits=1/page=128/
+  32x16384    0.2179   0.2170   0.2149   0.2280   0.3510      nan   0.3510  1.611  1.618  1.633  1.611  1.010   0.956 83%,83%,84%,nan%  rule=1/splits=1/rule=1/page=128/
+  64x16384    0.4138   0.4112   0.4074   0.4323   0.7382      nan   0.7382  1.784  1.795  1.812  1.784  1.009   0.957 87%,88%,89%,nan%  rule=1/splits=1/splits=1/page=128/
+ 128x16384    0.8038   0.7943   0.7866   0.8404   1.3719      nan   1.3719  1.707  1.727  1.744  1.707  1.010   0.956 90%,91%,92%,nan%  rule=1/rule=1/rule=1/page=64/
+
+[eager] FINAL (paged, plugin kernels): best config each; ratios = best FP8 time / our time
+     shape  p_nvfp4       c1       c2  c_nvfp4      xqa      fa4    best8  b8/nv  b8/c1  b8/c2 xqa/nv  c1/c2 pnv/cnv %peak(nv,c1,c2,fa4)  configs nv/c1/c2/xqa/fa4
+   8x65536    0.2204   0.2191   0.2165   0.2244   0.3823      nan   0.3823  1.735  1.745  1.766  1.735  1.012   0.982 82%,82%,83%,nan%  rule=4/rule=4/splits=2/page=16/
+  16x32768    0.2212   0.2197   0.2160   0.2243   0.3793      nan   0.3793  1.715  1.726  1.756  1.715  1.017   0.986 82%,82%,83%,nan%  rule=2/rule=2/splits=1/page=32/
+  16x131072   0.7994   0.7961   0.7876   0.8198   1.4529      nan   1.4529  1.817  1.825  1.845  1.817  1.011   0.975 90%,91%,92%,nan%  splits=4/splits=4/splits=4/page=32/
+  32x4096     0.0755   0.0739   0.0723   0.0764   0.1030      nan   0.1030  1.364  1.394  1.425  1.364  1.022   0.988 60%,61%,62%,nan%  rule=1/rule=1/rule=1/page=128/
+  32x16384    0.2196   0.2189   0.2169   0.2293   0.3519      nan   0.3519  1.602  1.608  1.622  1.602  1.009   0.958 82%,82%,83%,nan%  splits=1/rule=1/splits=1/page=64/
+  64x16384    0.4161   0.4125   0.4094   0.4344   0.7388      nan   0.7388  1.776  1.791  1.805  1.776  1.008   0.958 87%,87%,88%,nan%  rule=1/rule=1/splits=1/page=128/
+ 128x16384    0.8061   0.7958   0.7884   0.8422   1.3727      nan   1.3727  1.703  1.725  1.741  1.703  1.009   0.957 89%,91%,91%,nan%  rule=1/rule=1/rule=1/page=128/
+
+[graph] FA3 FP8 vs XQA FP8 vs ours (paged); ratios = FP8 time / our time (> 1: ours faster)
+     shape  p_nvfp4       c2      xqa      fa3 fa3_vllm  fa3/nv fa3v/nv  xqa/nv  fa3/c2 fa3/xqa %peak(nv,c2,xqa,fa3,fa3v)  fa3 config
+   8x65536    0.2188   0.2149   0.3812   0.3842   0.4477   1.756   2.046   1.742   1.788   1.008 82%,84%,84%,83%,72%  page=128,splits=4
+  16x32768    0.2189   0.2143   0.3783   0.3858   0.4485   1.762   2.049   1.728   1.800   1.020 82%,84%,85%,83%,71%  page=128,splits=1
+  16x131072   0.7977   0.7866   1.4484   1.5339   1.7291   1.923   2.168   1.816   1.950   1.059 90%,92%,89%,84%,74%  page=128,splits=1
+  32x4096     0.0740   0.0707   0.1021   0.1179   0.1314   1.593   1.776   1.380   1.668   1.155 61%,64%,78%,68%,61%  page=128,splits=1
+  32x16384    0.2179   0.2149   0.3510   0.3917   0.4516   1.798   2.073   1.611   1.823   1.116 83%,84%,91%,82%,71%  page=64,splits=1
+  64x16384    0.4138   0.4074   0.7382   0.7945   0.8866   1.920   2.143   1.784   1.950   1.076 87%,89%,87%,81%,72%  page=64,splits=32
+ 128x16384    0.8038   0.7866   1.3719   1.6076   1.7761   2.000   2.210   1.707   2.044   1.172 90%,92%,93%,80%,72%  page=128,splits=16
+
+[eager] FA3 FP8 vs XQA FP8 vs ours (paged); ratios = FP8 time / our time (> 1: ours faster)
+     shape  p_nvfp4       c2      xqa      fa3 fa3_vllm  fa3/nv fa3v/nv  xqa/nv  fa3/c2 fa3/xqa %peak(nv,c2,xqa,fa3,fa3v)  fa3 config
+   8x65536    0.2204   0.2165   0.3823   0.3861   0.4487   1.752   2.036   1.735   1.783   1.010 82%,83%,84%,83%,71%  page=128,splits=8
+  16x32768    0.2212   0.2160   0.3793   0.3889   0.4484   1.758   2.027   1.715   1.800   1.025 82%,83%,85%,82%,71%  page=128,splits=32
+  16x131072   0.7994   0.7876   1.4529   1.6024   1.7667   2.005   2.210   1.817   2.035   1.103 90%,92%,88%,80%,73%  page=128,splits=16
+  32x4096     0.0755   0.0723   0.1030   0.1181   0.1327   1.564   1.758   1.364   1.633   1.147 60%,62%,78%,68%,60%  page=128,splits=1
+  32x16384    0.2196   0.2169   0.3519   0.3880   0.4522   1.767   2.059   1.602   1.789   1.103 82%,83%,91%,83%,71%  page=128,splits=1
+  64x16384    0.4161   0.4094   0.7388   0.7747   0.8844   1.862   2.125   1.776   1.892   1.049 87%,88%,87%,83%,72%  page=128,splits=0
+ 128x16384    0.8061   0.7884   1.3727   1.5915   1.7592   1.974   2.182   1.703   2.019   1.159 89%,91%,93%,81%,73%  page=64,splits=0
+
+[graph] PLUGIN RULE (paged): ours at the plugin's split, ratios = best FP8 time / our time
+     shape  rule  nv_rule  nv_best  c1_rule  c2_rule    best8 b8/nv_r b8/c1_r b8/c2_r r/b nv
+   8x65536      4   0.2188   0.2188   0.2179   0.2153   0.3812   1.742   1.749   1.771  1.000
+  16x32768      2   0.2189   0.2189   0.2176   0.2152   0.3783   1.728   1.739   1.758  1.000
+  16x131072     2   0.7983   0.7977   0.7980   0.7893   1.4484   1.814   1.815   1.835  1.001
+  32x4096       1   0.0741   0.0740   0.0724   0.0710   0.1021   1.378   1.410   1.438  1.001
+  32x16384      1   0.2179   0.2179   0.2173   0.2149   0.3510   1.611   1.615   1.633  1.000
+  64x16384      1   0.4138   0.4138   0.4116   0.4075   0.7382   1.784   1.793   1.812  1.000
+ 128x16384      1   0.8038   0.8038   0.7943   0.7866   1.3719   1.707   1.727   1.744  1.000
+
+[eager] PLUGIN RULE (paged): ours at the plugin's split, ratios = best FP8 time / our time
+     shape  rule  nv_rule  nv_best  c1_rule  c2_rule    best8 b8/nv_r b8/c1_r b8/c2_r r/b nv
+   8x65536      4   0.2204   0.2204   0.2191   0.2170   0.3823   1.735   1.745   1.762  1.000
+  16x32768      2   0.2212   0.2212   0.2197   0.2171   0.3793   1.715   1.726   1.747  1.000
+  16x131072     2   0.7998   0.7994   0.8003   0.7898   1.4529   1.817   1.815   1.840  1.001
+  32x4096       1   0.0755   0.0755   0.0739   0.0723   0.1030   1.364   1.394   1.425  1.000
+  32x16384      1   0.2199   0.2196   0.2189   0.2172   0.3519   1.600   1.608   1.620  1.001
+  64x16384      1   0.4161   0.4161   0.4125   0.4099   0.7388   1.776   1.791   1.802  1.000
+ 128x16384      1   0.8061   0.8061   0.7958   0.7884   1.3727   1.703   1.725   1.741  1.000
+
+[graph] best config per implementation; ratios = time / time of ours (> 1: ours faster)
+     shape    nvfp4       k8      xqa      fa4 fa4_vllm  fa4/xqa  xqa/nv best8/nv  xqa/k8 best8/k8    chg  fa4 config / xqa config
+   8x65536    0.2228      nan   0.3812      nan      nan      nan   1.711    1.711     nan      nan  +0.0%   / page=16
+  16x32768    0.2227      nan   0.3783      nan      nan      nan   1.699    1.699     nan      nan  +0.0%   / page=128
+  16x131072   0.8390      nan   1.4484      nan      nan      nan   1.726    1.726     nan      nan  +0.0%   / page=32
+  32x4096     0.0747      nan   0.1021      nan      nan      nan   1.367    1.367     nan      nan  +0.0%   / page=128
+  32x16384    0.2280      nan   0.3510      nan      nan      nan   1.539    1.539     nan      nan  +0.0%   / page=128
+  64x16384    0.4323      nan   0.7382      nan      nan      nan   1.708    1.708     nan      nan  +0.0%   / page=128
+ 128x16384    0.8404      nan   1.3719      nan      nan      nan   1.632    1.632     nan      nan  +0.0%   / page=64
+
+[eager] best config per implementation; ratios = time / time of ours (> 1: ours faster)
+     shape    nvfp4       k8      xqa      fa4 fa4_vllm  fa4/xqa  xqa/nv best8/nv  xqa/k8 best8/k8    chg  fa4 config / xqa config
+   8x65536    0.2244      nan   0.3823      nan      nan      nan   1.704    1.704     nan      nan  +0.0%   / page=16
+  16x32768    0.2243      nan   0.3793      nan      nan      nan   1.691    1.691     nan      nan  +0.0%   / page=32
+  16x131072   0.8198      nan   1.4529      nan      nan      nan   1.772    1.772     nan      nan  +0.0%   / page=32
+  32x4096     0.0764      nan   0.1030      nan      nan      nan   1.348    1.348     nan      nan  +0.0%   / page=128
+  32x16384    0.2293      nan   0.3519      nan      nan      nan   1.535    1.535     nan      nan  +0.0%   / page=64
+  64x16384    0.4344      nan   0.7388      nan      nan      nan   1.701    1.701     nan      nan  +0.0%   / page=128
+ 128x16384    0.8422      nan   1.3727      nan      nan      nan   1.630    1.630     nan      nan  +0.0%   / page=128
+== (c) NVBit at 32 x 16K 19:46:56
+TIME impl=fi_nvfp4 B=32 S=16384 ms=0.6744 GB/s=896 peak_frac=nan gpu=NVIDIA H100 80GB HBM3
+fi_nvfp4 rc=0 18 kernels logged
+TIME impl=fi_fp8 B=32 S=16384 ms=0.4363 GB/s=2461 peak_frac=nan gpu=NVIDIA H100 80GB HBM3
+fi_fp8 rc=0 18 kernels logged
+TIME impl=fi_bf16 B=32 S=16384 ms=0.6959 GB/s=3086 peak_frac=nan gpu=NVIDIA H100 80GB HBM3
+fi_bf16 rc=0 12 kernels logged
+impl            kernels inst/value  inst/B static budget    BW issue util issue cap  top opcodes per value
+fi_nvfp4              2       8.29   14.74    nan   211%  nan%       nan%       47%  PRMT 1.63, IMAD 1.30, LOP3 0.73, F2FP 0.66, SHFL 0.51, HMUL2 0.50, LDS 0.39, HADD2 0.38, SHF 0.36, HMMA 0.26
+                   14.73 inst/B     256 blocks  void flashinfer::BatchPrefillWithPagedKVCacheKernel<true, flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16
+                    0.00 inst/B     128 blocks  void at::native::vectorized_elementwise_kernel<8, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10:
+fi_fp8                2       5.79    5.79    nan    83%  nan%       nan%      100%  LOP3 1.07, IMAD 0.99, PRMT 0.88, SHFL 0.63, HMUL2 0.50, LEA 0.26, HMMA 0.26, FMUL 0.14, ISETP 0.13, LDC 0.13
+                    5.79 inst/B     256 blocks  void flashinfer::BatchPrefillWithPagedKVCacheKernel<true, flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16
+                    0.00 inst/B     128 blocks  void at::native::vectorized_elementwise_kernel<8, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10:
+fi_bf16               1       2.64    1.32    nan    19%  nan%       nan%      100%  IMAD 0.42, FMUL 0.27, HMMA 0.26, IADD3 0.23, LOP3 0.16, LDC 0.16, LDSM 0.16, SHF 0.15, LDGSTS 0.13, ISETP 0.12
+                    1.32 inst/B     256 blocks  void flashinfer::BatchPrefillWithPagedKVCacheKernel<true, flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16
+== done 19:48:14
+host d4041 job 12336584 KV4_COMMIT=d734e28 19:28:58
+NVIDIA H100 80GB HBM3, 545.23.08, 1980 MHz, 2619 MHz, 81559 MiB
+== 0. FlashInfer JIT under this driver 19:28:58
+PROBE default_flags: NVIDIA H100 80GB HBM3 torch 2.14.1+cu126 cuda 12.6 FLASHINFER_NVCC=(default) workspace=/scratch/$USER/fi_ws_h100_ctl
+2026-12-02 19:30:05,691 - INFO - core.py:635 - flashinfer.jit: Building JIT module batch_decode_with_kv_cache_dtype_q_bf16_dtype_kv_e4m3_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_pose
+PROBE default_flags: flashinfer FAILED RuntimeError: Check failed: (status == cudaSuccess) is false: BatchDecodeWithPagedKVCache failed with error device kernel image is invalid
+PROBE default_flags: flash_attn_interface imports from /scratch/$USER/pylibs/fa3_cu126/flash_attn_interface.py
+PROBE nocompress: NVIDIA H100 80GB HBM3 torch 2.14.1+cu126 cuda 12.6 FLASHINFER_NVCC=$HOME/kv4-h100/tools/nvcc_nocompress.sh workspace=/scratch/$USER/fi_ws_h100
+2026-12-02 19:31:01,474 - INFO - core.py:635 - flashinfer.jit: Building JIT module batch_decode_with_kv_cache_dtype_q_bf16_dtype_kv_e4m3_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_pose
+PROBE nocompress: flashinfer 0.7.3 fa2 FP8 decode OK (resolved fa2), max|o| 0.354
+PROBE nocompress: flash_attn_interface imports from /scratch/$USER/pylibs/fa3_cu126/flash_attn_interface.py
+== (a) FlashInfer NVFP4 vs FP8, tab:crossgpu script 19:31:23
+NVIDIA H100 80GB HBM3 torch 2.14.1+cu126 flashinfer 0.7.3 triton 3.8.0

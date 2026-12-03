@@ -23,7 +23,7 @@ import time
 import torch
 
 from bench.accuracy_kl import CONFIGS, fake, make_cache_cls, rope_bias
-from kv4.formats import dequantize, quantize
+from kv4_hopper.formats import dequantize, quantize
 
 PROMPT = "{problem}\nPlease reason step by step, and put your final answer within \\boxed{{}}."
 

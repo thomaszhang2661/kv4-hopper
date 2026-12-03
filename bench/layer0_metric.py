@@ -8,7 +8,7 @@ Per model (4,096 wikitext-2 test tokens, as bench/kv_stats.py) and kv head:
   snr_db_amax / snr_db_s1      layer-0 attention-score SNR under FP8 E4M3 K: for 512 query positions i in the second
                                half of the window and keys j <= i, signal = variance over j of q_i . k_j, noise = mean
                                over j of (q_i . (Q(k_j) - k_j))^2; median over i and over the kv head's query heads.
-                               amax: one scale per tensor = amax / 448 over the layer's K (as kv4.formats "fp8", the
+                               amax: one scale per tensor = amax / 448 over the layer's K (as kv4_hopper.formats "fp8", the
                                offline KL runs); s1: scale 1.0 (vLLM's default without checkpoint scales).
 The score constant q_i . mean(k) cancels in softmax, so the signal is the token-dependent part only; the noise is set by
 the full |k|, which a large mean inflates. A collapse label is attached from earlier measurements (see LABELS).

@@ -1,0 +1,2 @@
+== all: 450 items, auto mean 91.16
+  recipe           n= 450 diff   +0.63  [-1.18, +2.42]  worse  18 better  24  sign p=0.4408

@@ -16,9 +16,9 @@ import torch
 from bench.bench_decode import timeit
 from bench.k8_paged_check import attn_ref, rel
 from bench.k8g8_bench import HKV, D, SM, SPLITS, make
-from kv4.cuda import decode_fp4_k8 as k8
-from kv4.cuda import merge as mg
-from kv4.formats import dequantize, quantize
+from kv4_hopper.cuda import decode_fp4_k8 as k8
+from kv4_hopper.cuda import merge as mg
+from kv4_hopper.formats import dequantize, quantize
 
 
 def load_variant(n):

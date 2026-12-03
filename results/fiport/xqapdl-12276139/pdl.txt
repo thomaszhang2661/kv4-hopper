@@ -1,0 +1,25 @@
+NVIDIA H200 2.14.1+cu126
+PDL B= 16 S=16384 CTAs= 128 enable_pdl=None : min 0.2053 median 0.2097 max 0.2105 ms max/min 1.025
+PDL B= 16 S=16384 CTAs= 128 enable_pdl=False: min 0.1714 median 0.1714 max 0.1715 ms max/min 1.001
+PDL B= 16 S=16384 CTAs= 128 enable_pdl=True : min 0.2070 median 0.2096 max 0.2102 ms max/min 1.016
+PDL B= 20 S=16384 CTAs= 160 enable_pdl=None : min 0.2420 median 0.2425 max 0.2429 ms max/min 1.004
+PDL B= 20 S=16384 CTAs= 160 enable_pdl=False: min 0.2039 median 0.2042 max 0.2042 ms max/min 1.002
+PDL B= 20 S=16384 CTAs= 160 enable_pdl=True : min 0.2415 median 0.2418 max 0.2422 ms max/min 1.003
+PDL B= 24 S=16384 CTAs= 192 enable_pdl=None : min 0.2114 median 0.2141 max 0.2420 ms max/min 1.145
+PDL B= 24 S=16384 CTAs= 192 enable_pdl=False: min 0.2115 median 0.2207 max 0.2371 ms max/min 1.121
+PDL B= 24 S=16384 CTAs= 192 enable_pdl=True : min 0.2159 median 0.2235 max 0.2294 ms max/min 1.063
+PDL B= 28 S=16384 CTAs= 224 enable_pdl=None : min 0.2584 median 0.2654 max 0.2751 ms max/min 1.065
+PDL B= 28 S=16384 CTAs= 224 enable_pdl=False: min 0.2370 median 0.2459 max 0.2483 ms max/min 1.047
+PDL B= 28 S=16384 CTAs= 224 enable_pdl=True : min 0.2633 median 0.2669 max 0.2734 ms max/min 1.039
+PDL B= 32 S=16384 CTAs= 256 enable_pdl=None : min 0.2819 median 0.2891 max 0.2973 ms max/min 1.055
+PDL B= 32 S=16384 CTAs= 256 enable_pdl=False: min 0.2607 median 0.2668 max 0.2694 ms max/min 1.034
+PDL B= 32 S=16384 CTAs= 256 enable_pdl=True : min 0.2761 median 0.2861 max 0.3000 ms max/min 1.087
+PDL B= 33 S=16384 CTAs= 264 enable_pdl=None : min 0.2897 median 0.2942 max 0.3009 ms max/min 1.039
+PDL B= 33 S=16384 CTAs= 264 enable_pdl=False: min 0.2685 median 0.2698 max 0.2734 ms max/min 1.018
+PDL B= 33 S=16384 CTAs= 264 enable_pdl=True : min 0.2909 median 0.2936 max 0.3038 ms max/min 1.044
+PDL B= 40 S=16384 CTAs= 320 enable_pdl=None : min 0.3322 median 0.3364 max 0.3407 ms max/min 1.026
+PDL B= 40 S=16384 CTAs= 320 enable_pdl=False: min 0.3309 median 0.3353 max 0.3415 ms max/min 1.032
+PDL B= 40 S=16384 CTAs= 320 enable_pdl=True : min 0.3304 median 0.3376 max 0.3405 ms max/min 1.030
+PDL B= 48 S=16384 CTAs= 384 enable_pdl=None : min 0.3660 median 0.3673 max 0.3710 ms max/min 1.014
+PDL B= 48 S=16384 CTAs= 384 enable_pdl=False: min 0.3653 median 0.3676 max 0.3709 ms max/min 1.015
+PDL B= 48 S=16384 CTAs= 384 enable_pdl=True : min 0.3645 median 0.3670 max 0.3711 ms max/min 1.018

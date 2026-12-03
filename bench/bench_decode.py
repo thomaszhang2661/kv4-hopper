@@ -1,6 +1,6 @@
 """Decode-attention speed: time per call and achieved bandwidth, over batch size x context length.
 
-Every kernel in kv4.kernels.KERNELS is timed next to two baselines:
+Every kernel in kv4_hopper.kernels.KERNELS is timed next to two baselines:
   sdpa    : torch's scaled_dot_product_attention on the BF16 cache (what you beat first)
   copy_kv : device-to-device copy of K and V, counted as read + write bytes: the
             practical bandwidth ceiling (a plain sum does not reach it)
@@ -23,8 +23,8 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from kv4.formats import FORMATS, QTensor, quantize
-from kv4.kernels import KERNELS
+from kv4_hopper.formats import FORMATS, QTensor, quantize
+from kv4_hopper.kernels import KERNELS
 
 PEAK_GBS = {"H200": 4800, "H100": 3350, "A100": 2039}  # HBM spec sheets (SXM)
 
@@ -54,7 +54,7 @@ def timeit(fn, warmup=5, reps=50) -> float:
 
 
 def quantize_chunked(x: torch.Tensor, name: str, chunk: int = 2) -> QTensor:
-    """kv4.formats.quantize in batch chunks: the torch reference needs ~10x the cache size as scratch.
+    """kv4_hopper.formats.quantize in batch chunks: the torch reference needs ~10x the cache size as scratch.
 
     For a *speed* benchmark only: tensor-wide scales (fp8, nvfp4) are taken from the first chunk,
     so the values are not exactly what quantize(x) would give; the bytes and layout are identical.

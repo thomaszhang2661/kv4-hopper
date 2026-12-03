@@ -2,7 +2,7 @@
 path the accuracy numbers come from (bench/ruler_lite.py `decode` mode).
 
 How a decode step's attention is computed here, per layer (LlamaAttention.forward patched):
-  - tokens [4, P) of the BF16-prefilled prompt: quantized once (kv4.formats, the same call as the fake-quant path) and
+  - tokens [4, P) of the BF16-prefilled prompt: quantized once (kv4_hopper.formats, the same call as the fake-quant path) and
     read by the paged FP4 kernel (decode_fp4_paged, 64-token pages, length P - 4, K rotated: q rotated to match);
   - tokens [0, 4) (the attention sink) stay BF16, and the tokens generated so far are fake-quantized one by one exactly
     as the reference does (on the GPU they would sit in the same 4-bit pages; here they are joined in FP32 torch);
@@ -24,8 +24,8 @@ import torch
 
 from bench.accuracy_kl import CONFIGS, fake, make_cache_cls
 from bench.ruler_lite import NEW, make_trial
-from kv4.cuda import decode_fp4 as df
-from kv4.formats import FORMATS, quantize, rotate
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.formats import FORMATS, quantize, rotate
 
 NS, HKV, HQ, D, GQA = 4, 8, 32, 128, 4
 LOG2E = 1.4426950408889634

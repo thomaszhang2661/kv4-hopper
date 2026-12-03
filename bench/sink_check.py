@@ -1,5 +1,5 @@
 """Attention sink in BF16 with the 4-bit decode kernels (11-11): the first NS tokens stay out of the 4-bit cache and are
-joined in the merge kernel (kv4/cuda/merge.cu merge_sink); the decode kernels read tokens [NS, len) only.
+joined in the merge kernel (kv4_hopper/cuda/merge.cu merge_sink); the decode kernels read tokens [NS, len) only.
 
 Correctness: against an FP32 reference over [sink in BF16 | dequantized rest], with a strong sink (about half of the
 attention mass, as in real Llama layers). Speed: one whole decode step (kernel + merge_sink) against kernel + merge and
@@ -14,11 +14,11 @@ import sys
 import torch
 
 from bench.bench_decode import quantize_chunked, timeit
-from kv4.cuda import decode_fp4 as df
-from kv4.cuda import decode_int4 as di
-from kv4.cuda import kside
-from kv4.cuda import merge as mg
-from kv4.formats import dequantize, quantize
+from kv4_hopper.cuda import decode_fp4 as df
+from kv4_hopper.cuda import decode_int4 as di
+from kv4_hopper.cuda import kside
+from kv4_hopper.cuda import merge as mg
+from kv4_hopper.formats import dequantize, quantize
 
 HQ, HKV, D, GQA, NS = 32, 8, 128, 4, 4
 SM = 1 / math.sqrt(D)

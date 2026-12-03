@@ -1,0 +1,17 @@
+host c0672 job 12347110 KV4_COMMIT=05d82d7 20:22:50
+py_compile ok
+budget per pipe (instr/B at full bandwidth): alu 3.45, imad 3.48, fma 6.87, mufu 0.87, issue 6.97
+kernel              ms    BW instr/B  issue |       ALU/B    ALU util |   IMAD util |    FMA util |  MUFU |  busiest pipe | pipe cap BW | unplaced
+triton_nvfp4    0.7236 17.4%   20.72    52% |  7.46-8.46    38%-43%   |   23%-33%   |    7%-12%   |    3% |   38%-43%    |   41%-46%   |     3.4%
+               top: IMAD 22.6%, LOP3 17.4%, FMUL 12.6%, HADD2 9.7%, PRMT 8.9%, F2FP 4.8%, SHF 4.6%, MOV 2.8%, LDS 2.6%, HMMA 2.1%, IADD3 1.8%, FADD 1.4%
+fi_nvfp4        0.6666 18.9%   14.74    40% |  6.16-7.33    34%-40%   |   13%-21%   |    1%-5%    |    3% |   34%-40%    |   47%-56%   |     0.2%
+               top: PRMT 19.6%, IMAD 15.7%, LOP3 8.8%, F2FP 7.9%, SHFL 6.1%, HMUL2 6.0%, LDS 4.7%, HADD2 4.5%, SHF 4.4%, HMMA 3.1%, ISETP 2.3%, IADD3 2.2%
+uq_stock        1.4440  8.2%   42.30    50% | 24.78-25.32   59%-60%   |   22%-24%   |    4%-5%    |    2% |   59%-60%    |   14%-14%   |     0.2%
+               top: IMAD 21.5%, PRMT 14.8%, LOP3 9.3%, SHF 8.1%, SEL 6.7%, FMUL 6.0%, FSEL 5.0%, ISETP 4.3%, VIADD 3.7%, LDG 2.6%, SGXT 2.2%, HMUL2 2.2%
+bd_int4         0.4683 25.4%   10.80    39% |  1.68-1.95    12%-14%   |    1%-12%   |    5%-11%   |   14% |   14%-14%    |  100%-100%  |     1.3%
+               top: SYNCS 19.0%, BRA 9.8%, HFMA2 9.8%, NANOSLEEP 9.3%, LOP3 7.3%, FMUL 4.6%, FMNMX 4.6%, MUFU 4.5%, FFMA 4.5%, FADD 4.4%, HADD2 3.8%, LDS 2.9%
+xqa_p16         0.2565 87.2%    3.92    49% |  0.66-0.67    17%-17%   |   12%-12%   |    2%-2%    |    3% |   17%-17%    |  100%-100%  |     2.4%
+               top: SYNCS 14.2%, IMAD 11.7%, BRA 10.5%, NANOSLEEP 5.1%, LOP3 3.7%, PRMT 3.4%, ULOP3 3.2%, ISETP 2.9%, UIADD3 2.7%, UMOV 2.6%, ULEA 2.5%, SHFL 2.4%
+ours_shipped    0.1882 66.9%    6.44    62% |  1.95-2.30    38%-45%   |   25%-42%   |    2%-11%   |    3% |   38%-45%    |  100%-100%  |     0.5%
+               top: LOP3 21.3%, IMAD 20.1%, HMUL2 13.8%, F2FP 5.4%, SHF 4.1%, R2UR 3.6%, SYNCS 3.5%, HGMMA 3.4%, BRA 3.4%, NANOSLEEP 3.0%, LDS 2.0%, FMNMX 1.9%
+== done 20:22:51
