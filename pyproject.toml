@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kv4-hopper"
-version = "0.2.0"
+version = "0.2.1"
 description = "Fast 4-bit (NVFP4) KV-cache decoding for vLLM on Hopper GPUs (H100 / H200)"
 readme = "README_pypi.md"
 license = "Apache-2.0"
@@ -27,7 +27,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-calib = ["transformers", "datasets"]
+calib = ["transformers", "datasets", "accelerate"]   # 12-04: accelerate for device_map (kv4-calibrate)
 
 [project.urls]
 Paper = "https://arxiv.org/abs/2611.30027"

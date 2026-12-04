@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software or its results, please cite the paper below."
 title: "kv4-hopper: fast 4-bit KV-cache decoding on Hopper GPUs"
-version: "0.2.0"
-date-released: "2026-12-03"
+version: "0.2.1"
+date-released: "2026-12-04"
 type: software
 authors:
   - family-names: Zhang

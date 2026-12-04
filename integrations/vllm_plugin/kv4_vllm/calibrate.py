@@ -15,6 +15,7 @@ Text: wikitext-2 (the paper's files used the test split; `--text wikitext_train`
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 from pathlib import Path
 
@@ -35,7 +36,13 @@ def calibrate(model_id: str, text: str = "wikitext", prompts: int = 8, tokens: i
     from kv4_hopper.formats import rotate
 
     tok = AutoTokenizer.from_pretrained(model_id)
-    model = AutoModelForCausalLM.from_pretrained(model_id, dtype=getattr(torch, dtype), device_map=device).eval()
+    # device_map loads straight onto the GPU, but transformers needs `accelerate` for it (12-04 stranger test: 0.2.0's
+    # [calib] extra lacked it, and kv4-calibrate failed at once). Without it: load on the CPU, then move.
+    if importlib.util.find_spec("accelerate") is not None:
+        model = AutoModelForCausalLM.from_pretrained(model_id, dtype=getattr(torch, dtype), device_map=device)
+    else:
+        model = AutoModelForCausalLM.from_pretrained(model_id, dtype=getattr(torch, dtype)).to(device)
+    model = model.eval()
     split = {"wikitext": "test", "wikitext_train": "train"}[text]
     ids = tok("\n\n".join(load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split=split)["text"]),
               return_tensors="pt").input_ids[0]

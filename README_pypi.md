@@ -1,6 +1,6 @@
 # kv4-hopper
 
-**Fast 4-bit KV-cache decoding for vLLM on Hopper GPUs (H100 / H200).** Experimental (alpha).
+**Fast 4-bit KV-cache decoding for vLLM on Hopper GPUs (sm_90a; tested on H200).** Experimental (alpha).
 
 Hopper has no FP4 tensor cores, so 4-bit KV caches on Hopper are decoded in software. The kernels currently used for
 this are slow. On an H200, the FlashInfer kernel behind vLLM's NVFP4 KV cache reaches only 10-19% of memory bandwidth.
@@ -36,7 +36,8 @@ Other models are untested. Run the check below before relying on the results.
 
 ## Requirements
 
-- An NVIDIA Hopper GPU (sm_90a: H100, H200). Other GPUs are not supported, and the plugin does not register on them.
+- An NVIDIA Hopper GPU (sm_90a). The plugin has been tested on H200; H100 has the same architecture but has not been
+  tested with the plugin yet. Other GPUs are not supported, and the plugin does not register on them.
 - vLLM `>=0.33.0,<0.34` and its torch 2.14 (CUDA 13); Python 3.11-3.14 (prebuilt wheels for Linux x86_64, glibc 2.34
   or newer). Other versions are untested.
   The plugin builds on vLLM's UltraQuant backend, so other vLLM versions may break.
@@ -57,6 +58,10 @@ pip install kv4-hopper
 ```
 
 The plugin registers itself through vLLM's plugin entry point. Nothing needs to be imported.
+
+The plugin itself is a wheel of about 3 MB. In an environment that already has vLLM 0.33.x, `pip install kv4-hopper`
+adds only that. With any other vLLM version, pip replaces vLLM and its torch with the 0.33 versions (several GB),
+so install it in a new virtual environment then.
 
 The wheel contains prebuilt sm_90a kernels. You can also build from source instead; this needs nvcc 13.x (the CUDA version of vLLM 0.33's torch), and
 the first use compiles the kernels in about 1-3 minutes per module:
@@ -118,7 +123,7 @@ for vLLM's FP8 KV cache on FlashInfer and for the plugin, at batch x context 1 x
 16 x 64K (`--cases` takes others), and prints the median step times and the speed-ups. It also prints which decode
 kernel FlashInfer used for FP8: vLLM uses TensorRT-LLM's XQA only if its network check to NVIDIA's artifact server
 succeeds and otherwise falls back silently to a slower kernel; behind a proxy, set `VLLM_HAS_FLASHINFER_CUBIN=1`
-for the XQA path. A few minutes on one H100 or H200; on any other GPU it says so and exits.
+for the XQA path. A few minutes on one Hopper GPU; on any other GPU it says so and exits.
 
 What to expect: the gain is at batch 8 and above and grows with context (1.12-1.64x per step on Llama-3.1-8B in the
 paper); at batch 1 the plugin is on par with FP8 (1.01-1.05x per step), because there the step is mostly the weight
@@ -159,7 +164,7 @@ GPU, driver, CUDA, torch, FlashInfer, vLLM and kv4-hopper versions, the timing m
 
 The two modes measure different things, so compare kernels within one mode. Inside vLLM a decode step runs other
 kernels between attention calls, so neither mode is the step time; `kv4-compare` measures that. Options: `--shapes`,
-`--reps`, `--out`, `--no-xqa`, `--no-fa2`, `--no-fa4`. It needs one H100 or H200; on any other GPU it says so and
+`--reps`, `--out`, `--no-xqa`, `--no-fa2`, `--no-fa4`. It needs one Hopper GPU; on any other GPU it says so and
 exits.
 
 ## Status and support

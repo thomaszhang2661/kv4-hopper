@@ -3,6 +3,23 @@
 All numbers in the package README are from one H200 SXM with vLLM 0.33.0; see the report
 ([arXiv:2611.30027](https://arxiv.org/abs/2611.30027)) for the jobs behind them.
 
+## 0.2.1 (2026-12-04)
+
+Fixed
+- `kv4-calibrate` failed at once after `pip install "kv4-hopper[calib]"`: it loads the model with `device_map`, which
+  needs `accelerate`, and the `calib` extra did not list it. The extra now includes `accelerate`, and without it
+  `kv4-calibrate` loads the model on the CPU and moves it to the device. (Found by a clean-install test, 12-04.)
+
+Changed
+- README: the plugin is tested on H200; H100 has the same architecture (sm_90a) but has not been tested with the
+  plugin. A note on install size (about 3 MB on top of an existing vLLM 0.33.x).
+- `kv4-bench`: timing closures bind their tensors as default arguments (lint fix; no behavior change).
+
+Unchanged
+- Kernel sources, the prebuilt kernel modules, the plugin's decode path, the default recipe and the 7 bundled
+  calibration files: same bytes as 0.2.0 (the 0.2.1 files are the tested 0.2.0 files with only the changed Python
+  files, the metadata and the README replaced).
+
 ## 0.2.0 (2026-12-03)
 
 Added
