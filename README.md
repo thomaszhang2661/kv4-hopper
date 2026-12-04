@@ -122,7 +122,9 @@ vllm serve meta-llama/Llama-3.1-8B --kv-cache-dtype ultraquant_4bit --block-size
 first. `Qwen/Qwen2.5-7B-Instruct` also has a bundled calibration file and needs no access request.
 
 The package ships the report's recipe as the default and calibration files for seven models; other models need
-`kv4-calibrate` first. Requirements, limits and options: [PyPI page](https://pypi.org/project/kv4-hopper/).
+`kv4-calibrate` first. With 0.2.0, install `accelerate` too: `pip install "kv4-hopper[calib]" accelerate` (the
+`calib` extra misses it, and `kv4-calibrate` stops with an error asking for it; fixed for the next release).
+Requirements, limits and options: [PyPI page](https://pypi.org/project/kv4-hopper/).
 
 ### From the source tree
 
