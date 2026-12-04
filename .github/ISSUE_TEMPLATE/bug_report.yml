@@ -1,0 +1,40 @@
+name: Bug report
+description: The plugin fails to install, does not register, refuses to start, or gives wrong output
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected, and what you got (paste the full error).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: |
+        Output of:
+        nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
+        pip list 2>/dev/null | grep -iE "^(kv4-hopper|vllm|torch|flashinfer|transformers) "
+        python --version
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of the check command (if it runs)
+      description: |
+        python -m kv4_vllm.check --model <your model>
+        It compares 4-bit and BF16 KV on four needle prompts and prints which case fails.
+      render: text
+  - type: textarea
+    id: serve
+    attributes:
+      label: Server log lines from the plugin (if you serve)
+      description: |
+        The `vllm serve` command line, and the log lines that contain "kv4", for example:
+        grep -i kv4 server.log
+      render: text
