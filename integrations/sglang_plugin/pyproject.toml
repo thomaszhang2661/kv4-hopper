@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kv4-sglang"
+version = "0.0.1"
+description = "SGLang plugin (prototype): kv4-hopper NVFP4 KV-cache decode on Hopper"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+
+[project.entry-points."sglang.srt.plugins"]
+kv4 = "kv4_sglang:register"
+
+[tool.setuptools]
+packages = ["kv4_sglang"]

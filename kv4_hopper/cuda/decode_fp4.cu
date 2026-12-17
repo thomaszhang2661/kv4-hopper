@@ -31,6 +31,41 @@
 namespace {
 using namespace kv4cu;
 
+// 12-03 pipeline trace (docs/prereg_pipeline_trace_12-03.md). Only builds with -DKV4_TRACE (bench/trace_pipeline.py)
+// compile any of it; the shipped module defines neither macro, so TR(...) expands to nothing and TR_SMEM is 0.
+#ifdef KV4_TRACE
+#define TR(...) __VA_ARGS__
+constexpr int TR_SLOTS = 16, TR_SAMPLE = 8, TR_SMEM = 1280;  // s_tiss (NST x 8 B) + s_acc (9 warps x 16 x 8 B)
+__device__ long long* kv4_trace_sum;    // (CTAs, 9 warps, TR_SLOTS) per-warp sums over steady-state stages
+__device__ long long* kv4_trace_stage;  // (TR_SAMPLE CTAs, 9 warps, kv4_trace_maxst, 8) per-stage clocks
+__device__ int kv4_trace_maxst;
+__device__ __forceinline__ long long tclk() {
+  long long c;
+  asm volatile("mov.u64 %0, %%clock64;" : "=l"(c)::"memory");
+  return c;
+}
+__device__ __forceinline__ long long tglob() {
+  long long c;
+  asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(c)::"memory");
+  return c;
+}
+// non-blocking: has the phase already completed? (try_wait may suspend, so it cannot tell whether we waited)
+__device__ __forceinline__ bool mbar_test(uint64_t* bar, uint32_t parity) {
+  uint32_t done;
+  asm volatile("{\n .reg .pred p;\n mbarrier.test_wait.parity.shared::cta.b64 p, [%1], %2;\n selp.u32 %0, 1, 0, p;\n}"
+               : "=r"(done) : "r"(smem_u32(bar)), "r"(parity) : "memory");
+  return done != 0;
+}
+#else
+#define TR(...)
+constexpr int TR_SMEM = 0;
+#endif
+#ifdef KV4_PREFETCH_L2
+__device__ __forceinline__ void l2_prefetch(const void* p, uint32_t bytes) {
+  asm volatile("cp.async.bulk.prefetch.L2.global [%0], %1;" ::"l"(p), "r"(bytes) : "memory");
+}
+#endif
+
 constexpr float P_SHIFT = 10.f;
 
 constexpr int D = 128;
@@ -78,7 +113,8 @@ __device__ __forceinline__ uint32_t hmul2_hi(uint32_t a, uint32_t s) {
 
 template <int NST, bool MX, int G = 4>
 constexpr size_t smem_bytes() {
-  return 2 * NST * (CODE_BYTES + sc_bytes<MX>()) + NPAD * D * 2 + 2 * NPAD * HALF * 2 + 2 * (16 * G) * 4 + 2 * NST * 8;
+  return 2 * NST * (CODE_BYTES + sc_bytes<MX>()) + NPAD * D * 2 + 2 * NPAD * HALF * 2 + 2 * (16 * G) * 4 + 2 * NST * 8 +
+         TR_SMEM;
 }
 
 // ---- P2 cumulative ablation (11-22; docs/plan_EN.md "P2"). Template switch ABL of the dense NVFP4 G = 4 kernel,
@@ -180,6 +216,11 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
   float* s_lc = s_wmax + 16 * G;
   uint64_t* full = reinterpret_cast<uint64_t*>(s_lc + 16 * G);
   uint64_t* empty = full + NST;
+  TR(const long long tr_c0 = tclk(), tr_g0 = tglob();
+     long long* s_tiss = reinterpret_cast<long long*>(empty + NST);  // issue clock of the stage in each slot
+     long long* s_acc = s_tiss + NST;                                  // per-warp sums, written out at the end
+     const int tr_cta = (blockIdx.z * gridDim.y + blockIdx.y) * gridDim.x + blockIdx.x;
+     const int tr_maxst = kv4_trace_maxst;)
 
   const int split = blockIdx.x, h = blockIdx.y, b = blockIdx.z, splits = gridDim.x;
   const int tok_per = S / splits, tok0 = split * tok_per;
@@ -207,6 +248,10 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
     s_q[(dim / 8) * 64 + n * 8 + dim % 8] = qh[bh * NPAD * D + i];
   }
   for (int i = tid; i < 2 * NPAD * HALF; i += NTHREADS) s_p[i] = __float2half(0.f);
+  TR(for (int i = tid; i < (NCWARPS + 1) * TR_SLOTS; i += NTHREADS) s_acc[i] = 0;
+     long long* tr_sum = kv4_trace_sum + ((size_t)tr_cta * (NCWARPS + 1) + warp) * TR_SLOTS;
+     long long* tr_st = tr_cta < TR_SAMPLE ? kv4_trace_stage + ((size_t)tr_cta * (NCWARPS + 1) + warp) * tr_maxst * 8
+                                           : nullptr;)
   if (tid == 0) {
     for (int s = 0; s < NST; ++s) {
       mbar_init(&full[s], 1);
@@ -228,9 +273,16 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
           nxt[j] = pj * 64 < len ? (DIAG >= 3 ? b * max_pages + pj : block_table[(size_t)b * max_pages + pj]) : 0;
         }
       }
+      TR(long long tr_pw = 0, tr_ps = 0; int tr_pn = 0;)
       for (int it = 0; it < niter; ++it) {
         const int s = it % NST;
+        TR(if (it == NST) tr_ps = tclk(); const long long pw0 = tclk();)
         mbar_wait_sleep(&empty[s], ((it / NST) & 1) ^ 1);
+        // trace: the issue clock is stored before mbar_expect_tx (a release arrive), so a consumer that has
+        // acquired full[s] sees it; a slot is rewritten only after all its consumers have arrived on empty[s]
+        TR(const long long pw1 = tclk(); s_tiss[s] = pw1;
+           if (it >= NST) tr_pw += pw1 - pw0, ++tr_pn;
+           if (tr_st != nullptr && it < tr_maxst) tr_st[(size_t)it * 8] = pw0, tr_st[(size_t)it * 8 + 1] = pw1;)
         if constexpr (PAGED) {
           // page-major stage layout (11-11 v2): page j of slot s at s_k + (4 s + j) PAGE_BYTES, one copy per page
           // (16 small copies per stage were 12-17% slower than dense); page ids are fetched one stage ahead
@@ -250,6 +302,17 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
             bulk_g2s(s_k + (s * 4 + j) * PAGE_BYTES,
                      pages + (DIAG == 5 ? (size_t)h * S + ids[j] : (size_t)ids[j] * HKV + h) * PAGE_BYTES, PAGE_BYTES,
                      &full[s]);
+#ifdef KV4_PREFETCH_L2
+          // 12-03 experiment B: the pages of stage it + 2 into L2 (more bytes in flight without shared memory)
+          if (DIAG == 0 && it + 2 < niter) {
+#pragma unroll
+            for (int j = 0; j < 4; ++j) {
+              const int pj = pg0 + 8 + j;
+              if (pj * 64 < len)
+                l2_prefetch(pages + ((size_t)block_table[(size_t)b * max_pages + pj] * HKV + h) * PAGE_BYTES, PAGE_BYTES);
+            }
+          }
+#endif
           continue;
         }
         mbar_expect_tx(&full[s], 2 * (CODE_BYTES + SC_BYTES));
@@ -259,6 +322,8 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
         bulk_g2s(s_v + s * CODE_BYTES, vp + r * ROW_BYTES, CODE_BYTES, &full[s]);
         bulk_g2s(s_vs + s * SC_BYTES, vsc + r * (SC_BYTES / STAGE), SC_BYTES, &full[s]);
       }
+      // trace slots of the producer warp: 0 empty-wait, 6 steady stages, 10 time from stage NST to the last issue
+      TR(tr_sum[0] = tr_pw, tr_sum[6] = tr_pn, tr_sum[10] = niter > NST ? tclk() - tr_ps : 0;)
     }
     return;
   }
@@ -333,10 +398,22 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
   // partial stage of a sequence (tail) masks scores, zeroes V halves and guards m = -inf. A runtime `tail` tested
   // inside the unrolled reconstruction split it into small blocks and cost 10-18% (in-order and shuffled pages
   // were equally slow, so page placement was not the cause).
+  // trace (consumer warps, lane 0 accumulates in s_acc + 16 warp): slot 0 full-wait, 1 K decode + QK (to the scores),
+  // 2 max / softmax / P store (incl. two warpgroup barriers), 3 V decode + PV, 4 O update + empty arrive, 5 time in
+  // the two warpgroup barriers, 6 steady stages, 7 stages whose data had not arrived, 8 issue -> data seen for
+  // those, 9 issue -> data seen for all, 10 stage total. Steady = not the first NST stages, not the tail.
+  TR(long long tr_t0 = 0, tr_t1 = 0; bool tr_ready = true;)
   auto stage_body = [&](auto tail_c, const int s, const int it) {
     const int tbase = (g0 + it) * STAGE;  // first token of this stage in the sequence
     using TailT = decltype(tail_c);
     constexpr bool tail = TailT::value;
+    TR(const bool tr_on = !tail && it >= NST && lane == 0; long long* tr_a = s_acc + warp * TR_SLOTS;
+       const long long tr_is = s_tiss[s]; long long tr_m[4]; long long tr_p = tr_t1;
+       auto tr_mark = [&](int k) { const long long c = tclk(); if (tr_on) tr_a[1 + k] += c - tr_p; tr_m[k] = c; tr_p = c; };
+       if (tr_on) {
+         tr_a[0] += tr_t1 - tr_t0, tr_a[6] += 1, tr_a[9] += tr_t1 - tr_is;
+         if (!tr_ready) tr_a[7] += 1, tr_a[8] += tr_t1 - tr_is;
+       })
 
     // ---- QK
     const uint8_t* kb = s_k + s * CODE_BYTES;
@@ -452,6 +529,7 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
       qk_scores(1);
     }
 
+    TR(tr_mark(0);)
     // ---- per-warpgroup max per head
     float xa = fmaxf(sc[0][0][0], sc[1][0][0]), xb = fmaxf(sc[0][0][1], sc[1][0][1]);
     if constexpr (G == 8) {
@@ -465,7 +543,9 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
     }
     float* wm = s_wmax + (((NST % 2 == 0) ? (s & 1) : (it & 1)) * 2 + wg) * (4 * G);
     if (g == 0 && (G == 8 || t < 2)) wm[wi * G + hb] = xa, wm[wi * G + hb + 1] = xb;
+    TR(const long long tr_b0 = tclk();)
     named_bar(2 + wg, 128);
+    TR(if (tr_on) tr_a[5] += tclk() - tr_b0;)
     xa = fmaxf(fmaxf(wm[hb], wm[G + hb]), fmaxf(wm[2 * G + hb], wm[3 * G + hb]));
     xb = fmaxf(fmaxf(wm[hb + 1], wm[G + hb + 1]), fmaxf(wm[2 * G + hb + 1], wm[3 * G + hb + 1]));
     const float mna = fmaxf(ma, xa), mnb = fmaxf(mb, xb);
@@ -498,7 +578,9 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
     }
     la = la * aa + pla, lb = lb * ab + plb;
     fence_proxy_async();
+    TR(const long long tr_b1 = tclk();)
     named_bar(2 + wg, 128);
+    TR(if (tr_on) tr_a[5] += tclk() - tr_b1; tr_mark(1);)
 
     // ---- PV
     float Os[2][4];
@@ -591,6 +673,7 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
       if constexpr (!ILP) wg_wait<0>();
     }
     if constexpr (ILP) wg_wait<0>();
+    TR(tr_mark(2);)
 #pragma unroll
     for (int mt = 0; mt < 2; ++mt) {
 #pragma unroll
@@ -600,6 +683,12 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
     }
     __syncwarp();
     if (lane == 0) mbar_arrive(&empty[s]);
+    TR(tr_mark(3); if (tr_on) tr_a[10] += tr_m[3] - tr_t0;
+       if (lane == 0 && tr_st != nullptr && it < tr_maxst) {
+         long long* p = tr_st + (size_t)it * 8;
+         p[0] = tr_t0, p[1] = tr_t1, p[2] = tr_m[0], p[3] = tr_m[1], p[4] = tr_m[2], p[5] = tr_m[3];
+         p[6] = tr_ready ? 1 : 0, p[7] = tr_is;
+       })
     };
   for (int it0 = 0; !uni(it0 >= nfull); it0 += NST) {
     const uint32_t ph = (it0 / NST) & 1;
@@ -607,14 +696,18 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
     for (int s = 0; s < NST; ++s) {
       const int it = it0 + s;
       if (uni(it >= nfull)) break;
+      TR(tr_t0 = tclk(); tr_ready = mbar_test(&full[s], ph);)
       mbar_wait(&full[s], ph);
+      TR(tr_t1 = tclk();)
       stage_body(std::false_type{}, s, it);
     }
   }
   if constexpr (PAGED) {
     if (has_tail) {
       const int it = nfull, s = it % NST;
+      TR(tr_t0 = tclk(); tr_ready = mbar_test(&full[s], (it / NST) & 1);)
       mbar_wait(&full[s], (it / NST) & 1);
+      TR(tr_t1 = tclk();)
       stage_body(std::true_type{}, s, it);
     }
   }
@@ -668,6 +761,11 @@ __global__ void __launch_bounds__(NTHREADS, 2) decode_nvfp4_kernel(const uint8_t
       ml[0] = M[0], ml[1] = Lt[0], ml[2] = M[1], ml[3] = Lt[1];
     }
   }
+  // trace: each consumer warp's sums; warp 0 adds the CTA's cycles (12) and globaltimer ns (13) since kernel entry
+  TR(if (lane == 0) {
+       for (int k = 0; k < 11; ++k) tr_sum[k] = s_acc[warp * TR_SLOTS + k];
+       if (warp == 0) tr_sum[12] = tclk() - tr_c0, tr_sum[13] = tglob() - tr_g0;
+     })
 }
 
 template <int NST, bool MX, bool ILP, int DIAG = 0, int G = 4>
@@ -837,7 +935,27 @@ std::vector<torch::Tensor> decode_nvfp4(torch::Tensor kp, torch::Tensor ksc, tor
                     splits, nst, false, false, 0, 4);
 }
 
+#ifdef KV4_TRACE
+// sum (CTAs, 9, TR_SLOTS) int64 and stage (TR_SAMPLE, 9, maxst, 8) int64, zeroed by the caller before each call
+void set_trace(torch::Tensor sum, torch::Tensor stage, int64_t maxst) {
+  TORCH_CHECK(sum.is_cuda() && sum.scalar_type() == torch::kLong && sum.is_contiguous() && sum.size(-1) == TR_SLOTS);
+  TORCH_CHECK(stage.is_cuda() && stage.scalar_type() == torch::kLong && stage.is_contiguous() &&
+              stage.numel() == (int64_t)TR_SAMPLE * (NCWARPS + 1) * maxst * 8);
+  long long* ps = reinterpret_cast<long long*>(sum.data_ptr<int64_t>());
+  long long* pt = reinterpret_cast<long long*>(stage.data_ptr<int64_t>());
+  const int mx = (int)maxst;
+  TORCH_CHECK(cudaMemcpyToSymbol(kv4_trace_sum, &ps, sizeof(ps)) == cudaSuccess);
+  TORCH_CHECK(cudaMemcpyToSymbol(kv4_trace_stage, &pt, sizeof(pt)) == cudaSuccess);
+  TORCH_CHECK(cudaMemcpyToSymbol(kv4_trace_maxst, &mx, sizeof(mx)) == cudaSuccess);
+}
+#endif
+
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+#ifdef KV4_TRACE
+  m.def("set_trace", &set_trace, "trace build only: per-warp sums and per-stage clocks (prereg_pipeline_trace_12-03)");
+  m.attr("TRACE_SLOTS") = TR_SLOTS;
+  m.attr("TRACE_SAMPLE") = TR_SAMPLE;
+#endif
   m.def("decode_nvfp4", &decode_nvfp4, "Hopper NVFP4 KV decode (E2M1 bit placement, E4M3 scales via HMUL2)");
   m.def("decode_fp4_paged", &decode_fp4_paged, "paged, variable-length NVFP4 / MXFP4 decode", py::arg("pages"),
         py::arg("block_table"), py::arg("seq_lens"), py::arg("qh"), py::arg("score_mul"), py::arg("out_mul"),
