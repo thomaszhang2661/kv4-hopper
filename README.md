@@ -126,6 +126,27 @@ The package ships the report's recipe as the default and calibration files for s
 `accelerate`).
 Requirements, limits and options: [PyPI page](https://pypi.org/project/kv4-hopper/).
 
+### SGLang (pull request, not merged yet)
+
+The same decode kernel is proposed to SGLang as `--kv-cache-dtype nvfp4` on H100 / H200
+([sgl-project/sglang#59326](https://github.com/sgl-project/sglang/pull/59326); the static K mean for Qwen2-family
+models is [#59457](https://github.com/sgl-project/sglang/pull/59457)). Until they merge, the PR branch installs as
+SGLang itself, in a new virtual environment (Python 3.12; pip downloads SGLang's dependencies, several GB):
+
+```bash
+SGLANG_BUILD_RUST_EXTS=none pip install \
+  "sglang @ https://github.com/thomaszhang2661/sglang/archive/refs/heads/sm90-nvfp4-kmean.tar.gz#subdirectory=python"
+sglang serve --model-path meta-llama/Llama-3.1-8B-Instruct --kv-cache-dtype nvfp4
+```
+
+`SGLANG_BUILD_RUST_EXTS=none` skips SGLang's optional Rust extensions, which otherwise need `cargo`. SGLang compiles some kernels when the server starts
+and needs a CUDA toolkit 12.9 or newer (`nvcc` on `PATH`); an older system `nvcc` stops the server at startup. For Qwen2 /
+Qwen2.5 models, compute a K mean first (`python -m sglang.srt.layers.quantization.kv_cache_k_mean --model-path M
+--output F`) and add `--kv-cache-k-mean-path F`; without it their accuracy can collapse (Qwen2.5-7B-Instruct GSM8K: 89.4% with a
+BF16 KV cache, 1.5% with nvfp4, 88.4% with nvfp4 and the mean). Limits: head dimension
+128, 1-8 query heads per KV head, no MLA, hybrid models, speculative decoding or PD disaggregation yet (the server
+stops at startup with a message). Accuracy and speed: the two pull requests.
+
 ### From the source tree
 
 ```bash
